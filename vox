@@ -104,15 +104,18 @@ cmd_run() {
 }
 
 cmd_dev() {
-  need_docker
-  if [[ -n "${DISPLAY:-}" ]] && command -v xhost >/dev/null 2>&1; then
-    run xhost +local:docker >/dev/null 2>&1 || warn "xhost failed; GUI may not appear"
-    trap 'xhost -local:docker >/dev/null 2>&1 || true' EXIT
+  if command -v dotnet >/dev/null 2>&1; then
+    say "Hot-reload dev session (native dotnet watch) — Ctrl+C to stop"
+    run dotnet watch run --project src/VoxForge.App "$@"
   else
-    warn "no DISPLAY/xhost detected — GUI may not open"
+    warn "dotnet not found on PATH — falling back to Docker (slow on WSL2)"
+    warn "Install SDK natively: curl -sSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 10.0"
+    if [[ -n "${DISPLAY:-}" ]] && command -v xhost >/dev/null 2>&1; then
+      run xhost +local:docker >/dev/null 2>&1 || warn "xhost failed; GUI may not appear"
+      trap 'xhost -local:docker >/dev/null 2>&1 || true' EXIT
+    fi
+    compose --profile watch run --rm watch
   fi
-  say "Hot-reload dev session (dotnet watch run) — Ctrl+C to stop"
-  compose --profile watch run --rm watch
 }
 
 cmd_shell() {
