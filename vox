@@ -64,6 +64,14 @@ cmd_test() {
 }
 
 cmd_publish() {
+  case "${1:-}" in
+    windows|win)   RID=win-x64 ;;
+    linux|lnx)     RID=linux-musl-x64 ;;
+    mac|macos|osx) RID=osx-x64 ;;
+    arm|mac-arm)   RID=osx-arm64 ;;
+    "")            : ;;
+    *)             die "unknown platform '$1' — use: windows, linux, mac, arm" ;;
+  esac
   need_docker
   say "Publishing self-contained app (RID ${RID}, trimmed=${PUBLISH_TRIMMED})"
   rm -rf dist && mkdir -p dist
@@ -133,7 +141,7 @@ ${BOLD}Usage:${RST} ./vox [command]
 
   ${GRN}build${RST}      compile the solution (Release)
   ${GRN}test${RST}       run unit tests  -> ./test-results
-  ${GRN}publish${RST}    self-contained binaries -> ./dist
+  ${GRN}publish${RST}    self-contained binaries -> ./dist  [windows|linux|mac|arm]
   ${GRN}run${RST}        build + launch the GUI (X11 forwarded)
   ${GRN}shell${RST}      SDK sandbox with the repo mounted
   ${GRN}clean${RST}      remove images, containers & build outputs
