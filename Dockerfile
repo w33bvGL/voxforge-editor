@@ -21,7 +21,7 @@ RUN dotnet test tests/VoxForge.Core.Tests \
         --logger "console;verbosity=minimal" \
         --results-directory /test-results \
 
-FROM build AS publish
+FROM build AS release
 ARG RID=linux-musl-x64
 RUN dotnet publish src/VoxForge.App \
         -c Release \
@@ -34,4 +34,4 @@ RUN dotnet publish src/VoxForge.App \
 
 FROM alpine:3.21 AS artifacts
 WORKDIR /out
-COPY --from=publish /out .
+COPY --from=release /out .
