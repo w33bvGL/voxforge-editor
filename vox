@@ -103,6 +103,18 @@ cmd_run() {
   compose --profile run run --rm --service-ports app "$@"
 }
 
+cmd_dev() {
+  need_docker
+  if [[ -n "${DISPLAY:-}" ]] && command -v xhost >/dev/null 2>&1; then
+    run xhost +local:docker >/dev/null 2>&1 || warn "xhost failed; GUI may not appear"
+    trap 'xhost -local:docker >/dev/null 2>&1 || true' EXIT
+  else
+    warn "no DISPLAY/xhost detected — GUI may not open"
+  fi
+  say "Hot-reload dev session (dotnet watch run) — Ctrl+C to stop"
+  compose --profile watch run --rm watch
+}
+
 cmd_shell() {
   need_docker
   say "SDK sandbox (.NET ${DOTNET_VERSION}) — repo mounted at /src, type 'exit' to leave"
@@ -142,6 +154,7 @@ ${BOLD}Usage:${RST} ./vox [command]
   ${GRN}build${RST}      compile the solution (Release)
   ${GRN}test${RST}       run unit tests  -> ./test-results
   ${GRN}publish${RST}    self-contained binaries -> ./dist  [windows|linux|mac|arm]
+  ${GRN}dev${RST}        hot-reload dev session (dotnet watch + HotAvalonia)
   ${GRN}run${RST}        build + launch the GUI (X11 forwarded)
   ${GRN}shell${RST}      SDK sandbox with the repo mounted
   ${GRN}clean${RST}      remove images, containers & build outputs
@@ -163,6 +176,7 @@ menu() {
     "build    — compile the solution" \
     "test     — run unit tests" \
     "publish  — self-contained binaries" \
+    "dev      — hot-reload dev session" \
     "run      — launch the GUI" \
     "shell    — SDK sandbox" \
     "clean    — remove images & outputs" \
@@ -172,6 +186,7 @@ menu() {
       build)   cmd_build;   break ;;
       test)    cmd_test;    break ;;
       publish) cmd_publish; break ;;
+      dev)     cmd_dev;     break ;;
       run)     cmd_run;     break ;;
       shell)   cmd_shell;   break ;;
       clean)   cmd_clean;   break ;;
@@ -189,6 +204,7 @@ main() {
     build)            cmd_build "$@" ;;
     test)             cmd_test "$@" ;;
     publish)          cmd_publish "$@" ;;
+    dev|watch)        cmd_dev "$@" ;;
     run)              cmd_run "$@" ;;
     shell|sh)         cmd_shell "$@" ;;
     clean)            cmd_clean "$@" ;;

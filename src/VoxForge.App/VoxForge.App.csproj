@@ -14,6 +14,11 @@
     <PackageReference Include="Avalonia.Fonts.Inter" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <PackageReference Include="HotAvalonia" />
+    <PackageReference Include="HotAvalonia.Extensions" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\VoxForge.Core\VoxForge.Core.csproj" />
     <ProjectReference Include="..\VoxForge.Render\VoxForge.Render.csproj" />

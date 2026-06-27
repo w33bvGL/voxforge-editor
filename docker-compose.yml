@@ -19,7 +19,6 @@ x-build: &build-common
     RID: ${RID:-linux-musl-x64}
 
 services:
-  # Compile the whole solution (Release).
   build:
     profiles: ["build"]
     image: voxforge:build
@@ -27,7 +26,6 @@ services:
       <<: *build-common
       target: build
 
-  # Run unit tests; TRX + console output written to ./test-results.
   test:
     profiles: ["test"]
     image: voxforge:test
@@ -37,9 +35,6 @@ services:
     volumes:
       - ./test-results:/test-results
 
-  # Final runtime image — launches the GUI. Needs an X11 server on the host.
-  # `${DISPLAY}` and the X socket are forwarded; on Wayland run `xhost +local:`
-  # first (the launcher script does this for you).
   app:
     profiles: ["run"]
     image: voxforge:runtime
@@ -48,14 +43,33 @@ services:
       target: runtime
     environment:
       DISPLAY: ${DISPLAY:-:0}
-      # Hint Avalonia toward the X11 backend inside the container.
       AVALONIA_GLOBAL_SCALE_FACTOR: ${AVALONIA_GLOBAL_SCALE_FACTOR:-1}
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - ${XAUTHORITY:-${HOME}/.Xauthority}:/home/vox/.Xauthority:ro
     network_mode: host
 
-  # Throwaway SDK sandbox with the repo mounted — `dotnet` REPL for experiments.
+  watch:
+    profiles: ["watch"]
+    image: mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION:-10.0}-alpine
+    working_dir: /src
+    volumes:
+      - .:/src
+      - nuget-cache:/root/.nuget/packages
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    environment:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+      DOTNET_WATCH_RESTART_ON_RUDE_EDIT: "true"
+      DISPLAY: ${DISPLAY:-:0}
+    network_mode: host
+    entrypoint:
+      - dotnet
+      - watch
+      - run
+      - --project
+      - src/VoxForge.App
+
   shell:
     profiles: ["dev"]
     image: mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION:-10.0}-alpine

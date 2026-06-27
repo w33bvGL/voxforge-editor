@@ -18,6 +18,8 @@
     <PackageVersion Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
     <PackageVersion Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
     <PackageVersion Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="HotAvalonia" Version="2.1.0" />
+    <PackageVersion Include="HotAvalonia.Extensions" Version="2.1.0" />
   </ItemGroup>
 
   <ItemGroup Label="Rendering — Silk.NET (OpenGL)">
