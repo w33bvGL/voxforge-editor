@@ -1,0 +1,39 @@
+<Project>
+
+  <!--
+    Central Package Management (CPM).
+    Every PackageReference in the repo resolves its version from here, so the
+    whole solution upgrades in one place. Project files reference packages
+    *without* a Version attribute.
+  -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+
+    <AvaloniaVersion>11.3.0</AvaloniaVersion>
+  </PropertyGroup>
+
+  <ItemGroup Label="UI — Avalonia">
+    <PackageVersion Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Label="Rendering — Silk.NET (OpenGL)">
+    <PackageVersion Include="Silk.NET.OpenGL" Version="2.22.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Asset I/O — glTF 2.0">
+    <PackageVersion Include="SharpGLTF.Toolkit" Version="1.0.4" />
+  </ItemGroup>
+
+  <ItemGroup Label="Testing">
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageVersion Include="xunit" Version="2.9.2" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageVersion Include="FluentAssertions" Version="6.12.2" />
+    <PackageVersion Include="coverlet.collector" Version="6.0.2" />
+  </ItemGroup>
+
+</Project>

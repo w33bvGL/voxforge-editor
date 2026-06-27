@@ -1,1 +1,15 @@
-.idea
+# Build output
+**/bin/
+**/obj/
+dist/
+test-results/
+
+# IDE
+.idea/
+.vs/
+.vscode/
+*.user
+
+# OS noise
+.DS_Store
+Thumbs.db

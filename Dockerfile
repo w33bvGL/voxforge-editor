@@ -9,6 +9,8 @@ ARG RID=linux-musl-x64
 FROM mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}-alpine AS restore
 WORKDIR /src
 
+COPY global.json Directory.Build.props Directory.Packages.props ./
+
 COPY VoxForge.sln .
 COPY src/VoxForge.Core/VoxForge.Core.csproj                src/VoxForge.Core/
 COPY src/VoxForge.Render/VoxForge.Render.csproj            src/VoxForge.Render/
