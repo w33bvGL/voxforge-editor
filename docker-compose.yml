@@ -1,23 +1,74 @@
+# VoxForge — Docker Compose
+#
+# Services are grouped with profiles so `docker compose up` stays quiet and you
+# opt into what you need. The `vox` launcher script wraps all of this, but the
+# raw commands work too:
+#
+#   docker compose --profile build   build build
+#   docker compose --profile test    run --rm test
+#   docker compose --profile run      run --rm --service-ports app
+#   docker compose --profile dev      run --rm shell
+#
+# (the top-level `version:` key is obsolete in Compose v2+ and intentionally omitted)
+
+x-build: &build-common
+  context: .
+  args:
+    DOTNET_VERSION: ${DOTNET_VERSION:-10.0}
+    ALPINE_VERSION: ${ALPINE_VERSION:-3.22}
+    RID: ${RID:-linux-musl-x64}
+
 services:
-
+  # Compile the whole solution (Release).
   build:
+    profiles: ["build"]
+    image: voxforge:build
     build:
-      context: .
+      <<: *build-common
       target: build
-    image: voxforge-build
 
+  # Run unit tests; TRX + console output written to ./test-results.
   test:
+    profiles: ["test"]
+    image: voxforge:test
     build:
-      context: .
+      <<: *build-common
       target: test
     volumes:
       - ./test-results:/test-results
 
-  publish:
+  # Final runtime image — launches the GUI. Needs an X11 server on the host.
+  # `${DISPLAY}` and the X socket are forwarded; on Wayland run `xhost +local:`
+  # first (the launcher script does this for you).
+  app:
+    profiles: ["run"]
+    image: voxforge:runtime
     build:
-      context: .
-      target: artifacts
-      args:
-        RID: ${RID:-linux-musl-x64}
+      <<: *build-common
+      target: runtime
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      # Hint Avalonia toward the X11 backend inside the container.
+      AVALONIA_GLOBAL_SCALE_FACTOR: ${AVALONIA_GLOBAL_SCALE_FACTOR:-1}
     volumes:
-      - ./dist:/out
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY:-${HOME}/.Xauthority}:/home/vox/.Xauthority:ro
+    network_mode: host
+
+  # Throwaway SDK sandbox with the repo mounted — `dotnet` REPL for experiments.
+  shell:
+    profiles: ["dev"]
+    image: mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION:-10.0}-alpine
+    working_dir: /src
+    volumes:
+      - .:/src
+      - nuget-cache:/root/.nuget/packages
+    environment:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    entrypoint: ["/bin/sh"]
+    stdin_open: true
+    tty: true
+
+volumes:
+  nuget-cache:

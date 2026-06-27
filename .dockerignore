@@ -1,0 +1,24 @@
+# Build outputs — never ship these into the build context
+**/bin/
+**/obj/
+dist/
+test-results/
+
+# IDE / VCS
+.git/
+.gitignore
+.idea/
+.vs/
+.vscode/
+*.user
+
+# Docker / tooling (not needed inside the image)
+Dockerfile
+docker-compose.yml
+.dockerignore
+vox
+*.md
+
+# OS noise
+.DS_Store
+Thumbs.db

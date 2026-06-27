@@ -1,0 +1,200 @@
+#!/usr/bin/env bash
+# ============================================================================
+#  vox — VoxForge Docker launcher
+#
+#  One entrypoint for every Docker workflow. Run with no args for an
+#  interactive menu, or pass a command directly:
+#
+#     ./vox              # interactive menu
+#     ./vox build        # compile the solution
+#     ./vox test         # run unit tests (-> ./test-results)
+#     ./vox publish      # self-contained binaries -> ./dist
+#     ./vox run          # build + launch the GUI (X11)
+#     ./vox shell        # drop into an SDK sandbox with the repo mounted
+#     ./vox clean        # remove images / containers / build outputs
+#     ./vox doctor       # check the local environment
+#
+#  Env overrides:  RID=linux-x64 ./vox publish
+#                  DOTNET_VERSION=10.0 ALPINE_VERSION=3.22 ./vox build
+# ============================================================================
+set -Eeuo pipefail
+
+cd "$(dirname "$(readlink -f "$0")")"
+
+# --- config (overridable from the environment) ------------------------------
+export DOTNET_VERSION="${DOTNET_VERSION:-10.0}"
+export ALPINE_VERSION="${ALPINE_VERSION:-3.22}"
+export RID="${RID:-linux-musl-x64}"
+PUBLISH_TRIMMED="${PUBLISH_TRIMMED:-false}"
+
+# --- pretty output ----------------------------------------------------------
+if [[ -t 1 ]]; then
+  BOLD=$'\e[1m'; DIM=$'\e[2m'; RED=$'\e[31m'; GRN=$'\e[32m'
+  YLW=$'\e[33m'; BLU=$'\e[34m'; CYN=$'\e[36m'; RST=$'\e[0m'
+else
+  BOLD=''; DIM=''; RED=''; GRN=''; YLW=''; BLU=''; CYN=''; RST=''
+fi
+say()  { printf '%s\n' "${CYN}▶ ${RST}$*"; }
+ok()   { printf '%s\n' "${GRN}✓ ${RST}$*"; }
+warn() { printf '%s\n' "${YLW}! ${RST}$*" >&2; }
+die()  { printf '%s\n' "${RED}✗ ${RST}$*" >&2; exit 1; }
+run()  { printf '%s\n' "${DIM}\$ $*${RST}"; "$@"; }
+
+trap 'die "failed at line $LINENO (exit $?)"' ERR
+
+# --- docker / compose detection ---------------------------------------------
+need_docker() {
+  command -v docker >/dev/null 2>&1 || die "docker is not installed or not on PATH"
+  docker info >/dev/null 2>&1 || die "docker daemon not reachable (is it running? are you in the 'docker' group?)"
+}
+DC=(docker compose)
+compose() { run "${DC[@]}" "$@"; }
+
+# --- commands ---------------------------------------------------------------
+cmd_build() {
+  need_docker
+  say "Building solution (.NET ${DOTNET_VERSION}, RID ${RID})"
+  compose --profile build build build
+  ok "build image ready  ${DIM}(voxforge:build)${RST}"
+}
+
+cmd_test() {
+  need_docker
+  mkdir -p test-results
+  say "Running tests"
+  compose --profile test build test
+  compose --profile test run --rm test
+  ok "results in ${BOLD}./test-results${RST}"
+}
+
+cmd_publish() {
+  need_docker
+  say "Publishing self-contained app (RID ${RID}, trimmed=${PUBLISH_TRIMMED})"
+  rm -rf dist && mkdir -p dist
+  # BuildKit `--output` extracts the scratch 'artifacts' stage straight to ./dist
+  run docker build \
+    --target artifacts \
+    --build-arg "DOTNET_VERSION=${DOTNET_VERSION}" \
+    --build-arg "ALPINE_VERSION=${ALPINE_VERSION}" \
+    --build-arg "RID=${RID}" \
+    --build-arg "PUBLISH_TRIMMED=${PUBLISH_TRIMMED}" \
+    --output dist \
+    .
+  ok "binaries in ${BOLD}./dist${RST}"
+  ls -lh dist 2>/dev/null || true
+}
+
+cmd_run() {
+  need_docker
+  say "Building runtime image"
+  compose --profile run build app
+
+  # X11 wiring so the GUI can reach the host display.
+  if [[ -n "${DISPLAY:-}" ]] && command -v xhost >/dev/null 2>&1; then
+    run xhost +local:docker >/dev/null 2>&1 || warn "xhost failed; GUI may not appear"
+    trap 'xhost -local:docker >/dev/null 2>&1 || true' EXIT
+  else
+    warn "no DISPLAY/xhost detected — a GUI window may not open (headless host?)"
+  fi
+
+  say "Launching VoxForge GUI"
+  compose --profile run run --rm --service-ports app "$@"
+}
+
+cmd_shell() {
+  need_docker
+  say "SDK sandbox (.NET ${DOTNET_VERSION}) — repo mounted at /src, type 'exit' to leave"
+  compose --profile dev run --rm shell
+}
+
+cmd_clean() {
+  need_docker
+  warn "Removing VoxForge images, containers and build outputs"
+  compose down --remove-orphans 2>/dev/null || true
+  docker image rm -f voxforge:build voxforge:test voxforge:runtime 2>/dev/null || true
+  rm -rf dist test-results
+  ok "cleaned"
+}
+
+cmd_doctor() {
+  printf '%s\n' "${BOLD}VoxForge environment${RST}"
+  printf '  %-16s %s\n' "docker"   "$(command -v docker >/dev/null 2>&1 && docker --version || echo "${RED}missing${RST}")"
+  printf '  %-16s %s\n' "compose"  "$(docker compose version 2>/dev/null | head -1 || echo "${RED}missing${RST}")"
+  printf '  %-16s %s\n' "daemon"   "$(docker info >/dev/null 2>&1 && echo "${GRN}running${RST}" || echo "${RED}unreachable${RST}")"
+  printf '  %-16s %s\n' "DISPLAY"  "${DISPLAY:-${YLW}unset (no GUI)${RST}}"
+  printf '  %-16s %s\n' "xhost"    "$(command -v xhost >/dev/null 2>&1 && echo present || echo "${YLW}absent${RST}")"
+  printf '\n  %-16s %s\n' "DOTNET_VERSION" "$DOTNET_VERSION"
+  printf '  %-16s %s\n' "ALPINE_VERSION" "$ALPINE_VERSION"
+  printf '  %-16s %s\n' "RID" "$RID"
+  if [[ ! -f VoxForge.sln ]]; then
+    printf '\n'; warn "VoxForge.sln not found — source tree not scaffolded yet; builds will fail until src/ & tests/ exist"
+  fi
+}
+
+usage() {
+  cat <<EOF
+${BOLD}vox${RST} — VoxForge Docker launcher
+
+${BOLD}Usage:${RST} ./vox [command]
+
+  ${GRN}build${RST}      compile the solution (Release)
+  ${GRN}test${RST}       run unit tests  -> ./test-results
+  ${GRN}publish${RST}    self-contained binaries -> ./dist
+  ${GRN}run${RST}        build + launch the GUI (X11 forwarded)
+  ${GRN}shell${RST}      SDK sandbox with the repo mounted
+  ${GRN}clean${RST}      remove images, containers & build outputs
+  ${GRN}doctor${RST}     check the local environment
+  ${GRN}help${RST}       this message
+
+Run with no command for an interactive menu.
+Overrides: ${DIM}RID=linux-x64 PUBLISH_TRIMMED=true DOTNET_VERSION=10.0 ./vox ...${RST}
+EOF
+}
+
+menu() {
+  printf '%s\n' "${BOLD}${BLU}╔══════════════════════════════════╗${RST}"
+  printf '%s\n' "${BOLD}${BLU}║          VoxForge · vox          ║${RST}"
+  printf '%s\n' "${BOLD}${BLU}╚══════════════════════════════════╝${RST}"
+  PS3=$'\n'"${CYN}Pick a task #${RST} "
+  local choice
+  select choice in \
+    "build    — compile the solution" \
+    "test     — run unit tests" \
+    "publish  — self-contained binaries" \
+    "run      — launch the GUI" \
+    "shell    — SDK sandbox" \
+    "clean    — remove images & outputs" \
+    "doctor   — check environment" \
+    "quit"; do
+    case "${choice%% *}" in
+      build)   cmd_build;   break ;;
+      test)    cmd_test;    break ;;
+      publish) cmd_publish; break ;;
+      run)     cmd_run;     break ;;
+      shell)   cmd_shell;   break ;;
+      clean)   cmd_clean;   break ;;
+      doctor)  cmd_doctor;  break ;;
+      quit)    exit 0 ;;
+      *)       warn "invalid choice" ;;
+    esac
+  done
+}
+
+main() {
+  local cmd="${1:-}"
+  [[ $# -gt 0 ]] && shift || true
+  case "$cmd" in
+    build)            cmd_build "$@" ;;
+    test)             cmd_test "$@" ;;
+    publish)          cmd_publish "$@" ;;
+    run)              cmd_run "$@" ;;
+    shell|sh)         cmd_shell "$@" ;;
+    clean)            cmd_clean "$@" ;;
+    doctor|check)     cmd_doctor "$@" ;;
+    help|-h|--help)   usage ;;
+    "")               menu ;;
+    *)                warn "unknown command: $cmd"; echo; usage; exit 2 ;;
+  esac
+}
+
+main "$@"
