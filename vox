@@ -21,13 +21,11 @@ set -Eeuo pipefail
 
 cd "$(dirname "$(readlink -f "$0")")"
 
-# --- config (overridable from the environment) ------------------------------
 export DOTNET_VERSION="${DOTNET_VERSION:-10.0}"
 export ALPINE_VERSION="${ALPINE_VERSION:-3.22}"
 export RID="${RID:-linux-musl-x64}"
 PUBLISH_TRIMMED="${PUBLISH_TRIMMED:-false}"
 
-# --- pretty output ----------------------------------------------------------
 if [[ -t 1 ]]; then
   BOLD=$'\e[1m'; DIM=$'\e[2m'; RED=$'\e[31m'; GRN=$'\e[32m'
   YLW=$'\e[33m'; BLU=$'\e[34m'; CYN=$'\e[36m'; RST=$'\e[0m'
@@ -42,7 +40,6 @@ run()  { printf '%s\n' "${DIM}\$ $*${RST}"; "$@"; }
 
 trap 'die "failed at line $LINENO (exit $?)"' ERR
 
-# --- docker / compose detection ---------------------------------------------
 need_docker() {
   command -v docker >/dev/null 2>&1 || die "docker is not installed or not on PATH"
   docker info >/dev/null 2>&1 || die "docker daemon not reachable (is it running? are you in the 'docker' group?)"
@@ -50,7 +47,6 @@ need_docker() {
 DC=(docker compose)
 compose() { run "${DC[@]}" "$@"; }
 
-# --- commands ---------------------------------------------------------------
 cmd_build() {
   need_docker
   say "Building solution (.NET ${DOTNET_VERSION}, RID ${RID})"
@@ -71,7 +67,6 @@ cmd_publish() {
   need_docker
   say "Publishing self-contained app (RID ${RID}, trimmed=${PUBLISH_TRIMMED})"
   rm -rf dist && mkdir -p dist
-  # BuildKit `--output` extracts the scratch 'artifacts' stage straight to ./dist
   run docker build \
     --target artifacts \
     --build-arg "DOTNET_VERSION=${DOTNET_VERSION}" \
@@ -89,7 +84,6 @@ cmd_run() {
   say "Building runtime image"
   compose --profile run build app
 
-  # X11 wiring so the GUI can reach the host display.
   if [[ -n "${DISPLAY:-}" ]] && command -v xhost >/dev/null 2>&1; then
     run xhost +local:docker >/dev/null 2>&1 || warn "xhost failed; GUI may not appear"
     trap 'xhost -local:docker >/dev/null 2>&1 || true' EXIT
