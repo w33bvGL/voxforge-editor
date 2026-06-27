@@ -1,0 +1,23 @@
+services:
+
+  build:
+    build:
+      context: .
+      target: build
+    image: voxforge-build
+
+  test:
+    build:
+      context: .
+      target: test
+    volumes:
+      - ./test-results:/test-results
+
+  publish:
+    build:
+      context: .
+      target: artifacts
+      args:
+        RID: ${RID:-linux-musl-x64}
+    volumes:
+      - ./dist:/out
