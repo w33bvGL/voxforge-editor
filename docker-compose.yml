@@ -57,11 +57,13 @@ services:
       - .:/src
       - nuget-cache:/root/.nuget/packages
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY:-${HOME}/.Xauthority}:/root/.Xauthority:ro
     environment:
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
       DOTNET_NOLOGO: "1"
       DOTNET_WATCH_RESTART_ON_RUDE_EDIT: "true"
       DISPLAY: ${DISPLAY:-:0}
+      XAUTHORITY: /root/.Xauthority
     network_mode: host
     entrypoint:
       - dotnet
