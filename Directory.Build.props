@@ -3,6 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>
+    <MonoMod_CheckTargetRuntime>false</MonoMod_CheckTargetRuntime>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
 
