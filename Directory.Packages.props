@@ -18,6 +18,15 @@
     <PackageVersion Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
     <PackageVersion Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
     <PackageVersion Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
+    <!--
+      SVG icon rendering. NOT pinned to $(AvaloniaVersion): Avalonia 11.3.0 is built against
+      SkiaSharp 2.88.9, but Avalonia.Svg.Skia >= 11.2.7 jumped to SkiaSharp 3.116.x. Mixing
+      them unifies *managed* SkiaSharp to 3.x while Avalonia's renderer + the Linux native
+      asset stay on 2.88 → hard crash ("native libSkiaSharp 88.1 is incompatible"). 11.2.6.1
+      is the newest release still on SkiaSharp 2.88.9, so everything stays unified.
+      Revisit when Avalonia itself moves to SkiaSharp 3.x.
+    -->
+    <PackageVersion Include="Avalonia.Svg.Skia" Version="11.2.6.1" />
     <PackageVersion Include="HotAvalonia" Version="2.1.0" />
     <PackageVersion Include="HotAvalonia.Extensions" Version="2.1.0" />
   </ItemGroup>

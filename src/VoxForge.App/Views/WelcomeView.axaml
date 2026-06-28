@@ -27,7 +27,7 @@
                 <Button Grid.Column="2" Classes="ghost" Command="{Binding OpenSettingsCommand}"
                         VerticalAlignment="Center" ToolTip.Tip="Settings" Padding="10">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <ctrl:SymbolIcon Data="{StaticResource IconGear}" Width="16" Height="16" />
+                        <ctrl:SymbolIcon Icon="settings" Width="16" Height="16" />
                         <TextBlock Text="Settings" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
@@ -41,7 +41,7 @@
                     <Button Classes="accent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Padding="16,14" Command="{Binding NewProjectCommand}">
                         <StackPanel Orientation="Horizontal" Spacing="12">
-                            <ctrl:SymbolIcon Data="{StaticResource IconPlus}" Width="20" Height="20"
+                            <ctrl:SymbolIcon Icon="plus" Width="20" Height="20"
                                              Foreground="#1A1206" />
                             <StackPanel>
                                 <TextBlock Text="New project" FontWeight="SemiBold" FontSize="14" />
@@ -53,7 +53,7 @@
                     <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Padding="16,14" Command="{Binding OpenProjectCommand}">
                         <StackPanel Orientation="Horizontal" Spacing="12">
-                            <ctrl:SymbolIcon Data="{StaticResource IconFolder}" Width="20" Height="20" />
+                            <ctrl:SymbolIcon Icon="folder" Width="20" Height="20" />
                             <StackPanel>
                                 <TextBlock Text="Open project…" FontWeight="SemiBold" FontSize="14" />
                                 <TextBlock Text="Browse for a .vfx file" FontSize="11"
@@ -85,7 +85,7 @@
                                         <Border Grid.Column="0" Width="40" Height="40" CornerRadius="6"
                                                 Background="{DynamicResource SurfaceElevatedBrush}"
                                                 BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1">
-                                            <ctrl:SymbolIcon Data="{StaticResource IconCube}" Width="20" Height="20"
+                                            <ctrl:SymbolIcon Icon="boxes" Width="20" Height="20"
                                                              Foreground="{DynamicResource AccentBrush}" />
                                         </Border>
                                         <StackPanel Grid.Column="1" Margin="14,0" VerticalAlignment="Center" Spacing="2">
@@ -107,7 +107,7 @@
                                                 ToolTip.Tip="Remove from recent"
                                                 Command="{Binding $parent[ItemsControl].((vm:WelcomeViewModel)DataContext).RemoveRecentCommand}"
                                                 CommandParameter="{Binding}">
-                                            <ctrl:SymbolIcon Data="{StaticResource IconTrash}" Width="16" Height="16" />
+                                            <ctrl:SymbolIcon Icon="trash-2" Width="16" Height="16" />
                                         </Button>
                                     </Grid>
                                 </Button>
@@ -118,7 +118,7 @@
                     <Border Grid.Row="1" Classes="card" Padding="40" VerticalAlignment="Top"
                             IsVisible="{Binding !HasRecent}">
                         <StackPanel HorizontalAlignment="Center" Spacing="10">
-                            <ctrl:SymbolIcon Data="{StaticResource IconCube}" Width="36" Height="36"
+                            <ctrl:SymbolIcon Icon="boxes" Width="36" Height="36"
                                              Foreground="{DynamicResource TextMutedBrush}" />
                             <TextBlock Text="No recent projects" Classes="h2"
                                        HorizontalAlignment="Center" />

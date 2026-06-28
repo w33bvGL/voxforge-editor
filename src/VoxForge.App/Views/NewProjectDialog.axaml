@@ -68,7 +68,7 @@
                                 Background="{DynamicResource SurfacePanelBrush}"
                                 BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1">
                             <Grid RowDefinitions="Auto,*,Auto">
-                                <ctrl:SymbolIcon Grid.Row="0" Data="{StaticResource IconCube}"
+                                <ctrl:SymbolIcon Grid.Row="0" Icon="boxes"
                                                  Width="18" Height="18" HorizontalAlignment="Left"
                                                  Foreground="{DynamicResource TextSecondaryBrush}" />
                                 <TextBlock Grid.Row="2" Text="{Binding Name}" FontWeight="SemiBold"
@@ -88,7 +88,7 @@
                 <ToggleButton Grid.Column="1" IsChecked="{Binding LinkAxes}" Classes="ghost"
                               Padding="8,4" ToolTip.Tip="Lock axes to a cube">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <ctrl:SymbolIcon Data="{StaticResource IconBone}" Width="14" Height="14" />
+                        <ctrl:SymbolIcon Icon="bone" Width="14" Height="14" />
                         <TextBlock Text="Link" FontSize="12" VerticalAlignment="Center" />
                     </StackPanel>
                 </ToggleButton>

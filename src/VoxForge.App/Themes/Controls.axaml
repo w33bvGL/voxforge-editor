@@ -1,6 +1,8 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:ctrl="using:VoxForge.App.Controls">
+        xmlns:ctrl="using:VoxForge.App.Controls"
+        xmlns:conv="using:VoxForge.App.Converters"
+        xmlns:svg="using:Avalonia.Svg.Skia">
 
     <!-- ════════════════════════════════════════════════════════════════
          VoxForge control styles. Built on FluentTheme but re-skinned to a
@@ -14,14 +16,21 @@
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Path Data="{TemplateBinding Data}"
-                      Stroke="{TemplateBinding Foreground}"
-                      StrokeThickness="{TemplateBinding StrokeThickness}"
-                      StrokeLineCap="Round"
-                      StrokeJoin="Round"
-                      Stretch="Uniform"
-                      HorizontalAlignment="Stretch"
-                      VerticalAlignment="Stretch" />
+                <!--
+                  Renders a Lucide SVG (Assets/Icons/lucide/<Icon>.svg) and tints it via CSS.
+                  EnableCache is off so the picture re-renders when Foreground changes on
+                  hover/selection; the CSS rule overrides Lucide's stroke="currentColor".
+                -->
+                <svg:Svg Stretch="Uniform" EnableCache="False"
+                         Path="{TemplateBinding Icon, Converter={x:Static conv:IconSourceConverter.Instance}}">
+                    <svg:Svg.Css>
+                        <MultiBinding Converter="{x:Static conv:SvgTintCssConverter.Instance}">
+                            <Binding Path="Foreground" RelativeSource="{RelativeSource TemplatedParent}" />
+                            <Binding Path="StrokeThickness" RelativeSource="{RelativeSource TemplatedParent}" />
+                            <Binding Path="Width" RelativeSource="{RelativeSource TemplatedParent}" />
+                        </MultiBinding>
+                    </svg:Svg.Css>
+                </svg:Svg>
             </ControlTemplate>
         </Setter>
     </Style>

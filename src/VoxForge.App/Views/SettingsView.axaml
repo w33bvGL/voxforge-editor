@@ -15,7 +15,7 @@
             <Grid ColumnDefinitions="Auto,*" VerticalAlignment="Center">
                 <Button Grid.Column="0" Classes="icon" Command="{Binding BackCommand}"
                         ToolTip.Tip="Back" Margin="0,0,12,0">
-                    <ctrl:SymbolIcon Data="{StaticResource IconArrowLeft}" Width="18" Height="18" />
+                    <ctrl:SymbolIcon Icon="arrow-left" Width="18" Height="18" />
                 </Button>
                 <TextBlock Grid.Column="1" Text="Settings" Classes="h1" VerticalAlignment="Center" />
             </Grid>

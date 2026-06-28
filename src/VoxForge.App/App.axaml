@@ -1,7 +1,6 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:VoxForge.App"
-             xmlns:conv="using:VoxForge.App.Converters"
              x:Class="VoxForge.App.App"
              RequestedThemeVariant="Dark">
 
@@ -13,9 +12,7 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="avares://VoxForge.App/Themes/Colors.axaml" />
-                <ResourceInclude Source="avares://VoxForge.App/Themes/Icons.axaml" />
             </ResourceDictionary.MergedDictionaries>
-            <conv:IconKeyConverter x:Key="IconKey" />
         </ResourceDictionary>
     </Application.Resources>
 
