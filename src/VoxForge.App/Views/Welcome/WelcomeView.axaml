@@ -2,11 +2,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:VoxForge.App.ViewModels.Welcome"
              xmlns:welcome="using:VoxForge.App.Views.Welcome"
-             xmlns:ctrl="using:VoxForge.App.Controls"
              x:Class="VoxForge.App.Views.Welcome.WelcomeView"
              x:DataType="vm:WelcomeViewModel">
 
-  <Grid ColumnDefinitions="Auto, 360, *">
+  <Grid ColumnDefinitions="360, 450, *, 60">
 
     <welcome:StartPanel Grid.Column="0" VerticalAlignment="Stretch" />
 
@@ -14,6 +13,8 @@
       <welcome:RecentPanel Margin="40,32" />
     </ScrollViewer>
 
-    <welcome:SettingsBar Grid.Column="2" />
+    <Panel Grid.Column="2" />
+
+    <welcome:SettingsBar Grid.Column="3" />
   </Grid>
 </UserControl>
