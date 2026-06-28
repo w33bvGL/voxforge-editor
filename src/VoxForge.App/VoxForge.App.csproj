@@ -36,6 +36,11 @@
     <AvaloniaResource Include="Assets/**" />
   </ItemGroup>
 
+  <!-- Ensure `dotnet watch` rebuilds when XAML changes (it doesn't watch .axaml by default). -->
+  <ItemGroup>
+    <Watch Include="**/*.axaml" Exclude="bin/**;obj/**" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\VoxForge.Core\VoxForge.Core.csproj" />
     <ProjectReference Include="..\VoxForge.Render\VoxForge.Render.csproj" />

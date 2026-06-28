@@ -105,8 +105,13 @@ cmd_run() {
 
 cmd_dev() {
   if command -v dotnet >/dev/null 2>&1; then
-    say "Hot-reload dev session (native dotnet watch) — Ctrl+C to stop"
-    run dotnet watch run --project src/VoxForge.App "$@"
+    say "Dev session (dotnet watch) — saves to .axaml trigger a rebuild+restart; Ctrl+C to stop"
+    # HotAvalonia (true in-place XAML reload) is off until a net10-compatible build
+    # ships, so compiled-binding .axaml edits are 'rude edits' that watch won't hot-apply.
+    # --no-hot-reload makes watch just rebuild+restart on every save, which is reliable;
+    # DOTNET_WATCH_RESTART_ON_RUDE_EDIT keeps it from prompting if that path is hit.
+    DOTNET_WATCH_RESTART_ON_RUDE_EDIT=1 \
+      run dotnet watch --no-hot-reload --project src/VoxForge.App run "$@"
   else
     warn "dotnet not found on PATH — falling back to Docker (slow on WSL2)"
     warn "Install SDK natively: curl -sSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 10.0"

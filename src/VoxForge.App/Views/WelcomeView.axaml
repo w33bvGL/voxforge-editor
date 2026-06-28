@@ -10,21 +10,10 @@
              x:DataType="vm:WelcomeViewModel">
 
     <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-        <Grid HorizontalAlignment="Center" MaxWidth="1120" Margin="48,40">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
+        <Grid Margin="40,32" RowDefinitions="Auto,*">
 
-            <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,40">
-                <Image Grid.Column="0" Source="/Assets/Icons/png/icon-256.png"
-                       Width="56" Height="56" VerticalAlignment="Center" />
-                <StackPanel Grid.Column="1" Margin="18,0,0,0" VerticalAlignment="Center" Spacing="3">
-                    <TextBlock Text="VoxForge" Classes="h1" />
-                    <TextBlock Text="{Binding Tagline}" Foreground="{DynamicResource TextSecondaryBrush}"
-                               FontSize="14" />
-                </StackPanel>
-                <Button Grid.Column="2" Classes="ghost" Command="{Binding OpenSettingsCommand}"
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,28">
+                <Button Grid.Column="1" Classes="ghost" Command="{Binding OpenSettingsCommand}"
                         VerticalAlignment="Center" ToolTip.Tip="Settings" Padding="10">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <ctrl:SymbolIcon Icon="settings" Width="16" Height="16" />
@@ -33,45 +22,55 @@
                 </Button>
             </Grid>
 
-            <Grid Grid.Row="1" ColumnDefinitions="320,40,*">
+            <Grid Grid.Row="1" ColumnDefinitions="360,32,*">
 
-                <StackPanel Grid.Column="0" Spacing="12">
-                    <TextBlock Text="START" Classes="overline" Margin="2,0,0,4" />
+                <Border Grid.Column="0" Classes="card" Padding="28,28,28,24" VerticalAlignment="Top">
+                    <StackPanel Spacing="0">
 
-                    <Button Classes="accent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                            Padding="16,14" Command="{Binding NewProjectCommand}">
-                        <StackPanel Orientation="Horizontal" Spacing="12">
-                            <ctrl:SymbolIcon Icon="plus" Width="20" Height="20"
-                                             Foreground="#1A1206" />
-                            <StackPanel>
-                                <TextBlock Text="New project" FontWeight="SemiBold" FontSize="14" />
-                                <TextBlock Text="Start from an empty volume" FontSize="11" Opacity="0.7" />
+                        <Image Source="/Assets/Icons/png/icon-256.png"
+                               Width="84" Height="84" HorizontalAlignment="Left" />
+
+                        <TextBlock Text="VoxForge" Classes="h1" Margin="0,18,0,0" />
+                        <TextBlock Text="{Binding Tagline}" Foreground="{DynamicResource TextSecondaryBrush}"
+                                   FontSize="14" Margin="0,4,0,0" />
+
+                        <TextBlock Text="START" Classes="overline" Margin="2,28,0,12" />
+
+                        <Button Classes="accent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                Padding="16,14" Command="{Binding NewProjectCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <ctrl:SymbolIcon Icon="plus" Width="20" Height="20"
+                                                 Foreground="#1A1206" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="New project" FontWeight="SemiBold" FontSize="14" />
+                                    <TextBlock Text="Start from an empty volume" FontSize="11" Opacity="0.7" />
+                                </StackPanel>
                             </StackPanel>
-                        </StackPanel>
-                    </Button>
+                        </Button>
 
-                    <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                            Padding="16,14" Command="{Binding OpenProjectCommand}">
-                        <StackPanel Orientation="Horizontal" Spacing="12">
-                            <ctrl:SymbolIcon Icon="folder" Width="20" Height="20" />
-                            <StackPanel>
-                                <TextBlock Text="Open project…" FontWeight="SemiBold" FontSize="14" />
-                                <TextBlock Text="Browse for a .vfx file" FontSize="11"
-                                           Foreground="{DynamicResource TextMutedBrush}" />
+                        <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                Padding="16,14" Margin="0,12,0,0" Command="{Binding OpenProjectCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <ctrl:SymbolIcon Icon="folder" Width="20" Height="20" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Open project…" FontWeight="SemiBold" FontSize="14" />
+                                    <TextBlock Text="Browse for a .vfx file" FontSize="11"
+                                               Foreground="{DynamicResource TextMutedBrush}" />
+                                </StackPanel>
                             </StackPanel>
+                        </Button>
+
+                        <Border Height="1" Background="{DynamicResource StrokeBrush}" Margin="0,20" />
+
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="{Binding Version}" Classes="caption" />
+                            <TextBlock Text="{Binding Backend}" Classes="caption" />
                         </StackPanel>
-                    </Button>
-
-                    <Border Height="1" Background="{DynamicResource StrokeBrush}" Margin="0,12" />
-
-                    <StackPanel Spacing="2">
-                        <TextBlock Text="{Binding Version}" Classes="caption" />
-                        <TextBlock Text="{Binding Backend}" Classes="caption" />
                     </StackPanel>
-                </StackPanel>
+                </Border>
 
                 <Grid Grid.Column="2" RowDefinitions="Auto,*">
-                    <TextBlock Grid.Row="0" Text="RECENT" Classes="overline" Margin="2,0,0,12" />
+                    <TextBlock Grid.Row="0" Text="RECENT" Classes="overline" Margin="2,6,0,12" />
 
                     <ItemsControl Grid.Row="1" ItemsSource="{Binding Recent}"
                                   IsVisible="{Binding HasRecent}">
