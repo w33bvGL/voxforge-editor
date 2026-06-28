@@ -11,7 +11,8 @@
         Width="1280" Height="820"
         MinWidth="900" MinHeight="600"
         Background="{DynamicResource AppBackdropBrush}"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized">
 
     <Design.DataContext>
         <vm:MainWindowViewModel />
