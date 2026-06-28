@@ -4,11 +4,6 @@ using Avalonia.Media;
 
 namespace VoxForge.App.Controls;
 
-/// <summary>
-/// Strokes a <see cref="Geometry"/> using the inherited <see cref="TemplatedControl.Foreground"/>.
-/// Unlike Avalonia's <c>PathIcon</c> (which fills), this keeps our open-path line icons
-/// looking like line icons, and lets them recolour on hover/checked via normal Foreground cascade.
-/// </summary>
 public sealed class SymbolIcon : TemplatedControl
 {
     public static readonly StyledProperty<Geometry?> DataProperty =
