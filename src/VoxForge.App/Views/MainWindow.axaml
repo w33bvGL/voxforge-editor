@@ -18,6 +18,10 @@
         <vm:MainWindowViewModel />
     </Design.DataContext>
 
-    <ContentControl Content="{Binding Navigation.Current}" />
+    <TransitioningContentControl Content="{Binding Navigation.Current}">
+        <TransitioningContentControl.PageTransition>
+            <CrossFade Duration="0:0:0.18" />
+        </TransitioningContentControl.PageTransition>
+    </TransitioningContentControl>
 
 </Window>
