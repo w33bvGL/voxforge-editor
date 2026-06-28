@@ -5,12 +5,14 @@
              xmlns:vm="using:VoxForge.App.ViewModels"
              xmlns:editor="using:VoxForge.App.ViewModels.Editor"
              xmlns:ctrl="using:VoxForge.App.Controls"
+             xmlns:panels="using:VoxForge.App.Views.Editor.Panels"
              xmlns:l="using:VoxForge.App.Localization"
              mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="780"
              x:Class="VoxForge.App.Views.EditorView"
              x:DataType="vm:EditorViewModel">
 
     <UserControl.Styles>
+        <!-- Tool rail -->
         <Style Selector="ListBox.rail">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Padding" Value="8" />
@@ -42,55 +44,25 @@
             <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
         </Style>
 
-        <!-- Palette swatches -->
-        <Style Selector="ListBox.swatches">
-            <Setter Property="Background" Value="Transparent" />
+        <!-- Inspector tabs -->
+        <Style Selector="TabControl.inspector">
             <Setter Property="Padding" Value="0" />
-            <Setter Property="BorderThickness" Value="0" />
         </Style>
-        <Style Selector="ListBox.swatches ListBoxItem">
-            <Setter Property="Width" Value="22" />
-            <Setter Property="Height" Value="22" />
-            <Setter Property="Margin" Value="0,0,5,5" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="CornerRadius" Value="4" />
+        <Style Selector="TabControl.inspector > TabItem">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Padding" Value="11,9" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
             <Setter Property="Cursor" Value="Hand" />
         </Style>
-        <Style Selector="ListBox.swatches ListBoxItem /template/ ContentPresenter">
-            <Setter Property="CornerRadius" Value="4" />
-            <Setter Property="BorderBrush" Value="{DynamicResource StrokeColor}" />
-            <Setter Property="BorderThickness" Value="1" />
+        <Style Selector="TabControl.inspector > TabItem:selected">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         </Style>
-        <Style Selector="ListBox.swatches ListBoxItem:selected /template/ ContentPresenter">
-            <Setter Property="BorderBrush" Value="{DynamicResource TextPrimaryBrush}" />
-            <Setter Property="BorderThickness" Value="2" />
-        </Style>
-
-        <!-- Layers -->
-        <Style Selector="ListBox.layers">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="BorderThickness" Value="0" />
-        </Style>
-        <Style Selector="ListBox.layers ListBoxItem">
-            <Setter Property="Padding" Value="6,4" />
-            <Setter Property="Margin" Value="0,1" />
-            <Setter Property="CornerRadius" Value="5" />
-        </Style>
-        <Style Selector="ListBox.layers ListBoxItem:selected /template/ ContentPresenter">
-            <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
-        </Style>
-        <Style Selector="ToggleButton.flat">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Padding" Value="5" />
-            <Setter Property="CornerRadius" Value="4" />
-            <Setter Property="Cursor" Value="Hand" />
-        </Style>
-        <Style Selector="ToggleButton.flat ctrl|SymbolIcon">
+        <Style Selector="TabControl.inspector > TabItem ctrl|SymbolIcon">
             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
         </Style>
-        <Style Selector="ToggleButton.flat:checked ctrl|SymbolIcon">
+        <Style Selector="TabControl.inspector > TabItem:selected ctrl|SymbolIcon">
             <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
         </Style>
     </UserControl.Styles>
@@ -124,6 +96,9 @@
                         <ctrl:SymbolIcon Icon="redo-2" Width="18" Height="18" />
                     </Button>
                     <Border Width="1" Height="22" Background="{DynamicResource StrokeBrush}" Margin="6,0" />
+                    <Button Classes="icon" Click="OnFrameClick" ToolTip.Tip="{l:Tr Editor_Frame}">
+                        <ctrl:SymbolIcon Icon="scan" Width="18" Height="18" />
+                    </Button>
                     <Button Classes="icon" Command="{Binding SaveCommand}" ToolTip.Tip="{l:Tr Editor_Save}">
                         <ctrl:SymbolIcon Icon="save" Width="18" Height="18" />
                     </Button>
@@ -138,17 +113,15 @@
         </Border>
 
         <!-- ════ Workspace ════ -->
-        <Grid Grid.Row="1" ColumnDefinitions="56,*,300">
+        <Grid Grid.Row="1" ColumnDefinitions="56,*,308">
 
             <!-- Tool rail -->
             <Border Grid.Column="0" Background="{DynamicResource SurfacePanelBrush}"
                     BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,0,1,0">
-                <ListBox Classes="rail" ItemsSource="{Binding Tools}"
-                         SelectedItem="{Binding SelectedTool}">
+                <ListBox Classes="rail" ItemsSource="{Binding Tools}" SelectedItem="{Binding SelectedTool}">
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="editor:EditorTool">
-                            <ctrl:SymbolIcon Width="22" Height="22"
-                                             Icon="{Binding IconKey}"
+                            <ctrl:SymbolIcon Width="22" Height="22" Icon="{Binding IconKey}"
                                              ToolTip.Tip="{Binding Tooltip}" />
                         </DataTemplate>
                     </ListBox.ItemTemplate>
@@ -158,129 +131,85 @@
             <!-- Viewport -->
             <Border Grid.Column="1" Background="{DynamicResource SurfaceBaseBrush}" ClipToBounds="True">
                 <Grid>
-                    <!-- Centre stage placeholder until the GL viewport is attached. -->
-                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
-                        <Border Width="104" Height="104" CornerRadius="16"
-                                Background="{DynamicResource SurfacePanelBrush}"
-                                BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1">
-                            <ctrl:SymbolIcon Icon="boxes" Width="52" Height="52"
-                                             StrokeThickness="1.3"
-                                             Foreground="{DynamicResource AccentBrush}" />
-                        </Border>
-                        <StackPanel Spacing="4" HorizontalAlignment="Center">
-                            <TextBlock Text="{Binding DimensionsLabel}" Classes="h2"
-                                       HorizontalAlignment="Center" />
-                            <TextBlock Text="{l:Tr Editor_ViewportPlaceholder}"
-                                       Classes="caption" HorizontalAlignment="Center" />
-                        </StackPanel>
-                    </StackPanel>
+                    <ctrl:ViewportControl x:Name="Viewport"
+                                          Workspace="{Binding Workspace}"
+                                          ActiveTool="{Binding ActiveToolKind}"
+                                          ShowGrid="{Binding ShowGrid}"
+                                          ShowAxes="{Binding ShowAxes}" />
 
-                    <!-- Floating tool chip -->
+                    <!-- Floating active-tool chip -->
                     <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="14"
-                            Background="{DynamicResource SurfacePanelBrush}"
+                            Background="{DynamicResource SurfacePanelBrush}" Opacity="0.92"
                             BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1"
-                            CornerRadius="6" Padding="10,6">
+                            CornerRadius="6" Padding="10,6" IsHitTestVisible="False">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <ctrl:SymbolIcon
-                                Icon="{Binding SelectedTool.IconKey}"
-                                Width="15" Height="15" Foreground="{DynamicResource AccentBrush}" />
+                            <ctrl:SymbolIcon Icon="{Binding SelectedTool.IconKey}" Width="15" Height="15"
+                                             Foreground="{DynamicResource AccentBrush}" />
                             <TextBlock Text="{Binding ToolName}" FontSize="12" FontWeight="Medium"
-                                       VerticalAlignment="Center"
-                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                                       VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- XYZ space map (orientation gizmo) — bottom-left, MagicaVoxel-style -->
+                    <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="14"
+                            Width="84" IsHitTestVisible="False">
+                        <StackPanel Spacing="2">
+                            <ctrl:AxisGizmo Height="72"
+                                            Yaw="{Binding #Viewport.CameraYaw}"
+                                            Pitch="{Binding #Viewport.CameraPitch}" />
+                            <Border Background="{DynamicResource SurfacePanelBrush}" Opacity="0.92"
+                                    CornerRadius="5" Padding="8,3" HorizontalAlignment="Center"
+                                    BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1">
+                                <TextBlock Text="{Binding #Viewport.HoverText}" FontSize="11"
+                                           FontFamily="monospace"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </Border>
                         </StackPanel>
                     </Border>
                 </Grid>
             </Border>
 
-            <!-- Inspector -->
+            <!-- Inspector dock -->
             <Border Grid.Column="2" Background="{DynamicResource SurfacePanelBrush}"
                     BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1,0,0,0">
-                <Grid RowDefinitions="Auto,*">
-
-                    <!-- Palette -->
-                    <StackPanel Grid.Row="0" Margin="16,16,16,8" Spacing="12">
-                        <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
-                            <ctrl:SymbolIcon Grid.Column="0" Icon="palette"
-                                             Width="16" Height="16" />
-                            <TextBlock Grid.Column="1" Text="{l:Tr Editor_Palette}" Classes="overline"
-                                       VerticalAlignment="Center" Margin="8,0,0,0" />
-                            <Border Grid.Column="2" Width="22" Height="22" CornerRadius="4"
-                                    Background="{Binding Palette.SelectedBrush}"
-                                    BorderBrush="{DynamicResource StrokeStrongBrush}" BorderThickness="1"
-                                    ToolTip.Tip="{Binding Palette.SelectedHex}" />
-                        </Grid>
-
-                        <ListBox Classes="swatches" ItemsSource="{Binding Palette.Swatches}"
-                                 SelectedItem="{Binding Palette.SelectedSwatch}" MaxHeight="200">
-                            <ListBox.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <WrapPanel />
-                                </ItemsPanelTemplate>
-                            </ListBox.ItemsPanel>
-                            <ListBox.ItemTemplate>
-                                <DataTemplate x:DataType="editor:PaletteSwatch">
-                                    <Border Background="{Binding Brush}" CornerRadius="3"
-                                            ToolTip.Tip="{Binding Hex}" />
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
-
-                        <Grid ColumnDefinitions="*,Auto">
-                            <TextBox Grid.Column="0" Text="{Binding Palette.NewColorHex}"
-                                     Watermark="#RRGGBB" FontSize="12" Margin="0,0,8,0" />
-                            <Button Grid.Column="1" Classes="icon" Command="{Binding Palette.AddColorCommand}"
-                                    ToolTip.Tip="{l:Tr Editor_AddColour}" BorderThickness="1"
-                                    BorderBrush="{DynamicResource StrokeStrongBrush}">
-                                <ctrl:SymbolIcon Icon="plus" Width="16" Height="16" />
-                            </Button>
-                        </Grid>
-                    </StackPanel>
-
-                    <!-- Layers -->
-                    <Grid Grid.Row="1" Margin="16,12,16,16" RowDefinitions="Auto,*">
-                        <Border Height="1" Background="{DynamicResource StrokeBrush}"
-                                VerticalAlignment="Top" Margin="0,0,0,12" />
-                        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,8,0,10">
-                            <ctrl:SymbolIcon Grid.Column="0" Icon="layers"
-                                             Width="16" Height="16" />
-                            <TextBlock Grid.Column="1" Text="{l:Tr Editor_Layers}" Classes="overline"
-                                       VerticalAlignment="Center" Margin="8,0,0,0" />
-                            <Button Grid.Column="2" Classes="icon" Command="{Binding AddLayerCommand}"
-                                    ToolTip.Tip="{l:Tr Editor_AddLayer}" Padding="5">
-                                <ctrl:SymbolIcon Icon="plus" Width="15" Height="15" />
-                            </Button>
-                            <Button Grid.Column="3" Classes="icon" Command="{Binding RemoveLayerCommand}"
-                                    ToolTip.Tip="{l:Tr Editor_DeleteLayer}" Padding="5">
-                                <ctrl:SymbolIcon Icon="trash-2" Width="15" Height="15" />
-                            </Button>
-                        </Grid>
-
-                        <ListBox Grid.Row="1" Classes="layers" ItemsSource="{Binding Layers}"
-                                 SelectedItem="{Binding SelectedLayer}">
-                            <ListBox.ItemTemplate>
-                                <DataTemplate x:DataType="editor:LayerViewModel">
-                                    <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
-                                        <ToggleButton Grid.Column="0" Classes="flat"
-                                                      IsChecked="{Binding IsVisible}"
-                                                      ToolTip.Tip="{l:Tr Editor_ToggleVisibility}">
-                                            <ctrl:SymbolIcon Icon="eye"
-                                                             Width="16" Height="16" />
-                                        </ToggleButton>
-                                        <TextBlock Grid.Column="1" Text="{Binding Name}" Margin="8,0"
-                                                   VerticalAlignment="Center" FontSize="13"
-                                                   Foreground="{DynamicResource TextPrimaryBrush}" />
-                                        <ToggleButton Grid.Column="2" Classes="flat"
-                                                      IsChecked="{Binding IsLocked}"
-                                                      ToolTip.Tip="{l:Tr Editor_LockLayer}">
-                                            <ctrl:SymbolIcon Icon="lock"
-                                                             Width="15" Height="15" />
-                                        </ToggleButton>
-                                    </Grid>
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
-                    </Grid>
-                </Grid>
+                <TabControl Classes="inspector">
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <ctrl:SymbolIcon Icon="palette" Width="15" Height="15" />
+                                <TextBlock Text="{l:Tr Editor_TabPalette}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </TabItem.Header>
+                        <panels:PalettePanel />
+                    </TabItem>
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <ctrl:SymbolIcon Icon="layers" Width="15" Height="15" />
+                                <TextBlock Text="{l:Tr Editor_TabLayers}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </TabItem.Header>
+                        <panels:LayersPanel />
+                    </TabItem>
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <ctrl:SymbolIcon Icon="bone" Width="15" Height="15" />
+                                <TextBlock Text="{l:Tr Editor_TabAnimation}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </TabItem.Header>
+                        <panels:AnimationPanel />
+                    </TabItem>
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <ctrl:SymbolIcon Icon="sparkles" Width="15" Height="15" />
+                                <TextBlock Text="{l:Tr Editor_TabAi}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </TabItem.Header>
+                        <panels:AiChatPanel />
+                    </TabItem>
+                </TabControl>
             </Border>
         </Grid>
 
@@ -293,14 +222,24 @@
                                Foreground="{DynamicResource TextSecondaryBrush}" />
                     <TextBlock Text="{Binding ToolHint}" Classes="caption" VerticalAlignment="Center" />
                 </StackPanel>
+
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding DimensionsLabel}" Classes="caption" />
+                    <TextBlock Text="{l:Tr Editor_Cursor}" Classes="caption" />
+                    <TextBlock Text="{Binding #Viewport.HoverText}" FontSize="11" FontFamily="monospace"
+                               Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
                     <TextBlock Text="·" Classes="caption" />
-                    <TextBlock Text="{Binding VolumeLabel}" Classes="caption" />
+                    <TextBlock Text="{Binding VoxelCountLabel}" FontSize="11"
+                               Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
                     <TextBlock Text="{l:Tr Editor_Voxels}" Classes="caption" />
                 </StackPanel>
-                <TextBlock Grid.Column="2" Text="{Binding Backend}" Classes="caption"
-                           HorizontalAlignment="Right" VerticalAlignment="Center" />
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6"
+                            HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding #Viewport.TriangleCount}" Classes="caption" />
+                    <TextBlock Text="tris" Classes="caption" />
+                    <TextBlock Text="·" Classes="caption" />
+                    <TextBlock Text="{Binding Backend}" Classes="caption" />
+                </StackPanel>
             </Grid>
         </Border>
     </Grid>
