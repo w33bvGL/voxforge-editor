@@ -10,14 +10,12 @@
              x:DataType="vm:WelcomeViewModel">
 
     <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-        <!-- Centred, max-width column keeps the screen readable on ultrawide displays. -->
         <Grid HorizontalAlignment="Center" MaxWidth="1120" Margin="48,40">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <!-- ── Brand header ─────────────────────────────────────── -->
             <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,40">
                 <Image Grid.Column="0" Source="/Assets/Icons/png/icon-256.png"
                        Width="56" Height="56" VerticalAlignment="Center" />
@@ -35,10 +33,8 @@
                 </Button>
             </Grid>
 
-            <!-- ── Body: actions | recent ───────────────────────────── -->
             <Grid Grid.Row="1" ColumnDefinitions="320,40,*">
 
-                <!-- Actions -->
                 <StackPanel Grid.Column="0" Spacing="12">
                     <TextBlock Text="START" Classes="overline" Margin="2,0,0,4" />
 
@@ -74,7 +70,6 @@
                     </StackPanel>
                 </StackPanel>
 
-                <!-- Recent -->
                 <Grid Grid.Column="2" RowDefinitions="Auto,*">
                     <TextBlock Grid.Row="0" Text="RECENT" Classes="overline" Margin="2,0,0,12" />
 
@@ -120,7 +115,6 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
-                    <!-- Empty state -->
                     <Border Grid.Row="1" Classes="card" Padding="40" VerticalAlignment="Top"
                             IsVisible="{Binding !HasRecent}">
                         <StackPanel HorizontalAlignment="Center" Spacing="10">

@@ -18,11 +18,6 @@ public interface INavigationService
     void Back();
 }
 
-/// <summary>
-/// Page-level navigation for the shell. Page view-models are produced by factories wired
-/// at composition time, which keeps this service free of construction details and lets it
-/// be created before the view-models it navigates to.
-/// </summary>
 public sealed class NavigationService : ViewModelBase, INavigationService
 {
     private readonly Stack<object> _back = new();

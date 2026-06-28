@@ -8,9 +8,6 @@ using VoxForge.Render;
 
 namespace VoxForge.App.ViewModels;
 
-/// <summary>
-/// The landing screen: brand, primary actions (new / open) and the recent-projects list.
-/// </summary>
 public sealed class WelcomeViewModel : ViewModelBase
 {
     private readonly INavigationService _navigation;
@@ -87,7 +84,6 @@ public sealed class WelcomeViewModel : ViewModelBase
         }
         catch (ProjectLoadException ex)
         {
-            // A stale entry points at a moved/corrupt file — drop it and tell the user.
             _recentStore.Remove(path);
             ReloadRecent();
             await _dialogs.ShowErrorAsync("Couldn't open project", ex.Message);
