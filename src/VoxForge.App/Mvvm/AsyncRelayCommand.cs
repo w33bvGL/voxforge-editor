@@ -2,10 +2,6 @@ using System.Windows.Input;
 
 namespace VoxForge.App.Mvvm;
 
-/// <summary>
-/// Async <see cref="ICommand"/> that disables itself while the operation is in flight,
-/// so double-clicks can't fire overlapping work (new project, open file, …).
-/// </summary>
 public sealed class AsyncRelayCommand : ICommand
 {
     private readonly Func<Task> _execute;

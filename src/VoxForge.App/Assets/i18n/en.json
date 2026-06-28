@@ -1,0 +1,33 @@
+{
+  "Common_Settings": "Settings",
+  "Common_Back": "Back",
+
+  "Welcome_Tagline": "Forge voxels — model, optimise, animate, export.",
+  "Welcome_Start": "START",
+  "Welcome_NewProject": "New project",
+  "Welcome_NewProjectSub": "Start from an empty volume",
+  "Welcome_OpenProject": "Open project…",
+  "Welcome_OpenProjectSub": "Browse for a .vfx file",
+  "Welcome_Recent": "RECENT",
+  "Welcome_NoRecentTitle": "No recent projects",
+  "Welcome_NoRecentSub": "Create a new project to get started — it'll show up here.",
+  "Welcome_RemoveFromRecent": "Remove from recent",
+  "Welcome_OpenError": "Couldn't open project",
+
+  "Settings_Title": "Settings",
+  "Settings_Editor": "EDITOR",
+  "Settings_DefaultProjectSize": "Default project size",
+  "Settings_DefaultProjectSizeSub": "Pre-filled extent when creating a new project.",
+  "Settings_Viewport": "VIEWPORT",
+  "Settings_ShowGrid": "Show grid",
+  "Settings_ShowGridSub": "Draw the ground grid in the viewport.",
+  "Settings_ShowAxes": "Show axes",
+  "Settings_ShowAxesSub": "Draw the X/Y/Z origin gizmo.",
+  "Settings_Storage": "STORAGE",
+  "Settings_StorageDesc": "Settings & recent projects",
+  "Settings_Language": "LANGUAGE",
+  "Settings_LanguageLabel": "Interface language",
+  "Settings_LanguageSub": "Applied immediately across the app.",
+  "Settings_Saved": "Saved",
+  "Settings_SaveChanges": "Save changes"
+}

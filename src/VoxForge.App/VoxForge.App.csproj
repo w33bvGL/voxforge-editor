@@ -7,11 +7,6 @@
     <ApplicationIcon>Assets/Icons/voxforge.ico</ApplicationIcon>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
 
-    <!--
-      HotAvalonia (live XAML reload) pulls in MonoMod, which doesn't support net10 yet
-      and hard-fails the build. Keep it opt-in so Debug builds out of the box; flip this
-      on (or pass -p:EnableHotReload=true) once a net10-compatible HotAvalonia ships.
-    -->
     <EnableHotReload Condition="'$(EnableHotReload)' == ''">false</EnableHotReload>
   </PropertyGroup>
 
@@ -36,7 +31,6 @@
     <AvaloniaResource Include="Assets/**" />
   </ItemGroup>
 
-  <!-- Ensure `dotnet watch` rebuilds when XAML changes (it doesn't watch .axaml by default). -->
   <ItemGroup>
     <Watch Include="**/*.axaml" Exclude="bin/**;obj/**" />
   </ItemGroup>

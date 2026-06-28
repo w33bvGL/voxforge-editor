@@ -1,0 +1,33 @@
+{
+  "Common_Settings": "Կարգավորումներ",
+  "Common_Back": "Հետ",
+
+  "Welcome_Tagline": "Կերտիր վոքսելներ — մոդելավորիր, օպտիմիզացրու, անիմացրու, արտահանիր.",
+  "Welcome_Start": "ՍԿԻԶԲ",
+  "Welcome_NewProject": "Նոր նախագիծ",
+  "Welcome_NewProjectSub": "Սկսել դատարկ ծավալից",
+  "Welcome_OpenProject": "Բացել նախագիծ…",
+  "Welcome_OpenProjectSub": "Ընտրել .vfx ֆայլ",
+  "Welcome_Recent": "ՎԵՐՋԻՆՆԵՐ",
+  "Welcome_NoRecentTitle": "Վերջին նախագծեր չկան",
+  "Welcome_NoRecentSub": "Ստեղծեք նոր նախագիծ՝ սկսելու համար — այն կհայտնվի այստեղ.",
+  "Welcome_RemoveFromRecent": "Հեռացնել վերջիններից",
+  "Welcome_OpenError": "Չհաջողվեց բացել նախագիծը",
+
+  "Settings_Title": "Կարգավորումներ",
+  "Settings_Editor": "ԽՄԲԱԳԻՐ",
+  "Settings_DefaultProjectSize": "Նախագծի չափը ըստ լռելյայնի",
+  "Settings_DefaultProjectSizeSub": "Լրացվում է նոր նախագիծ ստեղծելիս.",
+  "Settings_Viewport": "ԴԻՏԱՊԱՏԿԵՐ",
+  "Settings_ShowGrid": "Ցուցադրել ցանցը",
+  "Settings_ShowGridSub": "Գծել գետնի ցանցը դիտապատկերում.",
+  "Settings_ShowAxes": "Ցուցադրել առանցքները",
+  "Settings_ShowAxesSub": "Գծել X/Y/Z սկզբնակետի գիզմոն.",
+  "Settings_Storage": "ՊԱՀՈՑ",
+  "Settings_StorageDesc": "Կարգավորումներ և վերջին նախագծեր",
+  "Settings_Language": "ԼԵԶՈՒ",
+  "Settings_LanguageLabel": "Ինտերֆեյսի լեզու",
+  "Settings_LanguageSub": "Կիրառվում է անմիջապես ամբողջ հավելվածում.",
+  "Settings_Saved": "Պահպանված է",
+  "Settings_SaveChanges": "Պահպանել փոփոխությունները"
+}

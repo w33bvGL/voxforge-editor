@@ -5,6 +5,7 @@ using Avalonia.Markup.Xaml;
 #if HOT_RELOAD
 using HotAvalonia;
 #endif
+using VoxForge.App.Localization;
 using VoxForge.App.Services;
 using VoxForge.App.ViewModels;
 using VoxForge.App.Views;
@@ -29,19 +30,15 @@ public partial class App : Application
         base.OnFrameworkInitializationCompleted();
     }
 
-    /// <summary>
-    /// Composition root: builds the service graph and wires page navigation by hand.
-    /// One place, no container — small surface, fully traceable.
-    /// </summary>
     private static Window Compose()
     {
         var settings = new SettingsStore();
+        Localizer.Instance.Switch(AppLanguage.FromCode(settings.Current.Language));
+
         var recent = new RecentProjectsStore(max: settings.Current.MaxRecentProjects);
         var projects = new ProjectService();
         var navigation = new NavigationService();
 
-        // The dialog service needs the shell window, which needs the shell view-model,
-        // which needs navigation — so resolve the active window lazily.
         Window? shell = null;
         var dialogs = new DialogService(() => shell, settings);
 

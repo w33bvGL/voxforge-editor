@@ -5,6 +5,9 @@ public sealed class AppSettings
 {
     public string Theme { get; set; } = "Dark";
 
+    /// <summary>UI language code (e.g. <c>en</c>, <c>ru</c>, <c>hy</c>); see <c>Localization/AppLanguage</c>.</summary>
+    public string Language { get; set; } = "en";
+
     /// <summary>Default extent pre-filled in the New Project screen.</summary>
     public int DefaultProjectSize { get; set; } = 32;
 

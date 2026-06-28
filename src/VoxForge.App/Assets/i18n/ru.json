@@ -1,0 +1,33 @@
+{
+  "Common_Settings": "Настройки",
+  "Common_Back": "Назад",
+
+  "Welcome_Tagline": "Куй воксели — моделируй, оптимизируй, анимируй, экспортируй.",
+  "Welcome_Start": "НАЧАЛО",
+  "Welcome_NewProject": "Новый проект",
+  "Welcome_NewProjectSub": "Начать с пустого объёма",
+  "Welcome_OpenProject": "Открыть проект…",
+  "Welcome_OpenProjectSub": "Выбрать файл .vfx",
+  "Welcome_Recent": "НЕДАВНИЕ",
+  "Welcome_NoRecentTitle": "Нет недавних проектов",
+  "Welcome_NoRecentSub": "Создайте новый проект, чтобы начать — он появится здесь.",
+  "Welcome_RemoveFromRecent": "Убрать из недавних",
+  "Welcome_OpenError": "Не удалось открыть проект",
+
+  "Settings_Title": "Настройки",
+  "Settings_Editor": "РЕДАКТОР",
+  "Settings_DefaultProjectSize": "Размер проекта по умолчанию",
+  "Settings_DefaultProjectSizeSub": "Подставляется при создании нового проекта.",
+  "Settings_Viewport": "ОБЛАСТЬ ПРОСМОТРА",
+  "Settings_ShowGrid": "Показывать сетку",
+  "Settings_ShowGridSub": "Рисовать сетку земли во вьюпорте.",
+  "Settings_ShowAxes": "Показывать оси",
+  "Settings_ShowAxesSub": "Рисовать гизмо начала координат X/Y/Z.",
+  "Settings_Storage": "ХРАНИЛИЩЕ",
+  "Settings_StorageDesc": "Настройки и недавние проекты",
+  "Settings_Language": "ЯЗЫК",
+  "Settings_LanguageLabel": "Язык интерфейса",
+  "Settings_LanguageSub": "Применяется сразу во всём приложении.",
+  "Settings_Saved": "Сохранено",
+  "Settings_SaveChanges": "Сохранить изменения"
+}

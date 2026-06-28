@@ -6,7 +6,7 @@
              xmlns:ctrl="using:VoxForge.App.Controls"
              xmlns:welcome="using:VoxForge.App.Views.Welcome"
              mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="820"
-             x:Class="VoxForge.App.Views.WelcomeView"
+             x:Class="VoxForge.App.Views.Welcome.WelcomeView"
              x:DataType="vm:WelcomeViewModel">
 
     <ScrollViewer HorizontalScrollBarVisibility="Disabled">

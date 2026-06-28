@@ -14,4 +14,5 @@ namespace VoxForge.App.Services;
 [JsonSerializable(typeof(List<RecentProject>))]
 [JsonSerializable(typeof(AppSettings))]
 [JsonSerializable(typeof(ProjectManifest))]
+[JsonSerializable(typeof(Dictionary<string, string>))]
 internal sealed partial class AppJsonContext : JsonSerializerContext;
