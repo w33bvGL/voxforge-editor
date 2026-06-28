@@ -1,32 +1,19 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:VoxForge.App.ViewModels.Welcome"
-             xmlns:ctrl="using:VoxForge.App.Controls"
              xmlns:welcome="using:VoxForge.App.Views.Welcome"
-             mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="820"
+             xmlns:ctrl="using:VoxForge.App.Controls"
              x:Class="VoxForge.App.Views.Welcome.WelcomeView"
              x:DataType="vm:WelcomeViewModel">
 
-    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-        <Grid Margin="40,32" RowDefinitions="Auto,*">
+  <Grid ColumnDefinitions="Auto, 360, *">
 
-            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,28">
-                <Button Grid.Column="1" Classes="ghost" Command="{Binding OpenSettingsCommand}"
-                        VerticalAlignment="Center" ToolTip.Tip="Settings" Padding="10">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <ctrl:SymbolIcon Icon="settings" Width="16" Height="16" />
-                        <TextBlock Text="Settings" VerticalAlignment="Center" />
-                    </StackPanel>
-                </Button>
-            </Grid>
+    <welcome:StartPanel Grid.Column="0" VerticalAlignment="Stretch" />
 
-            <Grid Grid.Row="1" ColumnDefinitions="360,32,*">
-                <welcome:StartPanel Grid.Column="0" VerticalAlignment="Top" />
-                <welcome:RecentPanel Grid.Column="2" />
-            </Grid>
-        </Grid>
+    <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled">
+      <welcome:RecentPanel Margin="40,32" />
     </ScrollViewer>
 
+    <welcome:SettingsBar Grid.Column="2" />
+  </Grid>
 </UserControl>

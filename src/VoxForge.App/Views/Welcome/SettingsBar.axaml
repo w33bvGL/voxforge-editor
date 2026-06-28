@@ -1,0 +1,12 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:VoxForge.App.ViewModels.Welcome"
+             xmlns:ctrl="using:VoxForge.App.Controls"
+             x:Class="VoxForge.App.Views.Welcome.SettingsBar"
+             x:DataType="vm:WelcomeViewModel"> <Border BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1,0,0,0" Width="60">
+    <Button Classes="ghost" Command="{Binding OpenSettingsCommand}"
+            VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,20">
+      <ctrl:SymbolIcon Icon="settings" Width="20" Height="20" />
+    </Button>
+  </Border>
+</UserControl>
