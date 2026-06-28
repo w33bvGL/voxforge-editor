@@ -75,16 +75,16 @@ src/VoxForge.App/
 
 ## Нужные размеры
 
-| Размер | Где используется |
-|--------|-----------------|
-| 16×16 | Windows taskbar, Explorer (мелкий), Avalonia title bar |
-| 32×32 | Windows taskbar (стандарт), меню |
-| 48×48 | Windows Explorer (средний) |
-| 64×64 | Linux app list |
-| 128×128 | macOS Finder, Linux |
-| 256×256 | Windows Explorer (крупный), Avalonia `Window.Icon` |
-| 512×512 | macOS Retina, Linux hiDPI |
-| 1024×1024 | macOS Retina @2x, источник для всего |
+| Размер    | Где используется                                       |
+|-----------|--------------------------------------------------------|
+| 16×16     | Windows taskbar, Explorer (мелкий), Avalonia title bar |
+| 32×32     | Windows taskbar (стандарт), меню                       |
+| 48×48     | Windows Explorer (средний)                             |
+| 64×64     | Linux app list                                         |
+| 128×128   | macOS Finder, Linux                                    |
+| 256×256   | Windows Explorer (крупный), Avalonia `Window.Icon`     |
+| 512×512   | macOS Retina, Linux hiDPI                              |
+| 1024×1024 | macOS Retina @2x, источник для всего                   |
 
 ---
 
