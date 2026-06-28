@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:VoxForge.App.ViewModels.Welcome"
+             xmlns:ctrl="using:VoxForge.App.Controls"
+             x:Class="VoxForge.App.Views.Welcome.SettingsBar"
+             x:DataType="vm:WelcomeViewModel">
+
+    <Border Background="{Binding $parent[UserControl].Background}"
+            BorderBrush="{DynamicResource StrokeBrush}"
+            BorderThickness="1,0,0,0"
+            Width="56">
+
+        <Grid RowDefinitions="*,Auto">
+
+            <!-- Mid: help + changelog -->
+            <StackPanel Grid.Row="0"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Spacing="4">
+
+                <Button Classes="icon"
+                        ToolTip.Tip="Changelog">
+                    <ctrl:SymbolIcon Icon="bell" Width="19" Height="19"
+                                     Foreground="{DynamicResource TextMutedBrush}" />
+                </Button>
+
+                <Button Classes="icon"
+                        ToolTip.Tip="Help &amp; Docs">
+                    <ctrl:SymbolIcon Icon="circle-help" Width="19" Height="19"
+                                     Foreground="{DynamicResource TextMutedBrush}" />
+                </Button>
+
+            </StackPanel>
+
+            <!-- Bottom: settings -->
+            <StackPanel Grid.Row="1"
+                        HorizontalAlignment="Center"
+                        Spacing="4"
+                        Margin="0,0,0,20">
+
+                <Border Height="1"
+                        Width="28"
+                        Background="{DynamicResource StrokeBrush}"
+                        HorizontalAlignment="Center"
+                        Margin="0,0,0,4" />
+
+                <Button Classes="icon"
+                        ToolTip.Tip="Settings"
+                        Command="{Binding OpenSettingsCommand}">
+                    <ctrl:SymbolIcon Icon="settings" Width="19" Height="19"
+                                     Foreground="{DynamicResource TextSecondaryBrush}" />
+                </Button>
+
+            </StackPanel>
+
+        </Grid>
+    </Border>
+</UserControl>
