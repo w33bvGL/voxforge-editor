@@ -4,23 +4,12 @@
         xmlns:conv="using:VoxForge.App.Converters"
         xmlns:svg="using:Avalonia.Svg.Skia">
 
-    <!-- ════════════════════════════════════════════════════════════════
-         VoxForge control styles. Built on FluentTheme but re-skinned to a
-         tight, tool-grade look: flat surfaces, 1px strokes, one accent.
-         ════════════════════════════════════════════════════════════════ -->
-
-    <!-- ── SymbolIcon ─────────────────────────────────────────────── -->
     <Style Selector="ctrl|SymbolIcon">
         <Setter Property="Width" Value="18" />
         <Setter Property="Height" Value="18" />
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <!--
-                  Renders a Lucide SVG (Assets/Icons/lucide/<Icon>.svg) and tints it via CSS.
-                  EnableCache is off so the picture re-renders when Foreground changes on
-                  hover/selection; the CSS rule overrides Lucide's stroke="currentColor".
-                -->
                 <svg:Svg Stretch="Uniform" EnableCache="False"
                          Path="{TemplateBinding Icon, Converter={x:Static conv:IconSourceConverter.Instance}}">
                     <svg:Svg.Css>
@@ -35,7 +24,6 @@
         </Setter>
     </Style>
 
-    <!-- ── Typography helpers ─────────────────────────────────────── -->
     <Style Selector="TextBlock.h1">
         <Setter Property="FontSize" Value="28" />
         <Setter Property="FontWeight" Value="SemiBold" />
@@ -57,7 +45,6 @@
         <Setter Property="LetterSpacing" Value="1.4" />
     </Style>
 
-    <!-- ── Card / panel surface ───────────────────────────────────── -->
     <Style Selector="Border.card">
         <Setter Property="Background" Value="{DynamicResource SurfacePanelBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource StrokeBrush}" />
@@ -65,8 +52,6 @@
         <Setter Property="CornerRadius" Value="{StaticResource RadiusMedium}" />
     </Style>
 
-    <!-- ── Buttons ────────────────────────────────────────────────── -->
-    <!-- Base: secondary / neutral -->
     <Style Selector="Button">
         <Setter Property="Background" Value="{DynamicResource SurfaceElevatedBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
@@ -96,7 +81,6 @@
         <Setter Property="Opacity" Value="0.45" />
     </Style>
 
-    <!-- Primary / accent -->
     <Style Selector="Button.accent">
         <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
         <Setter Property="Foreground" Value="#1A1206" />
@@ -111,7 +95,6 @@
         <Setter Property="Background" Value="{DynamicResource AccentPressedBrush}" />
     </Style>
 
-    <!-- Ghost / borderless -->
     <Style Selector="Button.ghost">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
@@ -122,7 +105,6 @@
         <Setter Property="BorderBrush" Value="Transparent" />
     </Style>
 
-    <!-- Compact icon button (toolbar) -->
     <Style Selector="Button.icon">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
@@ -140,7 +122,6 @@
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
     </Style>
 
-    <!-- ── Tool palette toggle ────────────────────────────────────── -->
     <Style Selector="ToggleButton.tool">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
@@ -168,7 +149,6 @@
         <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
     </Style>
 
-    <!-- ── TextBox ────────────────────────────────────────────────── -->
     <Style Selector="TextBox">
         <Setter Property="Background" Value="{DynamicResource SurfaceBaseBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource StrokeStrongBrush}" />
@@ -181,7 +161,6 @@
         <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
     </Style>
 
-    <!-- ── Scrollbars: thin, unobtrusive ──────────────────────────── -->
     <Style Selector="ScrollBar:vertical">
         <Setter Property="Background" Value="Transparent" />
     </Style>
