@@ -8,10 +8,10 @@
   <Border BorderBrush="{DynamicResource StrokeBrush}"
           BorderThickness="1,0,0,0"
           Width="60"
-          Background="{DynamicResource BackgroundBrush}">
+          Background="{Binding $parent[UserControl].Background}">
     <Button Classes="ghost" Command="{Binding OpenSettingsCommand}"
-            VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,20">
-      <ctrl:SymbolIcon Icon="settings" Width="20" Height="20" />
+            VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,32">
+      <ctrl:SymbolIcon Icon="settings" Width="20" Height="20" Foreground="{DynamicResource TextSecondaryBrush}" />
     </Button>
   </Border>
 </UserControl>
