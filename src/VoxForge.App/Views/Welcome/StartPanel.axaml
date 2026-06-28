@@ -9,7 +9,7 @@
         <Grid RowDefinitions="Auto, *, Auto" Margin="40,32">
 
             <StackPanel Grid.Row="0" HorizontalAlignment="Center" Spacing="8">
-                <Image Source="/Assets/Icons/png/icon-256.png" Width="100" Height="100" HorizontalAlignment="Center" />
+                <Image Source="/Assets/Icons/png/icon-256.png" Width="185" Height="185" HorizontalAlignment="Center" />
                 <TextBlock Text="VoxForge" Classes="h1" HorizontalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,16,0,0" />
                 <TextBlock Text="{Binding Tagline}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="{DynamicResource FontSizeBody}" HorizontalAlignment="Center" />
             </StackPanel>

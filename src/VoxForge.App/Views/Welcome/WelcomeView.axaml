@@ -4,7 +4,9 @@
              xmlns:welcome="using:VoxForge.App.Views.Welcome"
              x:Class="VoxForge.App.Views.Welcome.WelcomeView"
              x:DataType="vm:WelcomeViewModel"
-             Background="{DynamicResource AppBackdropBrush}"> <Grid ColumnDefinitions="360, *, 60"> <welcome:StartPanel Grid.Column="0" Background="{DynamicResource SurfacePanelBrush}" />
+             Background="{DynamicResource AppBackdropBrush}"> <Grid ColumnDefinitions="360, *, 60">
+
+    <welcome:StartPanel Grid.Column="0" Background="{DynamicResource SurfacePanelBrush}" />
 
     <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled">
       <welcome:RecentPanel Margin="40,32" />
