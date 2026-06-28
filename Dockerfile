@@ -19,7 +19,7 @@ COPY src/VoxForge.AI/VoxForge.AI.csproj                    src/VoxForge.AI/
 COPY tests/VoxForge.Core.Tests/VoxForge.Core.Tests.csproj  tests/VoxForge.Core.Tests/
 
 RUN --mount=type=cache,target=/root/.nuget/packages,sharing=locked \
-    dotnet restore
+    dotnet restore -p:Configuration=Release
 
 # ----------------------------------------------------------------------------
 # build — compile everything.
