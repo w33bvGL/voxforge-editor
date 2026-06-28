@@ -14,4 +14,23 @@ public sealed class AppSettings
     public bool ShowViewportAxes { get; set; } = true;
 
     public int MaxRecentProjects { get; set; } = 12;
+
+    // ── Viewport gizmo ───────────────────────────────────────────────────────────────────────
+    /// <summary>Whether the orientation gizmo + coordinate HUD are shown over the viewport.</summary>
+    public bool ShowGizmo { get; set; } = true;
+
+    /// <summary>Which corner the gizmo sits in: TopLeft, TopRight, BottomLeft, BottomRight.</summary>
+    public string GizmoCorner { get; set; } = "BottomLeft";
+
+    // ── AI assistant ─────────────────────────────────────────────────────────────────────────
+    /// <summary>Active provider: None, Anthropic, OpenAI, or Gemini.</summary>
+    public string AiProvider { get; set; } = "None";
+
+    public string AnthropicApiKey { get; set; } = "";
+    public string OpenAiApiKey { get; set; } = "";
+    public string GeminiApiKey { get; set; } = "";
+
+    public string AnthropicModel { get; set; } = "claude-opus-4-8";
+    public string OpenAiModel { get; set; } = "gpt-4o";
+    public string GeminiModel { get; set; } = "gemini-2.0-flash";
 }

@@ -50,6 +50,9 @@
 <sections:LanguageSection
                         IsVisible="{Binding IsLanguageSelected}" />
 
+                    <sections:AiSection
+                        IsVisible="{Binding IsAiSelected}" />
+
                     <sections:StorageSection
                         IsVisible="{Binding IsStorageSelected}" />
 

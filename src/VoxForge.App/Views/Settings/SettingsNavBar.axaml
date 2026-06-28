@@ -75,6 +75,16 @@
             </Button>
 
             <Button Classes="nav"
+                    Classes.selected="{Binding IsAiSelected}"
+                    Command="{Binding SelectSectionCommand}"
+                    CommandParameter="ai">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <ctrl:SymbolIcon Icon="sparkles" Width="16" Height="16" />
+                    <TextBlock Text="{l:Tr Settings_Ai}" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <Button Classes="nav"
                     Classes.selected="{Binding IsStorageSelected}"
                     Command="{Binding SelectSectionCommand}"
                     CommandParameter="storage">

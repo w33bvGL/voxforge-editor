@@ -1,8 +1,12 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Threading;
 using System.Windows.Input;
+using Avalonia.Layout;
 using Avalonia.Media;
+using VoxForge.AI;
 using VoxForge.App.Editor;
+using VoxForge.App.Localization;
 using VoxForge.App.Models;
 using VoxForge.App.Mvvm;
 using VoxForge.App.Services;
@@ -22,7 +26,9 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
     private readonly IProjectService _projects;
     private readonly IDialogService _dialogs;
     private readonly IRecentProjectsStore _recentStore;
+    private readonly ISettingsStore _settings;
     private readonly AsyncRelayCommand _saveCommand;
+    private readonly AsyncRelayCommand _sendChatCommand;
     private readonly RelayCommand _removeLayerCommand;
     private readonly RelayCommand _undoCommand;
     private readonly RelayCommand _redoCommand;
@@ -31,6 +37,8 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
     private LayerViewModel? _selectedLayer;
     private bool _hasUnsavedChanges;
     private int _layerCounter = 1;
+    private string _chatInput = "";
+    private bool _isAiBusy;
 
     public EditorViewModel(
         VoxelProject project,
@@ -46,9 +54,15 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
         _dialogs = dialogs;
         _recentStore = recentStore;
 
+        _settings = settings;
+        ChatMessages.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasChat));
         _hasUnsavedChanges = !project.IsSaved;
         ShowGrid = settings.Current.ShowViewportGrid;
         ShowAxes = settings.Current.ShowViewportAxes;
+        ShowGizmo = settings.Current.ShowGizmo;
+        var corner = settings.Current.GizmoCorner ?? "BottomLeft";
+        GizmoHAlignment = corner.Contains("Right") ? HorizontalAlignment.Right : HorizontalAlignment.Left;
+        GizmoVAlignment = corner.Contains("Top") ? VerticalAlignment.Top : VerticalAlignment.Bottom;
 
         Workspace = new VoxelWorkspace(project.Dimensions.Width, project.Dimensions.Height, project.Dimensions.Depth);
         Workspace.HistoryChanged += OnHistoryChanged;
@@ -60,6 +74,7 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
         _selectedLayer = Layers[0];
 
         _saveCommand = new AsyncRelayCommand(SaveAsync);
+        _sendChatCommand = new AsyncRelayCommand(SendChatAsync, () => !string.IsNullOrWhiteSpace(_chatInput));
         _removeLayerCommand = new RelayCommand(RemoveLayer, () => Layers.Count > 1 && _selectedLayer is not null);
         _undoCommand = new RelayCommand(Workspace.Undo, () => Workspace.CanUndo);
         _redoCommand = new RelayCommand(Workspace.Redo, () => Workspace.CanRedo);
@@ -87,6 +102,56 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
     public bool ShowGrid { get; }
 
     public bool ShowAxes { get; }
+
+    // ── Viewport gizmo placement (from settings) ─────────────────────────────────────────────
+    public bool ShowGizmo { get; }
+
+    public HorizontalAlignment GizmoHAlignment { get; }
+
+    public VerticalAlignment GizmoVAlignment { get; }
+
+    // ── AI assistant ─────────────────────────────────────────────────────────────────────────
+    public ObservableCollection<AiChatMessage> ChatMessages { get; } = [];
+
+    public bool HasChat => ChatMessages.Count > 0;
+
+    public string ChatInput
+    {
+        get => _chatInput;
+        set
+        {
+            if (SetField(ref _chatInput, value))
+                _sendChatCommand.RaiseCanExecuteChanged();
+        }
+    }
+
+    public bool IsAiBusy
+    {
+        get => _isAiBusy;
+        private set
+        {
+            if (SetField(ref _isAiBusy, value))
+                OnPropertyChanged(nameof(IsAiIdle));
+        }
+    }
+
+    public bool IsAiIdle => !_isAiBusy;
+
+    public string AiProviderName => _settings.Current.AiProvider;
+
+    public ICommand SendChatCommand => _sendChatCommand;
+
+    // ── Model statistics ─────────────────────────────────────────────────────────────────────
+    public string FillPercentLabel
+    {
+        get
+        {
+            long total = (long)Project.Dimensions.Width * Project.Dimensions.Height * Project.Dimensions.Depth;
+            return total == 0 ? "0%" : $"{Workspace.VoxelCount * 100.0 / total:0.##}%";
+        }
+    }
+
+    public string ChunkCountLabel => Workspace.Map.Chunks.Count.ToString("N0");
 
     public EditorTool SelectedTool
     {
@@ -158,6 +223,77 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
         _redoCommand.RaiseCanExecuteChanged();
         HasUnsavedChanges = true;
         OnPropertyChanged(nameof(VoxelCountLabel));
+        OnPropertyChanged(nameof(FillPercentLabel));
+        OnPropertyChanged(nameof(ChunkCountLabel));
+    }
+
+    private async Task SendChatAsync()
+    {
+        var text = _chatInput.Trim();
+        if (text.Length == 0)
+            return;
+
+        var config = BuildAiConfig();
+        if (!config.IsReady)
+        {
+            ChatMessages.Add(new AiChatMessage(false, Localizer.Instance["Editor_AiNoKey"], isError: true));
+            return;
+        }
+
+        ChatMessages.Add(new AiChatMessage(true, text));
+        ChatInput = "";
+        IsAiBusy = true;
+        try
+        {
+            var provider = AiProviderFactory.Create(config);
+            var history = ChatMessages
+                .Where(m => !m.IsError)
+                .Select(m => new AiMessage(m.IsUser ? AiRole.User : AiRole.Assistant, m.Text))
+                .ToList();
+            var system = AiPrompts.System(Workspace.Width, Workspace.Height, Workspace.Depth);
+
+            // ConfigureAwait(true) in the command keeps us on the UI thread, so the voxel
+            // edit + meshing below run where they must.
+            var reply = await provider.CompleteAsync(system, history, CancellationToken.None);
+
+            if (BuildPlanParser.TryParse(reply, out var plan, out var prose))
+            {
+                var written = Workspace.ApplyVoxels(
+                    plan.Expand(Workspace.Width, Workspace.Height, Workspace.Depth),
+                    plan.ClearFirst,
+                    "AI build");
+                var note = string.IsNullOrWhiteSpace(prose) ? plan.Summary : prose;
+                if (string.IsNullOrWhiteSpace(note))
+                    note = Localizer.Instance["Editor_AiBuilt"];
+                ChatMessages.Add(new AiChatMessage(false, $"{note}\n✓ {written:N0} {Localizer.Instance["Editor_Voxels"]}"));
+            }
+            else
+            {
+                ChatMessages.Add(new AiChatMessage(false,
+                    string.IsNullOrWhiteSpace(reply) ? Localizer.Instance["Editor_AiNoReply"] : reply.Trim()));
+            }
+        }
+        catch (Exception ex)
+        {
+            ChatMessages.Add(new AiChatMessage(false, ex.Message, isError: true));
+        }
+        finally
+        {
+            IsAiBusy = false;
+        }
+    }
+
+    private AiConfig BuildAiConfig()
+    {
+        var s = _settings.Current;
+        return s.AiProvider switch
+        {
+            "Anthropic" => new AiConfig(AiProviderKind.Anthropic, s.AnthropicApiKey, s.AnthropicModel),
+            "OpenAI" => new AiConfig(AiProviderKind.OpenAI, s.OpenAiApiKey, s.OpenAiModel),
+            "Gemini" => new AiConfig(AiProviderKind.Gemini, s.GeminiApiKey, s.GeminiModel),
+            // "None" / unset → empty key so IsReady is false and the chat asks the user to pick one.
+            _ => new AiConfig(AiProviderKind.Anthropic, "", s.AnthropicModel),
+        };
     }
 
     private void OnPaletteChanged(object? sender, PropertyChangedEventArgs e)

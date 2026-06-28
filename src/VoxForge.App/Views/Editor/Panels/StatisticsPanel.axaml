@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:ctrl="using:VoxForge.App.Controls"
+             xmlns:l="using:VoxForge.App.Localization"
+             mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="520"
+             x:Class="VoxForge.App.Views.Editor.Panels.StatisticsPanel"
+             x:DataType="vm:EditorViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Grid.statrow">
+            <Setter Property="Margin" Value="14,9" />
+        </Style>
+        <Style Selector="Grid.statrow > TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Grid.statrow > TextBlock.k">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        </Style>
+        <Style Selector="Grid.statrow > TextBlock.v">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontFamily" Value="monospace" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer>
+        <StackPanel Margin="16" Spacing="14">
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <ctrl:SymbolIcon Icon="boxes" Width="16" Height="16" Foreground="{DynamicResource AccentBrush}" />
+                <TextBlock Text="{l:Tr Editor_Statistics}" Classes="overline" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <!-- Model -->
+            <StackPanel Spacing="6">
+                <TextBlock Text="{l:Tr Editor_StatModel}" Classes="caption" Margin="2,0" />
+                <Border Classes="card" Padding="0">
+                    <StackPanel>
+                        <Grid Classes="statrow" ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0" Classes="k" Text="{l:Tr Editor_StatDimensions}" />
+                            <TextBlock Grid.Column="1" Classes="v" Text="{Binding DimensionsLabel}" />
+                        </Grid>
+                        <Border Height="1" Background="{DynamicResource StrokeBrush}" Margin="14,0" />
+                        <Grid Classes="statrow" ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0" Classes="k" Text="{l:Tr Editor_StatVolume}" />
+                            <TextBlock Grid.Column="1" Classes="v" Text="{Binding VolumeLabel}" />
+                        </Grid>
+                        <Border Height="1" Background="{DynamicResource StrokeBrush}" Margin="14,0" />
+                        <Grid Classes="statrow" ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0" Classes="k" Text="{l:Tr Editor_StatVoxels}" />
+                            <TextBlock Grid.Column="1" Classes="v" Text="{Binding VoxelCountLabel}" />
+                        </Grid>
+                        <Border Height="1" Background="{DynamicResource StrokeBrush}" Margin="14,0" />
+                        <Grid Classes="statrow" ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0" Classes="k" Text="{l:Tr Editor_StatFill}" />
+                            <TextBlock Grid.Column="1" Classes="v" Text="{Binding FillPercentLabel}" />
+                        </Grid>
+                        <Border Height="1" Background="{DynamicResource StrokeBrush}" Margin="14,0" />
+                        <Grid Classes="statrow" ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0" Classes="k" Text="{l:Tr Editor_StatChunks}" />
+                            <TextBlock Grid.Column="1" Classes="v" Text="{Binding ChunkCountLabel}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Render -->
+            <StackPanel Spacing="6">
+                <TextBlock Text="{l:Tr Editor_StatRender}" Classes="caption" Margin="2,0" />
+                <Border Classes="card" Padding="0">
+                    <Grid Classes="statrow" ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Classes="k" Text="{l:Tr Editor_StatBackend}" />
+                        <TextBlock Grid.Column="1" Classes="v" Text="{Binding Backend}" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

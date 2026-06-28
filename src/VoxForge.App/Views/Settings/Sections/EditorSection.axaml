@@ -69,6 +69,37 @@
                                   VerticalAlignment="Center" />
                 </Grid>
 
+                <Border Height="1" Background="{DynamicResource StrokeBrush}" Margin="20,0" />
+
+                <!-- Show gizmo row -->
+                <Grid ColumnDefinitions="*,Auto" Margin="20,16">
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="3">
+                        <TextBlock Text="{l:Tr Settings_ShowGizmo}"
+                                   FontSize="13" FontWeight="Medium"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="{l:Tr Settings_ShowGizmoSub}" Classes="caption" />
+                    </StackPanel>
+                    <ToggleSwitch Grid.Column="1"
+                                  IsChecked="{Binding ShowGizmo}"
+                                  OnContent="" OffContent=""
+                                  VerticalAlignment="Center" />
+                </Grid>
+
+                <Border Height="1" Background="{DynamicResource StrokeBrush}" Margin="20,0" />
+
+                <!-- Gizmo corner row -->
+                <Grid ColumnDefinitions="*,Auto" Margin="20,16">
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="3">
+                        <TextBlock Text="{l:Tr Settings_GizmoCorner}"
+                                   FontSize="13" FontWeight="Medium"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="{l:Tr Settings_GizmoCornerSub}" Classes="caption" />
+                    </StackPanel>
+                    <ComboBox Grid.Column="1" MinWidth="140"
+                              ItemsSource="{Binding GizmoCorners}"
+                              SelectedItem="{Binding GizmoCorner}" />
+                </Grid>
+
             </StackPanel>
         </Border>
 

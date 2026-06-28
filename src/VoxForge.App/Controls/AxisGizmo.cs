@@ -39,7 +39,7 @@ public sealed class AxisGizmo : Control
             return;
 
         var center = new Point(Bounds.Width / 2, Bounds.Height / 2);
-        var radius = size / 2 - 9;
+        var radius = size / 2 - 11;
 
         // View basis from yaw/pitch — must match OrbitCamera so the gizmo and scene agree.
         double cp = Math.Cos(Pitch), sp = Math.Sin(Pitch);
@@ -47,27 +47,40 @@ public sealed class AxisGizmo : Control
         var right = Normalize(Cross(forward, (0, 1, 0)));
         var up = Normalize(Cross(right, forward));
 
-        (string Label, Color Color, (double, double, double) Dir)[] axes =
+        // Six handles: a bright, labelled positive end and a dim, hollow negative stub per axis.
+        (string Label, Color Color, (double, double, double) Dir, bool Positive)[] handles =
         [
-            ("X", ColX, (1, 0, 0)),
-            ("Y", ColY, (0, 1, 0)),
-            ("Z", ColZ, (0, 0, 1)),
+            ("X", ColX, (1, 0, 0), true),
+            ("Y", ColY, (0, 1, 0), true),
+            ("Z", ColZ, (0, 0, 1), true),
+            ("", ColX, (-1, 0, 0), false),
+            ("", ColY, (0, -1, 0), false),
+            ("", ColZ, (0, 0, -1), false),
         ];
 
-        // Painter's order: draw the axis pointing away from the camera first.
-        foreach (var axis in axes.OrderByDescending(a => Dot(a.Dir, forward)))
+        // Painter's order: things pointing away from the camera draw first.
+        foreach (var h in handles.OrderBy(a => -Dot(a.Dir, forward)))
         {
-            var sx = Dot(axis.Dir, right);
-            var sy = Dot(axis.Dir, up);
+            var sx = Dot(h.Dir, right);
+            var sy = Dot(h.Dir, up);
             var tip = new Point(center.X + sx * radius, center.Y - sy * radius);
+            var brush = new SolidColorBrush(h.Color);
 
-            var pen = new Pen(new SolidColorBrush(axis.Color), 1.8);
-            context.DrawLine(pen, center, tip);
-            context.DrawEllipse(new SolidColorBrush(axis.Color), null, tip, 2.4, 2.4);
-
-            var text = new FormattedText(axis.Label, CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-                new Typeface("Inter"), 9, new SolidColorBrush(axis.Color));
-            context.DrawText(text, new Point(tip.X - text.Width / 2, tip.Y - text.Height / 2));
+            if (h.Positive)
+            {
+                context.DrawLine(new Pen(brush, 2.0), center, tip);
+                context.DrawEllipse(brush, null, tip, 6.5, 6.5);
+                var text = new FormattedText(h.Label, CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+                    new Typeface("Inter", FontStyle.Normal, FontWeight.SemiBold), 9,
+                    new SolidColorBrush(Color.FromRgb(0x14, 0x14, 0x16)));
+                context.DrawText(text, new Point(tip.X - text.Width / 2, tip.Y - text.Height / 2 - 0.5));
+            }
+            else
+            {
+                var dim = new SolidColorBrush(h.Color, 0.55);
+                context.DrawLine(new Pen(dim, 1.4), center, tip);
+                context.DrawEllipse(null, new Pen(dim, 1.6), tip, 3.2, 3.2);
+            }
         }
     }
 

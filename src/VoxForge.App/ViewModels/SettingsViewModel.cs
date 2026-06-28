@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Windows.Input;
+using VoxForge.AI;
 using VoxForge.App.Localization;
 using VoxForge.App.Models;
 using VoxForge.App.Mvvm;
@@ -13,8 +14,18 @@ public sealed class SettingsViewModel : ViewModelBase
     private int _defaultProjectSize;
     private bool _showViewportGrid;
     private bool _showViewportAxes;
+    private bool _showGizmo;
+    private string _gizmoCorner;
     private AppLanguage _language;
     private string _selectedSection = "editor";
+
+    private string _aiProvider;
+    private string _anthropicApiKey;
+    private string _openAiApiKey;
+    private string _geminiApiKey;
+    private string _anthropicModel;
+    private string _openAiModel;
+    private string _geminiModel;
 
     public SettingsViewModel(INavigationService navigation, ISettingsStore store)
     {
@@ -24,7 +35,17 @@ public sealed class SettingsViewModel : ViewModelBase
         _defaultProjectSize = s.DefaultProjectSize;
         _showViewportGrid = s.ShowViewportGrid;
         _showViewportAxes = s.ShowViewportAxes;
+        _showGizmo = s.ShowGizmo;
+        _gizmoCorner = s.GizmoCorner;
         _language = AppLanguage.FromCode(s.Language);
+
+        _aiProvider = s.AiProvider;
+        _anthropicApiKey = s.AnthropicApiKey;
+        _openAiApiKey = s.OpenAiApiKey;
+        _geminiApiKey = s.GeminiApiKey;
+        _anthropicModel = s.AnthropicModel;
+        _openAiModel = s.OpenAiModel;
+        _geminiModel = s.GeminiModel;
 
         BackCommand = new RelayCommand(navigation.Back);
         SelectSectionCommand = new RelayCommand<string>(key => SelectedSection = key ?? "editor");
@@ -34,6 +55,10 @@ public sealed class SettingsViewModel : ViewModelBase
     public IReadOnlyList<int> SizePresets { get; } = [16, 32, 64, 128, 256];
 
     public IReadOnlyList<AppLanguage> Languages => AppLanguage.All;
+
+    public IReadOnlyList<string> GizmoCorners { get; } = ["TopLeft", "TopRight", "BottomLeft", "BottomRight"];
+
+    public IReadOnlyList<string> AiProviders { get; } = ["None", "Anthropic", "OpenAI", "Gemini"];
 
     public string SelectedSection
     {
@@ -45,6 +70,7 @@ public sealed class SettingsViewModel : ViewModelBase
                 OnPropertyChanged(nameof(IsEditorSelected));
                 OnPropertyChanged(nameof(IsLanguageSelected));
                 OnPropertyChanged(nameof(IsStorageSelected));
+                OnPropertyChanged(nameof(IsAiSelected));
             }
         }
     }
@@ -52,6 +78,7 @@ public sealed class SettingsViewModel : ViewModelBase
     public bool IsEditorSelected => _selectedSection == "editor";
     public bool IsLanguageSelected => _selectedSection == "language";
     public bool IsStorageSelected => _selectedSection == "storage";
+    public bool IsAiSelected => _selectedSection == "ai";
 
     public int DefaultProjectSize
     {
@@ -71,6 +98,18 @@ public sealed class SettingsViewModel : ViewModelBase
         set { if (SetField(ref _showViewportAxes, value)) SaveSilent(); }
     }
 
+    public bool ShowGizmo
+    {
+        get => _showGizmo;
+        set { if (SetField(ref _showGizmo, value)) SaveSilent(); }
+    }
+
+    public string GizmoCorner
+    {
+        get => _gizmoCorner;
+        set { if (SetField(ref _gizmoCorner, value)) SaveSilent(); }
+    }
+
     public AppLanguage Language
     {
         get => _language;
@@ -81,6 +120,76 @@ public sealed class SettingsViewModel : ViewModelBase
                 Localizer.Instance.Switch(value);
                 SaveSilent();
             }
+        }
+    }
+
+    // ── AI ───────────────────────────────────────────────────────────────────────────────────
+
+    public string AiProvider
+    {
+        get => _aiProvider;
+        set
+        {
+            if (SetField(ref _aiProvider, value))
+            {
+                SaveSilent();
+                OnPropertyChanged(nameof(IsProviderSelected));
+                OnPropertyChanged(nameof(CurrentModels));
+                OnPropertyChanged(nameof(CurrentApiKey));
+                OnPropertyChanged(nameof(CurrentModel));
+            }
+        }
+    }
+
+    /// <summary>True once a real provider (not "None") is chosen — gates the key/model card.</summary>
+    public bool IsProviderSelected => _aiProvider is "Anthropic" or "OpenAI" or "Gemini";
+
+    /// <summary>Models offered for the active provider.</summary>
+    public IReadOnlyList<string> CurrentModels => AiCatalog.For(_aiProvider);
+
+    /// <summary>API key for the active provider, routed to its own backing field.</summary>
+    public string CurrentApiKey
+    {
+        get => _aiProvider switch
+        {
+            "OpenAI" => _openAiApiKey,
+            "Gemini" => _geminiApiKey,
+            _ => _anthropicApiKey,
+        };
+        set
+        {
+            var changed = _aiProvider switch
+            {
+                "OpenAI" => SetField(ref _openAiApiKey, value),
+                "Gemini" => SetField(ref _geminiApiKey, value),
+                _ => SetField(ref _anthropicApiKey, value),
+            };
+            if (changed)
+                SaveSilent();
+        }
+    }
+
+    /// <summary>Selected model for the active provider, routed to its own backing field.</summary>
+    public string CurrentModel
+    {
+        get => _aiProvider switch
+        {
+            "OpenAI" => _openAiModel,
+            "Gemini" => _geminiModel,
+            _ => _anthropicModel,
+        };
+        set
+        {
+            if (value is null)
+                return;
+            var changed = _aiProvider switch
+            {
+                "OpenAI" => SetField(ref _openAiModel, value),
+                "Gemini" => SetField(ref _geminiModel, value),
+                _ => SetField(ref _anthropicModel, value),
+            };
+            if (changed)
+                SaveSilent();
         }
     }
 
@@ -99,6 +208,15 @@ public sealed class SettingsViewModel : ViewModelBase
             ShowViewportGrid = _showViewportGrid,
             ShowViewportAxes = _showViewportAxes,
             MaxRecentProjects = _store.Current.MaxRecentProjects,
+            ShowGizmo = _showGizmo,
+            GizmoCorner = _gizmoCorner,
+            AiProvider = _aiProvider,
+            AnthropicApiKey = _anthropicApiKey,
+            OpenAiApiKey = _openAiApiKey,
+            GeminiApiKey = _geminiApiKey,
+            AnthropicModel = _anthropicModel,
+            OpenAiModel = _openAiModel,
+            GeminiModel = _geminiModel,
         });
 
     private static void OpenDataDirectory()

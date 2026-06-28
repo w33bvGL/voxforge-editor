@@ -3,35 +3,78 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:editor="using:VoxForge.App.ViewModels.Editor"
              xmlns:ctrl="using:VoxForge.App.Controls"
              xmlns:l="using:VoxForge.App.Localization"
              mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="520"
              x:Class="VoxForge.App.Views.Editor.Panels.AiChatPanel"
              x:DataType="vm:EditorViewModel">
 
-    <!-- Design only: the AI assistant dock. The HTTP client + scene executor land in Phase 4. -->
+    <UserControl.Styles>
+        <Style Selector="Border.bubble">
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="11,8" />
+            <Setter Property="MaxWidth" Value="250" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceElevatedBrush}" />
+        </Style>
+        <Style Selector="Border.bubble.user">
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+        </Style>
+        <Style Selector="Border.bubble.error">
+            <Setter Property="Background" Value="#3A1E1E" />
+        </Style>
+        <Style Selector="Border.bubble TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+        <Style Selector="Border.bubble.error TextBlock">
+            <Setter Property="Foreground" Value="#F2B8B5" />
+        </Style>
+    </UserControl.Styles>
+
     <Grid RowDefinitions="Auto,*,Auto" Margin="16">
 
         <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
             <ctrl:SymbolIcon Icon="sparkles" Width="16" Height="16" Foreground="{DynamicResource AccentBrush}" />
             <TextBlock Text="{l:Tr Editor_AiTitle}" Classes="overline" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding AiProviderName}" Classes="caption" VerticalAlignment="Center" />
         </StackPanel>
 
         <!-- Conversation -->
         <ScrollViewer Grid.Row="1">
             <StackPanel Spacing="10">
+                <!-- Intro hint shown until the first message -->
                 <Border CornerRadius="10" Padding="12" Background="{DynamicResource SurfaceElevatedBrush}"
-                        HorizontalAlignment="Left" MaxWidth="240">
-                    <StackPanel Spacing="6">
-                        <StackPanel Orientation="Horizontal" Spacing="6">
-                            <ctrl:SymbolIcon Icon="sparkles" Width="13" Height="13"
-                                             Foreground="{DynamicResource AccentBrush}" />
-                            <TextBlock Text="{l:Tr Editor_AiTitle}" FontSize="11" FontWeight="SemiBold"
-                                       Foreground="{DynamicResource TextSecondaryBrush}" />
-                        </StackPanel>
-                        <TextBlock Text="{l:Tr Editor_AiHint}" TextWrapping="Wrap" FontSize="12"
-                                   Foreground="{DynamicResource TextPrimaryBrush}" />
-                    </StackPanel>
+                        HorizontalAlignment="Left" MaxWidth="250"
+                        IsVisible="{Binding !HasChat}">
+                    <TextBlock Text="{l:Tr Editor_AiHint}" TextWrapping="Wrap" FontSize="12"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                </Border>
+
+                <ItemsControl ItemsSource="{Binding ChatMessages}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Spacing="10" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="editor:AiChatMessage">
+                            <Border Classes="bubble"
+                                    Classes.user="{Binding IsUser}"
+                                    Classes.error="{Binding IsError}">
+                                <TextBlock Text="{Binding Text}" />
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Border CornerRadius="10" Padding="11,8" Background="{DynamicResource SurfaceElevatedBrush}"
+                        HorizontalAlignment="Left" IsVisible="{Binding IsAiBusy}">
+                    <TextBlock Text="{l:Tr Editor_AiThinking}" FontSize="12"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
                 </Border>
             </StackPanel>
         </ScrollViewer>
@@ -39,9 +82,14 @@
         <!-- Composer -->
         <Border Grid.Row="2" Classes="card" Padding="6" Margin="0,12,0,0">
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
-                <TextBox Grid.Column="0" Watermark="{l:Tr Editor_AiPlaceholder}" BorderThickness="0"
-                         Background="Transparent" IsEnabled="False" VerticalAlignment="Center" />
-                <Button Grid.Column="1" Classes="accent" Padding="9" IsEnabled="False"
+                <TextBox x:Name="Composer" Grid.Column="0"
+                         Text="{Binding ChatInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         Watermark="{l:Tr Editor_AiPlaceholder}" BorderThickness="0"
+                         AcceptsReturn="False"
+                         Background="Transparent" VerticalAlignment="Center"
+                         KeyDown="OnComposerKeyDown" />
+                <Button Grid.Column="1" Classes="accent" Padding="9"
+                        Command="{Binding SendChatCommand}"
                         ToolTip.Tip="{l:Tr Editor_Send}">
                     <ctrl:SymbolIcon Icon="arrow-up" Width="15" Height="15" Foreground="#1A1206" />
                 </Button>

@@ -4,4 +4,9 @@
     <ProjectReference Include="..\VoxForge.Core\VoxForge.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Claude goes through the official Anthropic SDK; OpenAI + Gemini use HttpClient. -->
+    <PackageReference Include="Anthropic" />
+  </ItemGroup>
+
 </Project>

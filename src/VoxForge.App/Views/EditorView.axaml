@@ -162,19 +162,32 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- XYZ space map (orientation gizmo) — bottom-left, MagicaVoxel-style -->
-                    <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="14"
-                            Width="84" IsHitTestVisible="False">
-                        <StackPanel Spacing="2">
-                            <ctrl:AxisGizmo Height="72"
+                    <!-- XYZ space map (orientation gizmo) + coordinate HUD — corner from settings -->
+                    <Border HorizontalAlignment="{Binding GizmoHAlignment}"
+                            VerticalAlignment="{Binding GizmoVAlignment}"
+                            IsVisible="{Binding ShowGizmo}"
+                            Margin="14" Width="96" IsHitTestVisible="False">
+                        <StackPanel Spacing="4">
+                            <ctrl:AxisGizmo Height="80"
                                             Yaw="{Binding #Viewport.CameraYaw}"
                                             Pitch="{Binding #Viewport.CameraPitch}" />
-                            <Border Background="{DynamicResource SurfacePanelBrush}" Opacity="0.92"
-                                    CornerRadius="5" Padding="8,3" HorizontalAlignment="Center"
+                            <Border Background="{DynamicResource SurfacePanelBrush}" Opacity="0.94"
+                                    CornerRadius="6" Padding="9,6"
                                     BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1">
-                                <TextBlock Text="{Binding #Viewport.HoverText}" FontSize="11"
-                                           FontFamily="monospace"
-                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <StackPanel Spacing="3">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <ctrl:SymbolIcon Icon="move" Width="12" Height="12"
+                                                         Foreground="{DynamicResource AccentBrush}" />
+                                        <TextBlock Text="{Binding #Viewport.HoverText}" FontSize="11"
+                                                   FontFamily="monospace"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding ToolName}" FontSize="10"
+                                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    <TextBlock Text="{Binding DimensionsLabel}" FontSize="10"
+                                               FontFamily="monospace"
+                                               Foreground="{DynamicResource TextMutedBrush}" />
+                                </StackPanel>
                             </Border>
                         </StackPanel>
                     </Border>
@@ -202,6 +215,12 @@
                             <ctrl:SymbolIcon Icon="bone" Width="20" Height="20" />
                         </TabItem.Header>
                         <panels:AnimationPanel />
+                    </TabItem>
+                    <TabItem ToolTip.Tip="{l:Tr Editor_TabStats}">
+                        <TabItem.Header>
+                            <ctrl:SymbolIcon Icon="boxes" Width="20" Height="20" />
+                        </TabItem.Header>
+                        <panels:StatisticsPanel />
                     </TabItem>
                     <TabItem ToolTip.Tip="{l:Tr Editor_TabAi}">
                         <TabItem.Header>
