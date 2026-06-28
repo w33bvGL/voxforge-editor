@@ -12,7 +12,6 @@
     <ScrollViewer HorizontalScrollBarVisibility="Disabled">
         <Grid Margin="40,32" RowDefinitions="Auto,*">
 
-            <!-- Slim top bar: settings tucked to the right. -->
             <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,28">
                 <Button Grid.Column="1" Classes="ghost" Command="{Binding OpenSettingsCommand}"
                         VerticalAlignment="Center" ToolTip.Tip="Settings" Padding="10">

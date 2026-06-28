@@ -9,7 +9,6 @@
              x:Class="VoxForge.App.Views.Welcome.RecentPanel"
              x:DataType="vm:WelcomeViewModel">
 
-    <!-- Right column: recently opened projects, or an empty-state card. -->
     <Grid RowDefinitions="Auto,*">
         <TextBlock Grid.Row="0" Text="RECENT" Classes="overline" Margin="2,6,0,12" />
 

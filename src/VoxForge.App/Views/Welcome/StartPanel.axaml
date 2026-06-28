@@ -8,7 +8,6 @@
              x:Class="VoxForge.App.Views.Welcome.StartPanel"
              x:DataType="vm:WelcomeViewModel">
 
-    <!-- Left column: brand + start actions, as a single card. -->
     <Border Classes="card" Padding="28,28,28,24" VerticalAlignment="Top">
         <StackPanel Spacing="0">
 
