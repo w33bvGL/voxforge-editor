@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace VoxForge.App.Views;
+namespace VoxForge.App.Views.Welcome;
 
 public partial class WelcomeView : UserControl
 {
