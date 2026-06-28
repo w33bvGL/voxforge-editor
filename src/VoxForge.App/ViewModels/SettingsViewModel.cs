@@ -6,6 +6,7 @@ using VoxForge.App.Services;
 
 namespace VoxForge.App.ViewModels;
 
+/// <summary>Application preferences screen. Edits a working copy; commits on Save.</summary>
 public sealed class SettingsViewModel : ViewModelBase
 {
     private readonly INavigationService _navigation;
@@ -58,8 +59,11 @@ public sealed class SettingsViewModel : ViewModelBase
         get => _language;
         set
         {
-            if (SetDirty(ref _language, value))
+            if (SetField(ref _language, value))
+            {
+                IsSaved = false;
                 Localizer.Instance.Switch(value);
+            }
         }
     }
 
