@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "HiBUcBU40ns=",
+  "success": true,
+  "projectFilePath": "/src/src/VoxForge.Render/VoxForge.Render.csproj",
+  "expectedPackageFiles": [
+    "/root/.nuget/packages/microsoft.dotnet.platformabstractions/3.1.6/microsoft.dotnet.platformabstractions.3.1.6.nupkg.sha512",
+    "/root/.nuget/packages/microsoft.extensions.dependencymodel/8.0.0/microsoft.extensions.dependencymodel.8.0.0.nupkg.sha512",
+    "/root/.nuget/packages/silk.net.core/2.22.0/silk.net.core.2.22.0.nupkg.sha512",
+    "/root/.nuget/packages/silk.net.maths/2.22.0/silk.net.maths.2.22.0.nupkg.sha512",
+    "/root/.nuget/packages/silk.net.opengl/2.22.0/silk.net.opengl.2.22.0.nupkg.sha512"
+  ],
+  "logs": []
+}

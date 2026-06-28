@@ -1,16 +1,19 @@
-using System.Reflection;
-using VoxForge.Render;
+using VoxForge.App.Services;
 
 namespace VoxForge.App.ViewModels;
 
+/// <summary>
+/// Root view-model for the shell window. It owns nothing but the navigation surface;
+/// the visible page lives in <see cref="INavigationService.Current"/>.
+/// </summary>
 public sealed class MainWindowViewModel : ViewModelBase
 {
-    public string Greeting => "Hello, VoxForge 👋";
+    public MainWindowViewModel(INavigationService navigation) => Navigation = navigation;
 
-    public string Subtitle => "Кросс-платформенный воксельный редактор";
+    public INavigationService Navigation { get; }
 
-    public string Version =>
-        $"v{Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "0.0.0"}";
-
-    public string Backend => RendererInfo.Backend;
+    /// <summary>Parameterless ctor for the XAML designer only.</summary>
+    public MainWindowViewModel() : this(new NavigationService())
+    {
+    }
 }

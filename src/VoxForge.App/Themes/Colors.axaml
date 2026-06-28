@@ -1,0 +1,88 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+      VoxForge design tokens.
+      Palette is derived from the product mark: a voxel anvil with a molten-orange
+      top sitting on a deep indigo body. So: indigo-tinted neutral darks for chrome,
+      a single molten-orange accent for intent, one cool indigo for selection.
+      Keep this list small and semantic — views reference brushes, never raw hex.
+    -->
+
+    <!-- Recolour Fluent's built-in accent so stock controls inherit our orange. -->
+    <Color x:Key="SystemAccentColor">#FF7A2E</Color>
+    <Color x:Key="SystemAccentColorDark1">#E9651B</Color>
+    <Color x:Key="SystemAccentColorDark2">#CC560F</Color>
+    <Color x:Key="SystemAccentColorLight1">#FF914F</Color>
+    <Color x:Key="SystemAccentColorLight2">#FFA770</Color>
+
+    <!-- ── Raw colours ─────────────────────────────────────────────── -->
+    <Color x:Key="AppBackdropTopColor">#13141C</Color>
+    <Color x:Key="AppBackdropBottomColor">#0C0D13</Color>
+    <Color x:Key="SurfaceBaseColor">#15171F</Color>
+    <Color x:Key="SurfacePanelColor">#1A1D27</Color>
+    <Color x:Key="SurfaceElevatedColor">#212531</Color>
+    <Color x:Key="SurfaceHoverColor">#2A2F3D</Color>
+    <Color x:Key="SurfaceActiveColor">#333A4C</Color>
+
+    <Color x:Key="StrokeColor">#272C39</Color>
+    <Color x:Key="StrokeStrongColor">#3A4256</Color>
+
+    <Color x:Key="TextPrimaryColor">#ECEEF3</Color>
+    <Color x:Key="TextSecondaryColor">#99A0B2</Color>
+    <Color x:Key="TextMutedColor">#5E6578</Color>
+
+    <Color x:Key="AccentColor">#FF7A2E</Color>
+    <Color x:Key="AccentHoverColor">#FF914F</Color>
+    <Color x:Key="AccentPressedColor">#E9651B</Color>
+    <Color x:Key="MoltenTopColor">#FFC766</Color>
+    <Color x:Key="MoltenBottomColor">#FF6A1A</Color>
+
+    <Color x:Key="IndigoColor">#6C72FF</Color>
+    <Color x:Key="DangerColor">#E5484D</Color>
+    <Color x:Key="SuccessColor">#3FB57A</Color>
+
+    <!-- ── Semantic brushes ────────────────────────────────────────── -->
+    <SolidColorBrush x:Key="SurfaceBaseBrush" Color="{StaticResource SurfaceBaseColor}" />
+    <SolidColorBrush x:Key="SurfacePanelBrush" Color="{StaticResource SurfacePanelColor}" />
+    <SolidColorBrush x:Key="SurfaceElevatedBrush" Color="{StaticResource SurfaceElevatedColor}" />
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="{StaticResource SurfaceHoverColor}" />
+    <SolidColorBrush x:Key="SurfaceActiveBrush" Color="{StaticResource SurfaceActiveColor}" />
+
+    <SolidColorBrush x:Key="StrokeBrush" Color="{StaticResource StrokeColor}" />
+    <SolidColorBrush x:Key="StrokeStrongBrush" Color="{StaticResource StrokeStrongColor}" />
+
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}" />
+
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressedColor}" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#33FF7A2E" />
+    <SolidColorBrush x:Key="IndigoBrush" Color="{StaticResource IndigoColor}" />
+    <SolidColorBrush x:Key="IndigoSoftBrush" Color="#336C72FF" />
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}" />
+
+    <!-- App backdrop: subtle top-down indigo wash. -->
+    <LinearGradientBrush x:Key="AppBackdropBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Color="{StaticResource AppBackdropTopColor}" Offset="0" />
+        <GradientStop Color="{StaticResource AppBackdropBottomColor}" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Molten gradient — used sparingly for the brand accent (logo glow, hero rule). -->
+    <LinearGradientBrush x:Key="MoltenBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="{StaticResource MoltenTopColor}" Offset="0" />
+        <GradientStop Color="{StaticResource MoltenBottomColor}" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- ── Scalar tokens ───────────────────────────────────────────── -->
+    <CornerRadius x:Key="RadiusSmall">5</CornerRadius>
+    <CornerRadius x:Key="RadiusMedium">8</CornerRadius>
+    <CornerRadius x:Key="RadiusLarge">12</CornerRadius>
+    <x:Double x:Key="FontSizeCaption">11</x:Double>
+    <x:Double x:Key="FontSizeBody">13</x:Double>
+    <x:Double x:Key="FontSizeTitle">20</x:Double>
+
+</ResourceDictionary>
