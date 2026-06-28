@@ -6,8 +6,9 @@
         mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
         x:Class="VoxForge.App.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/Icons/png/icon-256.png"
         Title="VoxForge"
-        Width="900" Height="600"
+        WindowState="Maximized"
         MinWidth="640" MinHeight="400"
         WindowStartupLocation="CenterScreen">
 
