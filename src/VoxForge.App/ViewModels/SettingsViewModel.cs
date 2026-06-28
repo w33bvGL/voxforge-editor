@@ -43,7 +43,6 @@ public sealed class SettingsViewModel : ViewModelBase
             if (SetField(ref _selectedSection, value))
             {
                 OnPropertyChanged(nameof(IsEditorSelected));
-                OnPropertyChanged(nameof(IsViewportSelected));
                 OnPropertyChanged(nameof(IsLanguageSelected));
                 OnPropertyChanged(nameof(IsStorageSelected));
             }
@@ -51,7 +50,6 @@ public sealed class SettingsViewModel : ViewModelBase
     }
 
     public bool IsEditorSelected => _selectedSection == "editor";
-    public bool IsViewportSelected => _selectedSection == "viewport";
     public bool IsLanguageSelected => _selectedSection == "language";
     public bool IsStorageSelected => _selectedSection == "storage";
 

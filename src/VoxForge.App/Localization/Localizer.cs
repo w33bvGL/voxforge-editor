@@ -48,7 +48,7 @@ public sealed class Localizer : ILocalizer
         _strings = language == AppLanguage.English ? _fallback : Load(language);
         Current = language;
 
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("Item[]"));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string.Empty));
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Current)));
     }
 
