@@ -14,8 +14,12 @@ namespace VoxForge.Render;
 /// </summary>
 public sealed class VoxelSceneRenderer : IDisposable
 {
-    private const string VertexSource = """
-        #version 330 core
+    // Shader bodies are version-agnostic; Initialize prepends the right #version header for the
+    // context Avalonia actually gave us. This matters because Avalonia defaults to ANGLE (OpenGL ES)
+    // on Windows — a desktop "#version 330 core" shader fails to compile there, OnOpenGlInit throws,
+    // and the viewport renders blank. GLES 3.0 ("#version 300 es" + precision qualifiers) supports
+    // everything this renderer uses (VAOs, layout qualifiers, in/out, integer uniforms).
+    private const string VertexBody = """
         layout(location = 0) in vec3 aPos;
         layout(location = 1) in vec3 aNormal;
         layout(location = 2) in vec4 aColor;
@@ -30,8 +34,7 @@ public sealed class VoxelSceneRenderer : IDisposable
         }
         """;
 
-    private const string FragmentSource = """
-        #version 330 core
+    private const string FragmentBody = """
         in vec3 vNormal;
         in vec4 vColor;
         out vec4 FragColor;
@@ -82,10 +85,14 @@ public sealed class VoxelSceneRenderer : IDisposable
 
     public bool IsInitialized => _initialized;
 
-    public unsafe void Initialize(Func<string, nint> getProcAddress)
+    public unsafe void Initialize(Func<string, nint> getProcAddress, bool isGles = false)
     {
         _gl = GL.GetApi(getProcAddress);
-        _shader = new GlShader(_gl, VertexSource, FragmentSource);
+
+        var header = isGles
+            ? "#version 300 es\nprecision highp float;\nprecision highp int;\n"
+            : "#version 330 core\n";
+        _shader = new GlShader(_gl, header + VertexBody, header + FragmentBody);
 
         _lineVao = _gl.GenVertexArray();
         _lineVbo = _gl.GenBuffer();

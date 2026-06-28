@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Concurrent;
+using System.IO;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -55,6 +57,24 @@ public sealed class ViewportControl : OpenGlControlBase
     private DragMode _drag;
     private Point _last;
     private (int X, int Y, int Z)? _boxStart;
+    private int _frameLog;
+
+    // ── Diagnostics ──────────────────────────────────────────────────────────────────────────
+    // OutputType is WinExe → no console on Windows, so also append to a file next to the exe.
+    private static readonly string LogPath = Path.Combine(AppContext.BaseDirectory, "voxforge-gl.log");
+    private static bool _logReset;
+
+    internal static void Log(string message)
+    {
+        var line = $"[{DateTime.Now:HH:mm:ss.fff}] {message}";
+        try { Console.Error.WriteLine("[GL] " + line); } catch { /* no console */ }
+        try
+        {
+            if (!_logReset) { File.WriteAllText(LogPath, ""); _logReset = true; }
+            File.AppendAllText(LogPath, line + Environment.NewLine);
+        }
+        catch { /* ignore IO issues */ }
+    }
 
     public ViewportControl()
     {
@@ -143,7 +163,7 @@ public sealed class ViewportControl : OpenGlControlBase
     protected override void OnOpenGlInit(GlInterface gl)
     {
         _renderer = new VoxelSceneRenderer();
-        _renderer.Initialize(name => gl.GetProcAddress(name));
+        _renderer.Initialize(name => gl.GetProcAddress(name), GlVersion.Type == GlProfileType.OpenGLES);
         QueueAllChunks();
     }
 
