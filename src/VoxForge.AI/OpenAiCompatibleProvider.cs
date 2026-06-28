@@ -43,7 +43,7 @@ public abstract class OpenAiCompatibleProvider : IAiProvider
         foreach (var m in history)
             messages.Add(new { role = m.Role == AiRole.User ? "user" : "assistant", content = m.Text });
 
-        var payload = JsonSerializer.Serialize(new { model = _model, messages, max_tokens = 4000 });
+        var payload = JsonSerializer.Serialize(new { model = _model, messages, max_tokens = 8000 });
 
         using var request = new HttpRequestMessage(HttpMethod.Post, _endpoint)
         {
