@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:VoxForge.App.ViewModels"
              xmlns:ctrl="using:VoxForge.App.Controls"
+             xmlns:l="using:VoxForge.App.Localization"
              mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="820"
              x:Class="VoxForge.App.Views.SettingsView"
              x:DataType="vm:SettingsViewModel">
@@ -14,21 +15,21 @@
             <!-- Header -->
             <Grid ColumnDefinitions="Auto,*" VerticalAlignment="Center">
                 <Button Grid.Column="0" Classes="icon" Command="{Binding BackCommand}"
-                        ToolTip.Tip="Back" Margin="0,0,12,0">
+                        ToolTip.Tip="{l:Tr Common_Back}" Margin="0,0,12,0">
                     <ctrl:SymbolIcon Icon="arrow-left" Width="18" Height="18" />
                 </Button>
-                <TextBlock Grid.Column="1" Text="Settings" Classes="h1" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{l:Tr Settings_Title}" Classes="h1" VerticalAlignment="Center" />
             </Grid>
 
             <!-- Editor defaults -->
             <Border Classes="card" Padding="20">
                 <StackPanel Spacing="16">
-                    <TextBlock Text="EDITOR" Classes="overline" />
+                    <TextBlock Text="{l:Tr Settings_Editor}" Classes="overline" />
                     <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
                         <StackPanel Grid.Column="0" Spacing="2">
-                            <TextBlock Text="Default project size" Foreground="{DynamicResource TextPrimaryBrush}"
+                            <TextBlock Text="{l:Tr Settings_DefaultProjectSize}" Foreground="{DynamicResource TextPrimaryBrush}"
                                        FontSize="13" />
-                            <TextBlock Text="Pre-filled extent when creating a new project."
+                            <TextBlock Text="{l:Tr Settings_DefaultProjectSizeSub}"
                                        Classes="caption" />
                         </StackPanel>
                         <ComboBox Grid.Column="1" MinWidth="120"
@@ -41,11 +42,11 @@
             <!-- Viewport -->
             <Border Classes="card" Padding="20">
                 <StackPanel Spacing="16">
-                    <TextBlock Text="VIEWPORT" Classes="overline" />
+                    <TextBlock Text="{l:Tr Settings_Viewport}" Classes="overline" />
                     <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
                         <StackPanel Grid.Column="0" Spacing="2">
-                            <TextBlock Text="Show grid" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" />
-                            <TextBlock Text="Draw the ground grid in the viewport." Classes="caption" />
+                            <TextBlock Text="{l:Tr Settings_ShowGrid}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" />
+                            <TextBlock Text="{l:Tr Settings_ShowGridSub}" Classes="caption" />
                         </StackPanel>
                         <ToggleSwitch Grid.Column="1" IsChecked="{Binding ShowViewportGrid}"
                                       OnContent="" OffContent="" />
@@ -53,8 +54,8 @@
                     <Border Height="1" Background="{DynamicResource StrokeBrush}" />
                     <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
                         <StackPanel Grid.Column="0" Spacing="2">
-                            <TextBlock Text="Show axes" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" />
-                            <TextBlock Text="Draw the X/Y/Z origin gizmo." Classes="caption" />
+                            <TextBlock Text="{l:Tr Settings_ShowAxes}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" />
+                            <TextBlock Text="{l:Tr Settings_ShowAxesSub}" Classes="caption" />
                         </StackPanel>
                         <ToggleSwitch Grid.Column="1" IsChecked="{Binding ShowViewportAxes}"
                                       OnContent="" OffContent="" />
@@ -62,11 +63,27 @@
                 </StackPanel>
             </Border>
 
+            <!-- Language -->
+            <Border Classes="card" Padding="20">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="{l:Tr Settings_Language}" Classes="overline" />
+                    <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                        <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Text="{l:Tr Settings_LanguageLabel}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" />
+                            <TextBlock Text="{l:Tr Settings_LanguageSub}" Classes="caption" />
+                        </StackPanel>
+                        <ComboBox Grid.Column="1" MinWidth="140"
+                                  ItemsSource="{Binding Languages}"
+                                  SelectedItem="{Binding Language}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
             <!-- Storage -->
             <Border Classes="card" Padding="20">
                 <StackPanel Spacing="10">
-                    <TextBlock Text="STORAGE" Classes="overline" />
-                    <TextBlock Text="Settings &amp; recent projects" Foreground="{DynamicResource TextPrimaryBrush}"
+                    <TextBlock Text="{l:Tr Settings_Storage}" Classes="overline" />
+                    <TextBlock Text="{l:Tr Settings_StorageDesc}" Foreground="{DynamicResource TextPrimaryBrush}"
                                FontSize="13" />
                     <SelectableTextBlock Text="{Binding DataDirectory}" Classes="caption"
                                          TextWrapping="Wrap" />
@@ -75,10 +92,10 @@
 
             <!-- Footer -->
             <Grid ColumnDefinitions="*,Auto,Auto">
-                <TextBlock Grid.Column="1" Text="Saved" Foreground="{DynamicResource SuccessBrush}"
+                <TextBlock Grid.Column="1" Text="{l:Tr Settings_Saved}" Foreground="{DynamicResource SuccessBrush}"
                            VerticalAlignment="Center" Margin="0,0,14,0" FontSize="13"
                            IsVisible="{Binding IsSaved}" />
-                <Button Grid.Column="2" Classes="accent" Content="Save changes"
+                <Button Grid.Column="2" Classes="accent" Content="{l:Tr Settings_SaveChanges}"
                         Command="{Binding SaveCommand}" />
             </Grid>
         </StackPanel>

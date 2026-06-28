@@ -3,6 +3,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="using:VoxForge.App.ViewModels"
+        xmlns:l="using:VoxForge.App.Localization"
         mc:Ignorable="d" d:DesignWidth="420" d:DesignHeight="200"
         x:Class="VoxForge.App.Views.MessageDialog"
         x:DataType="vm:MessageDialogViewModel"
@@ -16,7 +17,7 @@
         <TextBlock Text="{Binding Title}" Classes="h2" />
         <TextBlock Text="{Binding Message}" Foreground="{DynamicResource TextSecondaryBrush}"
                    TextWrapping="Wrap" FontSize="13" LineHeight="20" />
-        <Button Classes="accent" Content="OK" IsDefault="True" IsCancel="True"
+        <Button Classes="accent" Content="{l:Tr Common_OK}" IsDefault="True" IsCancel="True"
                 HorizontalAlignment="Right" Click="OnOk" />
     </StackPanel>
 

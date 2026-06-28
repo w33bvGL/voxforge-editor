@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Reflection;
 using System.Windows.Input;
+using VoxForge.App.Localization;
 using VoxForge.App.Models;
 using VoxForge.App.Mvvm;
 using VoxForge.App.Services;
@@ -39,7 +40,7 @@ public sealed class WelcomeViewModel : ViewModelBase
 
     public bool HasRecent => Recent.Count > 0;
 
-    public string Tagline => "Forge voxels — model, optimise, animate, export.";
+    public string Tagline => Localizer.Instance["Welcome_Tagline"];
 
     public string Backend => RendererInfo.Backend;
 
@@ -86,7 +87,7 @@ public sealed class WelcomeViewModel : ViewModelBase
         {
             _recentStore.Remove(path);
             ReloadRecent();
-            await _dialogs.ShowErrorAsync("Couldn't open project", ex.Message);
+            await _dialogs.ShowErrorAsync(Localizer.Instance["Welcome_OpenError"], ex.Message);
         }
     }
 

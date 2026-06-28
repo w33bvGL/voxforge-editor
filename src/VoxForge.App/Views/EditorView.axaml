@@ -5,12 +5,12 @@
              xmlns:vm="using:VoxForge.App.ViewModels"
              xmlns:editor="using:VoxForge.App.ViewModels.Editor"
              xmlns:ctrl="using:VoxForge.App.Controls"
+             xmlns:l="using:VoxForge.App.Localization"
              mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="780"
              x:Class="VoxForge.App.Views.EditorView"
              x:DataType="vm:EditorViewModel">
 
     <UserControl.Styles>
-        <!-- Tool rail -->
         <Style Selector="ListBox.rail">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Padding" Value="8" />
@@ -102,7 +102,7 @@
                 BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,0,0,1">
             <Grid ColumnDefinitions="Auto,Auto,*,Auto" Margin="8,0">
                 <Button Grid.Column="0" Classes="icon" Command="{Binding HomeCommand}"
-                        ToolTip.Tip="Back to start" VerticalAlignment="Center">
+                        ToolTip.Tip="{l:Tr Editor_BackToStart}" VerticalAlignment="Center">
                     <ctrl:SymbolIcon Icon="house" Width="18" Height="18" />
                 </Button>
 
@@ -117,20 +117,20 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
-                    <Button Classes="icon" Command="{Binding UndoCommand}" ToolTip.Tip="Undo">
+                    <Button Classes="icon" Command="{Binding UndoCommand}" ToolTip.Tip="{l:Tr Editor_Undo}">
                         <ctrl:SymbolIcon Icon="undo-2" Width="18" Height="18" />
                     </Button>
-                    <Button Classes="icon" Command="{Binding RedoCommand}" ToolTip.Tip="Redo">
+                    <Button Classes="icon" Command="{Binding RedoCommand}" ToolTip.Tip="{l:Tr Editor_Redo}">
                         <ctrl:SymbolIcon Icon="redo-2" Width="18" Height="18" />
                     </Button>
                     <Border Width="1" Height="22" Background="{DynamicResource StrokeBrush}" Margin="6,0" />
-                    <Button Classes="icon" Command="{Binding SaveCommand}" ToolTip.Tip="Save">
+                    <Button Classes="icon" Command="{Binding SaveCommand}" ToolTip.Tip="{l:Tr Editor_Save}">
                         <ctrl:SymbolIcon Icon="save" Width="18" Height="18" />
                     </Button>
-                    <Button Classes="icon" Command="{Binding ExportCommand}" ToolTip.Tip="Export">
+                    <Button Classes="icon" Command="{Binding ExportCommand}" ToolTip.Tip="{l:Tr Editor_Export}">
                         <ctrl:SymbolIcon Icon="upload" Width="18" Height="18" />
                     </Button>
-                    <Button Classes="icon" Command="{Binding SettingsCommand}" ToolTip.Tip="Settings">
+                    <Button Classes="icon" Command="{Binding SettingsCommand}" ToolTip.Tip="{l:Tr Common_Settings}">
                         <ctrl:SymbolIcon Icon="settings" Width="18" Height="18" />
                     </Button>
                 </StackPanel>
@@ -170,7 +170,7 @@
                         <StackPanel Spacing="4" HorizontalAlignment="Center">
                             <TextBlock Text="{Binding DimensionsLabel}" Classes="h2"
                                        HorizontalAlignment="Center" />
-                            <TextBlock Text="Viewport renders here once the OpenGL pipeline lands."
+                            <TextBlock Text="{l:Tr Editor_ViewportPlaceholder}"
                                        Classes="caption" HorizontalAlignment="Center" />
                         </StackPanel>
                     </StackPanel>
@@ -202,7 +202,7 @@
                         <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
                             <ctrl:SymbolIcon Grid.Column="0" Icon="palette"
                                              Width="16" Height="16" />
-                            <TextBlock Grid.Column="1" Text="PALETTE" Classes="overline"
+                            <TextBlock Grid.Column="1" Text="{l:Tr Editor_Palette}" Classes="overline"
                                        VerticalAlignment="Center" Margin="8,0,0,0" />
                             <Border Grid.Column="2" Width="22" Height="22" CornerRadius="4"
                                     Background="{Binding Palette.SelectedBrush}"
@@ -229,7 +229,7 @@
                             <TextBox Grid.Column="0" Text="{Binding Palette.NewColorHex}"
                                      Watermark="#RRGGBB" FontSize="12" Margin="0,0,8,0" />
                             <Button Grid.Column="1" Classes="icon" Command="{Binding Palette.AddColorCommand}"
-                                    ToolTip.Tip="Add colour" BorderThickness="1"
+                                    ToolTip.Tip="{l:Tr Editor_AddColour}" BorderThickness="1"
                                     BorderBrush="{DynamicResource StrokeStrongBrush}">
                                 <ctrl:SymbolIcon Icon="plus" Width="16" Height="16" />
                             </Button>
@@ -243,14 +243,14 @@
                         <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,8,0,10">
                             <ctrl:SymbolIcon Grid.Column="0" Icon="layers"
                                              Width="16" Height="16" />
-                            <TextBlock Grid.Column="1" Text="LAYERS" Classes="overline"
+                            <TextBlock Grid.Column="1" Text="{l:Tr Editor_Layers}" Classes="overline"
                                        VerticalAlignment="Center" Margin="8,0,0,0" />
                             <Button Grid.Column="2" Classes="icon" Command="{Binding AddLayerCommand}"
-                                    ToolTip.Tip="Add layer" Padding="5">
+                                    ToolTip.Tip="{l:Tr Editor_AddLayer}" Padding="5">
                                 <ctrl:SymbolIcon Icon="plus" Width="15" Height="15" />
                             </Button>
                             <Button Grid.Column="3" Classes="icon" Command="{Binding RemoveLayerCommand}"
-                                    ToolTip.Tip="Delete layer" Padding="5">
+                                    ToolTip.Tip="{l:Tr Editor_DeleteLayer}" Padding="5">
                                 <ctrl:SymbolIcon Icon="trash-2" Width="15" Height="15" />
                             </Button>
                         </Grid>
@@ -262,7 +262,7 @@
                                     <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
                                         <ToggleButton Grid.Column="0" Classes="flat"
                                                       IsChecked="{Binding IsVisible}"
-                                                      ToolTip.Tip="Toggle visibility">
+                                                      ToolTip.Tip="{l:Tr Editor_ToggleVisibility}">
                                             <ctrl:SymbolIcon Icon="eye"
                                                              Width="16" Height="16" />
                                         </ToggleButton>
@@ -271,7 +271,7 @@
                                                    Foreground="{DynamicResource TextPrimaryBrush}" />
                                         <ToggleButton Grid.Column="2" Classes="flat"
                                                       IsChecked="{Binding IsLocked}"
-                                                      ToolTip.Tip="Lock layer">
+                                                      ToolTip.Tip="{l:Tr Editor_LockLayer}">
                                             <ctrl:SymbolIcon Icon="lock"
                                                              Width="15" Height="15" />
                                         </ToggleButton>
@@ -297,7 +297,7 @@
                     <TextBlock Text="{Binding DimensionsLabel}" Classes="caption" />
                     <TextBlock Text="·" Classes="caption" />
                     <TextBlock Text="{Binding VolumeLabel}" Classes="caption" />
-                    <TextBlock Text="voxels" Classes="caption" />
+                    <TextBlock Text="{l:Tr Editor_Voxels}" Classes="caption" />
                 </StackPanel>
                 <TextBlock Grid.Column="2" Text="{Binding Backend}" Classes="caption"
                            HorizontalAlignment="Right" VerticalAlignment="Center" />

@@ -5,12 +5,13 @@
              xmlns:vm="using:VoxForge.App.ViewModels.Welcome"
              xmlns:models="using:VoxForge.App.Models"
              xmlns:ctrl="using:VoxForge.App.Controls"
+             xmlns:l="using:VoxForge.App.Localization"
              mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="520"
              x:Class="VoxForge.App.Views.Welcome.RecentPanel"
              x:DataType="vm:WelcomeViewModel">
 
     <Grid RowDefinitions="Auto,*">
-        <TextBlock Grid.Row="0" Text="RECENT PROJECTS" Classes="overline" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" FontWeight="Bold" Margin="2,6,0,16" />
+        <TextBlock Grid.Row="0" Text="{l:Tr Welcome_Recent}" Classes="overline" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" FontWeight="Bold" Margin="2,6,0,16" />
 
         <ItemsControl Grid.Row="1" ItemsSource="{Binding Recent}" IsVisible="{Binding HasRecent}">
             <ItemsControl.ItemTemplate>
@@ -43,7 +44,8 @@
                                 <TextBlock Text="{Binding LastOpenedLabel}" Classes="caption" FontSize="{DynamicResource FontSizeCaption}" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right" />
                             </StackPanel>
 
-                            <Button Grid.Column="3" Classes="icon" VerticalAlignment="Center" ToolTip.Tip="Remove from recent"
+                            <Button Grid.Column="3" Classes="icon" VerticalAlignment="Center"
+                                    ToolTip.Tip="{l:Tr Welcome_RemoveFromRecent}"
                                     Command="{Binding $parent[ItemsControl].((vm:WelcomeViewModel)DataContext).RemoveRecentCommand}"
                                     CommandParameter="{Binding}">
                                 <ctrl:SymbolIcon Icon="trash-2" Width="16" Height="16" Foreground="{DynamicResource DangerBrush}" />
@@ -57,8 +59,8 @@
         <Border Grid.Row="1" Background="{DynamicResource SurfacePanelBrush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusLarge}" Padding="40" VerticalAlignment="Top" IsVisible="{Binding !HasRecent}">
             <StackPanel HorizontalAlignment="Center" Spacing="12">
                 <ctrl:SymbolIcon Icon="boxes" Width="48" Height="48" Foreground="{DynamicResource TextMutedBrush}" />
-                <TextBlock Text="No recent projects" FontSize="{DynamicResource FontSizeTitle}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" />
-                <TextBlock Text="Create a new project to get started — it'll show up here." FontSize="{DynamicResource FontSizeBody}" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" TextAlignment="Center" />
+                <TextBlock Text="{l:Tr Welcome_NoRecentTitle}" FontSize="{DynamicResource FontSizeTitle}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" />
+                <TextBlock Text="{l:Tr Welcome_NoRecentSub}" FontSize="{DynamicResource FontSizeBody}" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" TextAlignment="Center" />
             </StackPanel>
         </Border>
     </Grid>

@@ -5,10 +5,11 @@
         xmlns:vm="using:VoxForge.App.ViewModels"
         xmlns:models="using:VoxForge.App.Models"
         xmlns:ctrl="using:VoxForge.App.Controls"
+        xmlns:l="using:VoxForge.App.Localization"
         mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="600"
         x:Class="VoxForge.App.Views.NewProjectDialog"
         x:DataType="vm:NewProjectViewModel"
-        Title="New project"
+        Title="{l:Tr NewProject_Title}"
         Width="560" SizeToContent="Height"
         CanResize="False"
         WindowStartupLocation="CenterOwner"
@@ -44,17 +45,17 @@
 
     <StackPanel Margin="24" Spacing="18">
 
-        <TextBlock Text="New project" Classes="h1" FontSize="22" />
+        <TextBlock Text="{l:Tr NewProject_Title}" Classes="h1" FontSize="22" />
 
         <!-- Name -->
         <StackPanel Spacing="7">
-            <TextBlock Text="NAME" Classes="overline" />
+            <TextBlock Text="{l:Tr NewProject_Name}" Classes="overline" />
             <TextBox Text="{Binding Name}" Watermark="Untitled" FontSize="14" />
         </StackPanel>
 
         <!-- Presets -->
         <StackPanel Spacing="7">
-            <TextBlock Text="PRESET" Classes="overline" />
+            <TextBlock Text="{l:Tr NewProject_Preset}" Classes="overline" />
             <ListBox Classes="presets" ItemsSource="{Binding Templates}"
                      SelectedItem="{Binding SelectedTemplate}">
                 <ListBox.ItemsPanel>
@@ -84,30 +85,30 @@
         <!-- Size -->
         <StackPanel Spacing="7">
             <Grid ColumnDefinitions="*,Auto">
-                <TextBlock Grid.Column="0" Text="SIZE (VOXELS)" Classes="overline" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="0" Text="{l:Tr NewProject_Size}" Classes="overline" VerticalAlignment="Center" />
                 <ToggleButton Grid.Column="1" IsChecked="{Binding LinkAxes}" Classes="ghost"
-                              Padding="8,4" ToolTip.Tip="Lock axes to a cube">
+                              Padding="8,4" ToolTip.Tip="{l:Tr NewProject_LinkTooltip}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <ctrl:SymbolIcon Icon="bone" Width="14" Height="14" />
-                        <TextBlock Text="Link" FontSize="12" VerticalAlignment="Center" />
+                        <TextBlock Text="{l:Tr NewProject_Link}" FontSize="12" VerticalAlignment="Center" />
                     </StackPanel>
                 </ToggleButton>
             </Grid>
             <Grid ColumnDefinitions="*,Auto,*,Auto,*">
                 <StackPanel Grid.Column="0" Spacing="4">
-                    <TextBlock Text="Width" Classes="caption" />
+                    <TextBlock Text="{l:Tr NewProject_Width}" Classes="caption" />
                     <TextBox Text="{Binding Width}" />
                 </StackPanel>
                 <TextBlock Grid.Column="1" Text="×" VerticalAlignment="Bottom" Margin="8,0,8,8"
                            Foreground="{DynamicResource TextMutedBrush}" />
                 <StackPanel Grid.Column="2" Spacing="4">
-                    <TextBlock Text="Height" Classes="caption" />
+                    <TextBlock Text="{l:Tr NewProject_Height}" Classes="caption" />
                     <TextBox Text="{Binding Height}" />
                 </StackPanel>
                 <TextBlock Grid.Column="3" Text="×" VerticalAlignment="Bottom" Margin="8,0,8,8"
                            Foreground="{DynamicResource TextMutedBrush}" />
                 <StackPanel Grid.Column="4" Spacing="4">
-                    <TextBlock Text="Depth" Classes="caption" />
+                    <TextBlock Text="{l:Tr NewProject_Depth}" Classes="caption" />
                     <TextBox Text="{Binding Depth}" />
                 </StackPanel>
             </Grid>
@@ -118,9 +119,9 @@
 
         <!-- Footer -->
         <Grid ColumnDefinitions="*,Auto,Auto">
-            <Button Grid.Column="1" Content="Cancel" IsCancel="True"
+            <Button Grid.Column="1" Content="{l:Tr NewProject_Cancel}" IsCancel="True"
                     Command="{Binding CancelCommand}" Margin="0,0,10,0" />
-            <Button Grid.Column="2" Classes="accent" Content="Create project" IsDefault="True"
+            <Button Grid.Column="2" Classes="accent" Content="{l:Tr NewProject_Create}" IsDefault="True"
                     Command="{Binding CreateCommand}" />
         </Grid>
     </StackPanel>
