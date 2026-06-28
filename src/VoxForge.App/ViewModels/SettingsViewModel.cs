@@ -23,9 +23,13 @@ public sealed class SettingsViewModel : ViewModelBase
     private string _anthropicApiKey;
     private string _openAiApiKey;
     private string _geminiApiKey;
+    private string _openRouterApiKey;
+    private string _grokApiKey;
     private string _anthropicModel;
     private string _openAiModel;
     private string _geminiModel;
+    private string _openRouterModel;
+    private string _grokModel;
 
     public SettingsViewModel(INavigationService navigation, ISettingsStore store)
     {
@@ -43,9 +47,13 @@ public sealed class SettingsViewModel : ViewModelBase
         _anthropicApiKey = s.AnthropicApiKey;
         _openAiApiKey = s.OpenAiApiKey;
         _geminiApiKey = s.GeminiApiKey;
+        _openRouterApiKey = s.OpenRouterApiKey;
+        _grokApiKey = s.GrokApiKey;
         _anthropicModel = s.AnthropicModel;
         _openAiModel = s.OpenAiModel;
         _geminiModel = s.GeminiModel;
+        _openRouterModel = s.OpenRouterModel;
+        _grokModel = s.GrokModel;
         NormalizeCurrentModel();
 
         BackCommand = new RelayCommand(navigation.Back);
@@ -59,7 +67,7 @@ public sealed class SettingsViewModel : ViewModelBase
 
     public IReadOnlyList<string> GizmoCorners { get; } = ["TopLeft", "TopRight", "BottomLeft", "BottomRight"];
 
-    public IReadOnlyList<string> AiProviders { get; } = ["None", "Anthropic", "OpenAI", "Gemini"];
+    public IReadOnlyList<string> AiProviders { get; } = ["None", "Anthropic", "OpenAI", "Gemini", "OpenRouter", "Grok"];
 
     public string SelectedSection
     {
@@ -155,12 +163,14 @@ public sealed class SettingsViewModel : ViewModelBase
         {
             case "OpenAI": _openAiModel = models[0]; break;
             case "Gemini": _geminiModel = models[0]; break;
+            case "OpenRouter": _openRouterModel = models[0]; break;
+            case "Grok": _grokModel = models[0]; break;
             default: _anthropicModel = models[0]; break;
         }
     }
 
     /// <summary>True once a real provider (not "None") is chosen — gates the key/model card.</summary>
-    public bool IsProviderSelected => _aiProvider is "Anthropic" or "OpenAI" or "Gemini";
+    public bool IsProviderSelected => _aiProvider is "Anthropic" or "OpenAI" or "Gemini" or "OpenRouter" or "Grok";
 
     /// <summary>Models offered for the active provider.</summary>
     public IReadOnlyList<string> CurrentModels => AiCatalog.For(_aiProvider);
@@ -172,6 +182,8 @@ public sealed class SettingsViewModel : ViewModelBase
         {
             "OpenAI" => _openAiApiKey,
             "Gemini" => _geminiApiKey,
+            "OpenRouter" => _openRouterApiKey,
+            "Grok" => _grokApiKey,
             _ => _anthropicApiKey,
         };
         set
@@ -180,6 +192,8 @@ public sealed class SettingsViewModel : ViewModelBase
             {
                 "OpenAI" => SetField(ref _openAiApiKey, value),
                 "Gemini" => SetField(ref _geminiApiKey, value),
+                "OpenRouter" => SetField(ref _openRouterApiKey, value),
+                "Grok" => SetField(ref _grokApiKey, value),
                 _ => SetField(ref _anthropicApiKey, value),
             };
             if (changed)
@@ -194,6 +208,8 @@ public sealed class SettingsViewModel : ViewModelBase
         {
             "OpenAI" => _openAiModel,
             "Gemini" => _geminiModel,
+            "OpenRouter" => _openRouterModel,
+            "Grok" => _grokModel,
             _ => _anthropicModel,
         };
         set
@@ -204,6 +220,8 @@ public sealed class SettingsViewModel : ViewModelBase
             {
                 "OpenAI" => SetField(ref _openAiModel, value),
                 "Gemini" => SetField(ref _geminiModel, value),
+                "OpenRouter" => SetField(ref _openRouterModel, value),
+                "Grok" => SetField(ref _grokModel, value),
                 _ => SetField(ref _anthropicModel, value),
             };
             if (changed)
@@ -232,9 +250,13 @@ public sealed class SettingsViewModel : ViewModelBase
             AnthropicApiKey = _anthropicApiKey,
             OpenAiApiKey = _openAiApiKey,
             GeminiApiKey = _geminiApiKey,
+            OpenRouterApiKey = _openRouterApiKey,
+            GrokApiKey = _grokApiKey,
             AnthropicModel = _anthropicModel,
             OpenAiModel = _openAiModel,
             GeminiModel = _geminiModel,
+            OpenRouterModel = _openRouterModel,
+            GrokModel = _grokModel,
         });
 
     private static void OpenDataDirectory()

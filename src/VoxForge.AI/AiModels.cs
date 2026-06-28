@@ -8,6 +8,8 @@ public enum AiProviderKind
     Anthropic,
     OpenAI,
     Gemini,
+    OpenRouter,
+    Grok,
 }
 
 public enum AiRole
@@ -50,11 +52,29 @@ public static class AiCatalog
         "gemini-2.5-pro",
     ];
 
+    public static readonly IReadOnlyList<string> OpenRouter =
+    [
+        "openai/gpt-4o",
+        "anthropic/claude-sonnet-4",
+        "google/gemini-2.5-pro",
+        "x-ai/grok-4",
+        "meta-llama/llama-3.3-70b-instruct",
+    ];
+
+    public static readonly IReadOnlyList<string> Grok =
+    [
+        "grok-4",
+        "grok-3",
+        "grok-3-mini",
+    ];
+
     public static IReadOnlyList<string> For(string? provider) => provider switch
     {
         "Anthropic" => Anthropic,
         "OpenAI" => OpenAI,
         "Gemini" => Gemini,
+        "OpenRouter" => OpenRouter,
+        "Grok" => Grok,
         _ => [],
     };
 }

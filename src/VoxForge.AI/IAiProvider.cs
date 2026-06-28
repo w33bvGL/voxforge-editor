@@ -19,6 +19,8 @@ public static class AiProviderFactory
         AiProviderKind.Anthropic => new AnthropicProvider(config.ApiKey, config.Model),
         AiProviderKind.OpenAI => new OpenAiProvider(config.ApiKey, config.Model),
         AiProviderKind.Gemini => new GeminiProvider(config.ApiKey, config.Model),
+        AiProviderKind.OpenRouter => new OpenRouterProvider(config.ApiKey, config.Model),
+        AiProviderKind.Grok => new GrokProvider(config.ApiKey, config.Model),
         _ => throw new ArgumentOutOfRangeException(nameof(config)),
     };
 }

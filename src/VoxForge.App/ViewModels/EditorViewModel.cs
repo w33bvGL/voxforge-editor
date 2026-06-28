@@ -332,6 +332,8 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
             "Anthropic" => new AiConfig(AiProviderKind.Anthropic, s.AnthropicApiKey, s.AnthropicModel),
             "OpenAI" => new AiConfig(AiProviderKind.OpenAI, s.OpenAiApiKey, s.OpenAiModel),
             "Gemini" => new AiConfig(AiProviderKind.Gemini, s.GeminiApiKey, s.GeminiModel),
+            "OpenRouter" => new AiConfig(AiProviderKind.OpenRouter, s.OpenRouterApiKey, s.OpenRouterModel),
+            "Grok" => new AiConfig(AiProviderKind.Grok, s.GrokApiKey, s.GrokModel),
             // "None" / unset → empty key so IsReady is false and the chat asks the user to pick one.
             _ => new AiConfig(AiProviderKind.Anthropic, "", s.AnthropicModel),
         };
