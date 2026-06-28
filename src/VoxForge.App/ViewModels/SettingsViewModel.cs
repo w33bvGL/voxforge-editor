@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Windows.Input;
 using VoxForge.App.Localization;
 using VoxForge.App.Models;
@@ -6,52 +7,70 @@ using VoxForge.App.Services;
 
 namespace VoxForge.App.ViewModels;
 
-/// <summary>Application preferences screen. Edits a working copy; commits on Save.</summary>
 public sealed class SettingsViewModel : ViewModelBase
 {
-    private readonly INavigationService _navigation;
     private readonly ISettingsStore _store;
     private int _defaultProjectSize;
     private bool _showViewportGrid;
     private bool _showViewportAxes;
-    private bool _isSaved;
     private AppLanguage _language;
+    private string _selectedSection = "editor";
 
     public SettingsViewModel(INavigationService navigation, ISettingsStore store)
     {
-        _navigation = navigation;
         _store = store;
 
-        var current = store.Current;
-        _defaultProjectSize = current.DefaultProjectSize;
-        _showViewportGrid = current.ShowViewportGrid;
-        _showViewportAxes = current.ShowViewportAxes;
-        _language = AppLanguage.FromCode(current.Language);
+        var s = store.Current;
+        _defaultProjectSize = s.DefaultProjectSize;
+        _showViewportGrid = s.ShowViewportGrid;
+        _showViewportAxes = s.ShowViewportAxes;
+        _language = AppLanguage.FromCode(s.Language);
 
-        SaveCommand = new RelayCommand(Save);
         BackCommand = new RelayCommand(navigation.Back);
+        SelectSectionCommand = new RelayCommand<string>(key => SelectedSection = key ?? "editor");
+        OpenDataDirectoryCommand = new RelayCommand(OpenDataDirectory);
     }
 
     public IReadOnlyList<int> SizePresets { get; } = [16, 32, 64, 128, 256];
 
     public IReadOnlyList<AppLanguage> Languages => AppLanguage.All;
 
+    public string SelectedSection
+    {
+        get => _selectedSection;
+        set
+        {
+            if (SetField(ref _selectedSection, value))
+            {
+                OnPropertyChanged(nameof(IsEditorSelected));
+                OnPropertyChanged(nameof(IsViewportSelected));
+                OnPropertyChanged(nameof(IsLanguageSelected));
+                OnPropertyChanged(nameof(IsStorageSelected));
+            }
+        }
+    }
+
+    public bool IsEditorSelected => _selectedSection == "editor";
+    public bool IsViewportSelected => _selectedSection == "viewport";
+    public bool IsLanguageSelected => _selectedSection == "language";
+    public bool IsStorageSelected => _selectedSection == "storage";
+
     public int DefaultProjectSize
     {
         get => _defaultProjectSize;
-        set => SetDirty(ref _defaultProjectSize, value);
+        set { if (SetField(ref _defaultProjectSize, value)) SaveSilent(); }
     }
 
     public bool ShowViewportGrid
     {
         get => _showViewportGrid;
-        set => SetDirty(ref _showViewportGrid, value);
+        set { if (SetField(ref _showViewportGrid, value)) SaveSilent(); }
     }
 
     public bool ShowViewportAxes
     {
         get => _showViewportAxes;
-        set => SetDirty(ref _showViewportAxes, value);
+        set { if (SetField(ref _showViewportAxes, value)) SaveSilent(); }
     }
 
     public AppLanguage Language
@@ -61,32 +80,19 @@ public sealed class SettingsViewModel : ViewModelBase
         {
             if (SetField(ref _language, value))
             {
-                IsSaved = false;
                 Localizer.Instance.Switch(value);
+                SaveSilent();
             }
         }
     }
 
     public string DataDirectory => AppPaths.DataDirectory;
 
-    public bool IsSaved
-    {
-        get => _isSaved;
-        private set => SetField(ref _isSaved, value);
-    }
-
-    public ICommand SaveCommand { get; }
-
     public ICommand BackCommand { get; }
+    public ICommand SelectSectionCommand { get; }
+    public ICommand OpenDataDirectoryCommand { get; }
 
-    private void SetDirty<T>(ref T field, T value)
-    {
-        if (SetField(ref field, value))
-            IsSaved = false;
-    }
-
-    private void Save()
-    {
+    private void SaveSilent() =>
         _store.Save(new AppSettings
         {
             Theme = _store.Current.Theme,
@@ -96,6 +102,17 @@ public sealed class SettingsViewModel : ViewModelBase
             ShowViewportAxes = _showViewportAxes,
             MaxRecentProjects = _store.Current.MaxRecentProjects,
         });
-        IsSaved = true;
+
+    private static void OpenDataDirectory()
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = AppPaths.DataDirectory,
+                UseShellExecute = true,
+            });
+        }
+        catch { /* ignore if OS cannot open folder */ }
     }
 }

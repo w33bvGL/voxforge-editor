@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:l="using:VoxForge.App.Localization"
+             x:Class="VoxForge.App.Views.Settings.LanguageSection"
+             x:DataType="vm:SettingsViewModel">
+
+    <StackPanel MaxWidth="680" Spacing="6">
+
+        <TextBlock Text="{l:Tr Settings_Language}"
+                   Classes="h2"
+                   Margin="0,0,0,20" />
+
+        <Border Classes="card" Padding="0">
+            <StackPanel>
+
+                <!-- Language picker row -->
+                <Grid ColumnDefinitions="*,Auto" Margin="20,16">
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="3">
+                        <TextBlock Text="{l:Tr Settings_LanguageLabel}"
+                                   FontSize="13" FontWeight="Medium"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="{l:Tr Settings_LanguageSub}" Classes="caption" />
+                    </StackPanel>
+                    <ComboBox Grid.Column="1"
+                              MinWidth="160"
+                              ItemsSource="{Binding Languages}"
+                              SelectedItem="{Binding Language}" />
+                </Grid>
+
+            </StackPanel>
+        </Border>
+
+    </StackPanel>
+</UserControl>

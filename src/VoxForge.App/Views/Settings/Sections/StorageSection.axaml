@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:ctrl="using:VoxForge.App.Controls"
+             xmlns:l="using:VoxForge.App.Localization"
+             x:Class="VoxForge.App.Views.Settings.StorageSection"
+             x:DataType="vm:SettingsViewModel">
+
+    <StackPanel MaxWidth="680" Spacing="6">
+
+        <TextBlock Text="{l:Tr Settings_Storage}"
+                   Classes="h2"
+                   Margin="0,0,0,20" />
+
+        <Border Classes="card" Padding="0">
+            <StackPanel>
+
+                <!-- Data directory row -->
+                <StackPanel Margin="20,16" Spacing="10">
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="{l:Tr Settings_StorageDesc}"
+                                   FontSize="13" FontWeight="Medium"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="Location where projects, settings and cache are stored."
+                                   Classes="caption" />
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Border Grid.Column="0"
+                                Background="{DynamicResource SurfaceBaseBrush}"
+                                BorderBrush="{DynamicResource StrokeStrongBrush}"
+                                BorderThickness="1"
+                                CornerRadius="5"
+                                Padding="10,8"
+                                Margin="0,0,8,0">
+                            <SelectableTextBlock Text="{Binding DataDirectory}"
+                                                 FontSize="12"
+                                                 Foreground="{DynamicResource TextSecondaryBrush}"
+                                                 TextWrapping="NoWrap"
+                                                 FontFamily="Cascadia Code, Consolas, monospace"
+                                                 TextTrimming="CharacterEllipsis" />
+                        </Border>
+                        <Button Grid.Column="1" Classes="ghost"
+                                Command="{Binding OpenDataDirectoryCommand}"
+                                Padding="12,8">
+                            <StackPanel Orientation="Horizontal" Spacing="7">
+                                <ctrl:SymbolIcon Icon="folder" Width="15" Height="15" />
+                                <TextBlock Text="Open folder" FontSize="13" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </StackPanel>
+
+            </StackPanel>
+        </Border>
+
+    </StackPanel>
+</UserControl>

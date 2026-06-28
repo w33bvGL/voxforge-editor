@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:l="using:VoxForge.App.Localization"
+             x:Class="VoxForge.App.Views.Settings.EditorSection"
+             x:DataType="vm:SettingsViewModel">
+
+    <StackPanel MaxWidth="680" Spacing="6">
+
+        <TextBlock Text="{l:Tr Settings_Editor}"
+                   Classes="h2"
+                   Margin="0,0,0,20" />
+
+        <Border Classes="card" Padding="0">
+            <StackPanel>
+
+                <!-- Default size row -->
+                <Grid ColumnDefinitions="*,Auto" Margin="20,16">
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="3">
+                        <TextBlock Text="{l:Tr Settings_DefaultProjectSize}"
+                                   FontSize="13" FontWeight="Medium"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="{l:Tr Settings_DefaultProjectSizeSub}"
+                                   Classes="caption" />
+                    </StackPanel>
+                    <ComboBox Grid.Column="1"
+                              MinWidth="120"
+                              ItemsSource="{Binding SizePresets}"
+                              SelectedItem="{Binding DefaultProjectSize}" />
+                </Grid>
+
+            </StackPanel>
+        </Border>
+
+    </StackPanel>
+</UserControl>
