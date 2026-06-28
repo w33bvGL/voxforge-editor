@@ -4,11 +4,6 @@ using VoxForge.App.ViewModels;
 
 namespace VoxForge.App;
 
-/// <summary>
-/// Resolves a view for a page view-model by convention
-/// (<c>…ViewModels.FooViewModel</c> → <c>…Views.FooView</c>), so the shell can host pages
-/// purely by data type. Registered as an application-level <see cref="IDataTemplate"/>.
-/// </summary>
 public sealed class ViewLocator : IDataTemplate
 {
     public Control Build(object? data)

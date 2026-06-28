@@ -8,6 +8,7 @@ using HotAvalonia;
 using VoxForge.App.Localization;
 using VoxForge.App.Services;
 using VoxForge.App.ViewModels;
+using VoxForge.App.ViewModels.Welcome;
 using VoxForge.App.Views;
 
 namespace VoxForge.App;

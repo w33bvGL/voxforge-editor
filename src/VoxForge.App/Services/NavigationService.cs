@@ -1,5 +1,6 @@
 using VoxForge.App.Models;
 using VoxForge.App.ViewModels;
+using VoxForge.App.ViewModels.Welcome;
 
 namespace VoxForge.App.Services;
 
@@ -34,7 +35,6 @@ public sealed class NavigationService : ViewModelBase, INavigationService
 
     public bool CanGoBack => _back.Count > 0;
 
-    /// <summary>Wires the page factories. Called once from the composition root.</summary>
     public void Configure(
         Func<WelcomeViewModel> welcome,
         Func<VoxelProject, EditorViewModel> editor,
@@ -62,7 +62,6 @@ public sealed class NavigationService : ViewModelBase, INavigationService
 
     private void Push(object page)
     {
-        // The outgoing page stays alive on the back stack — don't dispose it.
         if (_current is not null)
             _back.Push(_current);
         SetCurrent(page);

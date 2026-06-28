@@ -6,7 +6,7 @@ using VoxForge.App.Mvvm;
 using VoxForge.App.Services;
 using VoxForge.Render;
 
-namespace VoxForge.App.ViewModels;
+namespace VoxForge.App.ViewModels.Welcome;
 
 public sealed class WelcomeViewModel : ViewModelBase
 {
