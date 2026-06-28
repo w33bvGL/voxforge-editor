@@ -40,6 +40,12 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
     private string _chatInput = "";
     private bool _isAiBusy;
 
+    private bool _showGrid;
+    private bool _showAxes;
+    private bool _showGizmo;
+    private HorizontalAlignment _gizmoHAlignment;
+    private VerticalAlignment _gizmoVAlignment;
+
     public EditorViewModel(
         VoxelProject project,
         INavigationService navigation,
@@ -57,12 +63,8 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
         _settings = settings;
         ChatMessages.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasChat));
         _hasUnsavedChanges = !project.IsSaved;
-        ShowGrid = settings.Current.ShowViewportGrid;
-        ShowAxes = settings.Current.ShowViewportAxes;
-        ShowGizmo = settings.Current.ShowGizmo;
-        var corner = settings.Current.GizmoCorner ?? "BottomLeft";
-        GizmoHAlignment = corner.Contains("Right") ? HorizontalAlignment.Right : HorizontalAlignment.Left;
-        GizmoVAlignment = corner.Contains("Top") ? VerticalAlignment.Top : VerticalAlignment.Bottom;
+        ApplyViewportSettings();
+        _settings.Changed += OnSettingsChanged;
 
         Workspace = new VoxelWorkspace(project.Dimensions.Width, project.Dimensions.Height, project.Dimensions.Depth);
         Workspace.HistoryChanged += OnHistoryChanged;
@@ -99,16 +101,36 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
 
     public ObservableCollection<LayerViewModel> Layers { get; } = [];
 
-    public bool ShowGrid { get; }
+    public bool ShowGrid
+    {
+        get => _showGrid;
+        private set => SetField(ref _showGrid, value);
+    }
 
-    public bool ShowAxes { get; }
+    public bool ShowAxes
+    {
+        get => _showAxes;
+        private set => SetField(ref _showAxes, value);
+    }
 
     // ── Viewport gizmo placement (from settings) ─────────────────────────────────────────────
-    public bool ShowGizmo { get; }
+    public bool ShowGizmo
+    {
+        get => _showGizmo;
+        private set => SetField(ref _showGizmo, value);
+    }
 
-    public HorizontalAlignment GizmoHAlignment { get; }
+    public HorizontalAlignment GizmoHAlignment
+    {
+        get => _gizmoHAlignment;
+        private set => SetField(ref _gizmoHAlignment, value);
+    }
 
-    public VerticalAlignment GizmoVAlignment { get; }
+    public VerticalAlignment GizmoVAlignment
+    {
+        get => _gizmoVAlignment;
+        private set => SetField(ref _gizmoVAlignment, value);
+    }
 
     // ── AI assistant ─────────────────────────────────────────────────────────────────────────
     public ObservableCollection<AiChatMessage> ChatMessages { get; } = [];
@@ -283,6 +305,25 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
         }
     }
 
+    private void OnSettingsChanged(object? sender, EventArgs e)
+    {
+        ApplyViewportSettings();
+        OnPropertyChanged(nameof(AiProviderName));
+    }
+
+    /// <summary>Pull the viewport-related preferences from the store into bound properties.</summary>
+    private void ApplyViewportSettings()
+    {
+        var s = _settings.Current;
+        ShowGrid = s.ShowViewportGrid;
+        ShowAxes = s.ShowViewportAxes;
+        ShowGizmo = s.ShowGizmo;
+
+        var corner = s.GizmoCorner ?? "TopRight";
+        GizmoHAlignment = corner.Contains("Right") ? HorizontalAlignment.Right : HorizontalAlignment.Left;
+        GizmoVAlignment = corner.Contains("Top") ? VerticalAlignment.Top : VerticalAlignment.Bottom;
+    }
+
     private AiConfig BuildAiConfig()
     {
         var s = _settings.Current;
@@ -375,6 +416,7 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
 
     public void Dispose()
     {
+        _settings.Changed -= OnSettingsChanged;
         Palette.PropertyChanged -= OnPaletteChanged;
         Workspace.HistoryChanged -= OnHistoryChanged;
         // The GL chunk buffers are owned by the ViewportControl and released on its GL-deinit.

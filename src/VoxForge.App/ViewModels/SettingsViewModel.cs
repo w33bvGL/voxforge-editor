@@ -46,6 +46,7 @@ public sealed class SettingsViewModel : ViewModelBase
         _anthropicModel = s.AnthropicModel;
         _openAiModel = s.OpenAiModel;
         _geminiModel = s.GeminiModel;
+        NormalizeCurrentModel();
 
         BackCommand = new RelayCommand(navigation.Back);
         SelectSectionCommand = new RelayCommand<string>(key => SelectedSection = key ?? "editor");
@@ -132,12 +133,29 @@ public sealed class SettingsViewModel : ViewModelBase
         {
             if (SetField(ref _aiProvider, value))
             {
+                // Guarantee the model select is never blank: snap to a valid model for the provider.
+                NormalizeCurrentModel();
                 SaveSilent();
                 OnPropertyChanged(nameof(IsProviderSelected));
                 OnPropertyChanged(nameof(CurrentModels));
                 OnPropertyChanged(nameof(CurrentApiKey));
                 OnPropertyChanged(nameof(CurrentModel));
             }
+        }
+    }
+
+    /// <summary>If the stored model isn't offered for the active provider, fall back to the first one.</summary>
+    private void NormalizeCurrentModel()
+    {
+        var models = CurrentModels;
+        if (models.Count == 0 || models.Contains(CurrentModel))
+            return;
+
+        switch (_aiProvider)
+        {
+            case "OpenAI": _openAiModel = models[0]; break;
+            case "Gemini": _geminiModel = models[0]; break;
+            default: _anthropicModel = models[0]; break;
         }
     }
 

@@ -7,6 +7,9 @@ public interface ISettingsStore
 {
     AppSettings Current { get; }
 
+    /// <summary>Raised after <see cref="Save"/> commits, so live screens can re-read settings.</summary>
+    event EventHandler? Changed;
+
     void Save(AppSettings settings);
 }
 
@@ -23,6 +26,8 @@ public sealed class SettingsStore : ISettingsStore
 
     public AppSettings Current { get; private set; }
 
+    public event EventHandler? Changed;
+
     public void Save(AppSettings settings)
     {
         Current = settings;
@@ -35,6 +40,8 @@ public sealed class SettingsStore : ISettingsStore
         {
             // Best-effort persistence.
         }
+
+        Changed?.Invoke(this, EventArgs.Empty);
     }
 
     private AppSettings Load()

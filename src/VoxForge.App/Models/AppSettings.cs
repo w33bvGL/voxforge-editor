@@ -20,7 +20,7 @@ public sealed class AppSettings
     public bool ShowGizmo { get; set; } = true;
 
     /// <summary>Which corner the gizmo sits in: TopLeft, TopRight, BottomLeft, BottomRight.</summary>
-    public string GizmoCorner { get; set; } = "BottomLeft";
+    public string GizmoCorner { get; set; } = "TopRight";
 
     // ── AI assistant ─────────────────────────────────────────────────────────────────────────
     /// <summary>Active provider: None, Anthropic, OpenAI, or Gemini.</summary>
