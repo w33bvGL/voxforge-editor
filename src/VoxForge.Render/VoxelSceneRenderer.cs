@@ -70,6 +70,10 @@ public sealed class VoxelSceneRenderer : IDisposable
     private string _lineState = "";
     private int _width = 1;
     private int _height = 1;
+    private uint _depthRbo;
+    private int _depthW;
+    private int _depthH;
+    private int _depthFb = -1;
     private bool _initialized;
 
     public int TriangleCount { get; private set; }
@@ -151,10 +155,36 @@ public sealed class VoxelSceneRenderer : IDisposable
         RecomputeStats();
     }
 
-    public unsafe void Render(OrbitCamera camera, RenderOptions options)
+    /// <summary>
+    /// Avalonia's <c>OpenGlControlBase</c> hands us a colour-only framebuffer — it has no depth
+    /// attachment, so with depth-testing enabled a software GL stack (llvmpipe under WSLg) rejects
+    /// every fragment and the viewport renders blank. Attach our own depth renderbuffer to its FBO,
+    /// resizing it whenever the surface does. Mirrors the Avalonia ControlCatalog GL sample.
+    /// </summary>
+    public void EnsureDepthBuffer(int framebuffer, int width, int height)
+    {
+        if (_depthRbo != 0 && width == _depthW && height == _depthH && framebuffer == _depthFb)
+            return;
+
+        _depthW = width;
+        _depthH = height;
+        _depthFb = framebuffer;
+        if (_depthRbo == 0)
+            _depthRbo = _gl.GenRenderbuffer();
+
+        _gl.BindRenderbuffer(RenderbufferTarget.Renderbuffer, _depthRbo);
+        _gl.RenderbufferStorage(RenderbufferTarget.Renderbuffer, InternalFormat.DepthComponent24, (uint)width, (uint)height);
+        _gl.BindFramebuffer(FramebufferTarget.Framebuffer, (uint)framebuffer);
+        _gl.FramebufferRenderbuffer(FramebufferTarget.Framebuffer, FramebufferAttachment.DepthAttachment, RenderbufferTarget.Renderbuffer, _depthRbo);
+        _gl.BindRenderbuffer(RenderbufferTarget.Renderbuffer, 0);
+    }
+
+    public unsafe void Render(OrbitCamera camera, RenderOptions options, int framebuffer)
     {
         camera.AspectRatio = (float)_width / _height;
 
+        EnsureDepthBuffer(framebuffer, _width, _height);
+        _gl.BindFramebuffer(FramebufferTarget.Framebuffer, (uint)framebuffer);
         _gl.Viewport(0, 0, (uint)_width, (uint)_height);
         var bg = options.BackgroundColor;
         _gl.ClearColor(bg.X, bg.Y, bg.Z, 1f);
@@ -269,6 +299,11 @@ public sealed class VoxelSceneRenderer : IDisposable
         _chunks.Clear();
         _gl.DeleteVertexArray(_lineVao);
         _gl.DeleteBuffer(_lineVbo);
+        if (_depthRbo != 0)
+        {
+            _gl.DeleteRenderbuffer(_depthRbo);
+            _depthRbo = 0;
+        }
         _shader.Dispose();
         _initialized = false;
     }

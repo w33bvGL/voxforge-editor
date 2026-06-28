@@ -44,20 +44,32 @@
             <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
         </Style>
 
-        <!-- Inspector tabs -->
+        <!-- Inspector rail (vertical icon strip on the right, mirrors the tool rail) -->
         <Style Selector="TabControl.inspector">
             <Setter Property="Padding" Value="0" />
         </Style>
         <Style Selector="TabControl.inspector > TabItem">
-            <Setter Property="FontSize" Value="12" />
-            <Setter Property="FontWeight" Value="Medium" />
-            <Setter Property="Padding" Value="11,9" />
+            <Setter Property="Width" Value="40" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+            <Setter Property="Padding" Value="0" />
             <Setter Property="MinHeight" Value="0" />
-            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
             <Setter Property="Cursor" Value="Hand" />
         </Style>
-        <Style Selector="TabControl.inspector > TabItem:selected">
-            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Style Selector="TabControl.inspector > TabItem /template/ Border#PART_SelectedPipe">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="TabControl.inspector > TabItem /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="CornerRadius" Value="6" />
+        </Style>
+        <Style Selector="TabControl.inspector > TabItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+        </Style>
+        <Style Selector="TabControl.inspector > TabItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
         </Style>
         <Style Selector="TabControl.inspector > TabItem ctrl|SymbolIcon">
             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
@@ -172,40 +184,28 @@
             <!-- Inspector dock -->
             <Border Grid.Column="2" Background="{DynamicResource SurfacePanelBrush}"
                     BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1,0,0,0">
-                <TabControl Classes="inspector">
-                    <TabItem>
+                <TabControl Classes="inspector" TabStripPlacement="Right">
+                    <TabItem ToolTip.Tip="{l:Tr Editor_TabPalette}">
                         <TabItem.Header>
-                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                <ctrl:SymbolIcon Icon="palette" Width="15" Height="15" />
-                                <TextBlock Text="{l:Tr Editor_TabPalette}" VerticalAlignment="Center" />
-                            </StackPanel>
+                            <ctrl:SymbolIcon Icon="palette" Width="20" Height="20" />
                         </TabItem.Header>
                         <panels:PalettePanel />
                     </TabItem>
-                    <TabItem>
+                    <TabItem ToolTip.Tip="{l:Tr Editor_TabLayers}">
                         <TabItem.Header>
-                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                <ctrl:SymbolIcon Icon="layers" Width="15" Height="15" />
-                                <TextBlock Text="{l:Tr Editor_TabLayers}" VerticalAlignment="Center" />
-                            </StackPanel>
+                            <ctrl:SymbolIcon Icon="layers" Width="20" Height="20" />
                         </TabItem.Header>
                         <panels:LayersPanel />
                     </TabItem>
-                    <TabItem>
+                    <TabItem ToolTip.Tip="{l:Tr Editor_TabAnimation}">
                         <TabItem.Header>
-                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                <ctrl:SymbolIcon Icon="bone" Width="15" Height="15" />
-                                <TextBlock Text="{l:Tr Editor_TabAnimation}" VerticalAlignment="Center" />
-                            </StackPanel>
+                            <ctrl:SymbolIcon Icon="bone" Width="20" Height="20" />
                         </TabItem.Header>
                         <panels:AnimationPanel />
                     </TabItem>
-                    <TabItem>
+                    <TabItem ToolTip.Tip="{l:Tr Editor_TabAi}">
                         <TabItem.Header>
-                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                <ctrl:SymbolIcon Icon="sparkles" Width="15" Height="15" />
-                                <TextBlock Text="{l:Tr Editor_TabAi}" VerticalAlignment="Center" />
-                            </StackPanel>
+                            <ctrl:SymbolIcon Icon="sparkles" Width="20" Height="20" />
                         </TabItem.Header>
                         <panels:AiChatPanel />
                     </TabItem>

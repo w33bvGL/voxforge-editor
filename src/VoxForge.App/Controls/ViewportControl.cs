@@ -164,7 +164,7 @@ public sealed class ViewportControl : OpenGlControlBase
         while (_uploads.TryDequeue(out var upload))
             _renderer.SyncChunk(upload.Pos, upload.Mesh);
 
-        _renderer.Render(_camera, _options);
+        _renderer.Render(_camera, _options, fb);
         TriangleCount = _renderer.TriangleCount;
     }
 
