@@ -1,10 +1,5 @@
 namespace VoxForge.App.Models;
 
-/// <summary>
-/// The header written to a <c>.vfx</c> file. Today the file is just this manifest;
-/// per DESIGN.md it grows into a zip container (manifest + palette + chunk blobs).
-/// <see cref="FormatVersion"/> lets the loader evolve without breaking older files.
-/// </summary>
 public sealed class ProjectManifest
 {
     public const int CurrentFormatVersion = 1;

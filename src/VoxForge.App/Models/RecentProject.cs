@@ -1,9 +1,5 @@
 namespace VoxForge.App.Models;
 
-/// <summary>
-/// A persisted entry in the "recent projects" list on the welcome screen.
-/// Kept flat and serialization-friendly (see <c>RecentProjectsStore</c>).
-/// </summary>
 public sealed record RecentProject
 {
     public required string Name { get; init; }
@@ -14,7 +10,6 @@ public sealed record RecentProject
 
     public DateTime LastOpenedUtc { get; init; } = DateTime.UtcNow;
 
-    /// <summary>Human-friendly "last opened" text for the UI.</summary>
     public string LastOpenedLabel
     {
         get

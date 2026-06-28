@@ -1,11 +1,7 @@
 namespace VoxForge.App.Models;
 
-/// <summary>
-/// A starting-size preset shown in the New Project screen (à la Photoshop's document presets).
-/// </summary>
 public sealed record ProjectTemplate(string Name, string Description, VoxelDimensions Dimensions)
 {
-    /// <summary>The curated presets offered by default, smallest → largest.</summary>
     public static IReadOnlyList<ProjectTemplate> Defaults { get; } =
     [
         new("Sprite", "Tiny icons & item models", VoxelDimensions.Cube(16)),
