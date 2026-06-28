@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:ctrl="using:VoxForge.App.Controls"
+             xmlns:l="using:VoxForge.App.Localization"
+             mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="520"
+             x:Class="VoxForge.App.Views.Editor.Panels.AnimationPanel"
+             x:DataType="vm:EditorViewModel">
+
+    <!-- Design only: skeleton + timeline scaffolding. Logic arrives in Phase 3. -->
+    <ScrollViewer>
+        <StackPanel Margin="16" Spacing="14">
+
+            <!-- Skeleton -->
+            <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
+                <ctrl:SymbolIcon Grid.Column="0" Icon="bone" Width="16" Height="16" />
+                <TextBlock Grid.Column="1" Text="{l:Tr Editor_Skeleton}" Classes="overline"
+                           VerticalAlignment="Center" Margin="8,0,0,0" />
+                <Button Grid.Column="2" Classes="icon" ToolTip.Tip="{l:Tr Editor_AddBone}" Padding="5" IsEnabled="False">
+                    <ctrl:SymbolIcon Icon="plus" Width="15" Height="15" />
+                </Button>
+            </Grid>
+
+            <Border Classes="card" Padding="14" MinHeight="110">
+                <StackPanel Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <ctrl:SymbolIcon Icon="bone" Width="26" Height="26"
+                                     Foreground="{DynamicResource TextMutedBrush}" />
+                    <TextBlock Text="{l:Tr Editor_Skeleton}" Classes="caption" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <!-- Timeline -->
+            <TextBlock Text="{l:Tr Editor_Timeline}" Classes="overline" />
+            <Border Classes="card" Padding="10">
+                <Grid>
+                    <StackPanel Spacing="6">
+                        <Grid ColumnDefinitions="*,*,*,*,*,*" Height="14">
+                            <Border Grid.Column="0" Grid.ColumnSpan="6" CornerRadius="3"
+                                    Background="{DynamicResource SurfaceBaseBrush}" />
+                            <Ellipse Grid.Column="0" Width="7" Height="7" Fill="{DynamicResource AccentBrush}" />
+                            <Ellipse Grid.Column="3" Width="7" Height="7" Fill="{DynamicResource AccentBrush}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*,*,*,*,*" Height="14">
+                            <Border Grid.Column="0" Grid.ColumnSpan="6" CornerRadius="3"
+                                    Background="{DynamicResource SurfaceBaseBrush}" />
+                            <Ellipse Grid.Column="1" Width="7" Height="7" Fill="{DynamicResource IndigoBrush}" />
+                            <Ellipse Grid.Column="4" Width="7" Height="7" Fill="{DynamicResource IndigoBrush}" />
+                        </Grid>
+                        <Border Height="14" CornerRadius="3" Background="{DynamicResource SurfaceBaseBrush}" />
+                    </StackPanel>
+                    <Border Width="2" Background="{DynamicResource AccentBrush}" Opacity="0.6"
+                            HorizontalAlignment="Left" Margin="56,0,0,0" />
+                </Grid>
+            </Border>
+
+            <Border CornerRadius="8" Background="{DynamicResource IndigoSoftBrush}" Padding="12">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <ctrl:SymbolIcon Icon="info" Width="16" Height="16"
+                                     Foreground="{DynamicResource IndigoBrush}" VerticalAlignment="Top" />
+                    <TextBlock Text="{l:Tr Editor_AnimationHint}" TextWrapping="Wrap" FontSize="12"
+                               Foreground="{DynamicResource TextSecondaryBrush}" MaxWidth="220" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

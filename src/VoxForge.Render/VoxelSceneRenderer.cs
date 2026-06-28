@@ -1,0 +1,275 @@
+using System.Numerics;
+using System.Runtime.InteropServices;
+using Silk.NET.OpenGL;
+using VoxForge.Core.Meshing;
+using VoxForge.Core.Voxels;
+
+namespace VoxForge.Render;
+
+/// <summary>
+/// The OpenGL voxel renderer (DESIGN.md → "Рендер-пайплайн"). Owns one GPU buffer set per chunk and
+/// redraws the scene each frame with simple directional shading plus an overlay pass for the ground
+/// grid, world axes and the tool hover highlight. It knows nothing about Avalonia: the host hands it
+/// a GL proc-address loader, the surface size, an <see cref="OrbitCamera"/> and <see cref="RenderOptions"/>.
+/// </summary>
+public sealed class VoxelSceneRenderer : IDisposable
+{
+    private const string VertexSource = """
+        #version 330 core
+        layout(location = 0) in vec3 aPos;
+        layout(location = 1) in vec3 aNormal;
+        layout(location = 2) in vec4 aColor;
+        uniform mat4 uViewProj;
+        out vec3 vNormal;
+        out vec4 vColor;
+        void main()
+        {
+            gl_Position = uViewProj * vec4(aPos, 1.0);
+            vNormal = aNormal;
+            vColor = aColor;
+        }
+        """;
+
+    private const string FragmentSource = """
+        #version 330 core
+        in vec3 vNormal;
+        in vec4 vColor;
+        out vec4 FragColor;
+        uniform int uUnlit;
+        uniform vec3 uLightDir;
+        void main()
+        {
+            if (uUnlit == 1) { FragColor = vColor; return; }
+            vec3 n = normalize(vNormal);
+            float diff = max(dot(n, normalize(uLightDir)), 0.0);
+            float ambient = 0.46 + 0.12 * n.y;            // top a touch brighter, bottom darker
+            float light = clamp(ambient + 0.55 * diff, 0.0, 1.25);
+            FragColor = vec4(vColor.rgb * light, vColor.a);
+        }
+        """;
+
+    [StructLayout(LayoutKind.Sequential)]
+    private readonly record struct LineVertex(Vector3 Position, uint Color);
+
+    private sealed record GpuMesh(uint Vao, uint Vbo, uint Ebo, int IndexCount);
+
+    private const uint AxisX = 0xFF2233EE; // R-dominant (R|G<<8|B<<16|A<<24)
+    private const uint AxisY = 0xFF33CC44;
+    private const uint AxisZ = 0xFFEE6622;
+    private const uint GridThin = 0xFF332A26;
+    private const uint GridBold = 0xFF4A3F38;
+    private const uint Highlight = 0xFFFFFFFF;
+
+    private readonly Dictionary<ChunkPos, GpuMesh> _chunks = [];
+
+    private GL _gl = null!;
+    private GlShader _shader = null!;
+    private uint _lineVao;
+    private uint _lineVbo;
+    private int _lineCount;
+    private string _lineState = "";
+    private int _width = 1;
+    private int _height = 1;
+    private bool _initialized;
+
+    public int TriangleCount { get; private set; }
+
+    public int DrawCalls => _chunks.Count;
+
+    public bool IsInitialized => _initialized;
+
+    public unsafe void Initialize(Func<string, nint> getProcAddress)
+    {
+        _gl = GL.GetApi(getProcAddress);
+        _shader = new GlShader(_gl, VertexSource, FragmentSource);
+
+        _lineVao = _gl.GenVertexArray();
+        _lineVbo = _gl.GenBuffer();
+        _gl.BindVertexArray(_lineVao);
+        _gl.BindBuffer(BufferTargetARB.ArrayBuffer, _lineVbo);
+        _gl.EnableVertexAttribArray(0);
+        _gl.VertexAttribPointer(0, 3, VertexAttribPointerType.Float, false, (uint)sizeof(LineVertex), (void*)0);
+        _gl.EnableVertexAttribArray(2);
+        _gl.VertexAttribPointer(2, 4, VertexAttribPointerType.UnsignedByte, true, (uint)sizeof(LineVertex), (void*)12);
+        _gl.BindVertexArray(0);
+
+        _initialized = true;
+    }
+
+    public void SetViewportSize(int width, int height)
+    {
+        _width = Math.Max(width, 1);
+        _height = Math.Max(height, 1);
+    }
+
+    /// <summary>Uploads (or replaces, or drops if empty) the GPU mesh for one chunk.</summary>
+    public unsafe void SyncChunk(ChunkPos pos, MeshData mesh)
+    {
+        if (mesh.IsEmpty)
+        {
+            RemoveChunk(pos);
+            return;
+        }
+
+        if (!_chunks.TryGetValue(pos, out var gpu))
+        {
+            gpu = new GpuMesh(_gl.GenVertexArray(), _gl.GenBuffer(), _gl.GenBuffer(), 0);
+            _gl.BindVertexArray(gpu.Vao);
+            _gl.BindBuffer(BufferTargetARB.ArrayBuffer, gpu.Vbo);
+            _gl.BindBuffer(BufferTargetARB.ElementArrayBuffer, gpu.Ebo);
+            _gl.EnableVertexAttribArray(0);
+            _gl.VertexAttribPointer(0, 3, VertexAttribPointerType.Float, false, (uint)sizeof(MeshVertex), (void*)0);
+            _gl.EnableVertexAttribArray(1);
+            _gl.VertexAttribPointer(1, 3, VertexAttribPointerType.Float, false, (uint)sizeof(MeshVertex), (void*)12);
+            _gl.EnableVertexAttribArray(2);
+            _gl.VertexAttribPointer(2, 4, VertexAttribPointerType.UnsignedByte, true, (uint)sizeof(MeshVertex), (void*)24);
+        }
+        else
+        {
+            _gl.BindVertexArray(gpu.Vao);
+            _gl.BindBuffer(BufferTargetARB.ArrayBuffer, gpu.Vbo);
+            _gl.BindBuffer(BufferTargetARB.ElementArrayBuffer, gpu.Ebo);
+        }
+
+        fixed (MeshVertex* v = mesh.Vertices)
+            _gl.BufferData(BufferTargetARB.ArrayBuffer, (nuint)(mesh.Vertices.Length * sizeof(MeshVertex)), v, BufferUsageARB.DynamicDraw);
+        fixed (uint* i = mesh.Indices)
+            _gl.BufferData(BufferTargetARB.ElementArrayBuffer, (nuint)(mesh.Indices.Length * sizeof(uint)), i, BufferUsageARB.DynamicDraw);
+        _gl.BindVertexArray(0);
+
+        _chunks[pos] = gpu with { IndexCount = mesh.IndexCount };
+        RecomputeStats();
+    }
+
+    public void RemoveChunk(ChunkPos pos)
+    {
+        if (!_chunks.Remove(pos, out var gpu))
+            return;
+        _gl.DeleteVertexArray(gpu.Vao);
+        _gl.DeleteBuffer(gpu.Vbo);
+        _gl.DeleteBuffer(gpu.Ebo);
+        RecomputeStats();
+    }
+
+    public unsafe void Render(OrbitCamera camera, RenderOptions options)
+    {
+        camera.AspectRatio = (float)_width / _height;
+
+        _gl.Viewport(0, 0, (uint)_width, (uint)_height);
+        var bg = options.BackgroundColor;
+        _gl.ClearColor(bg.X, bg.Y, bg.Z, 1f);
+        _gl.Clear((uint)(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit));
+        _gl.Enable(EnableCap.DepthTest);
+        _gl.Disable(EnableCap.CullFace); // greedy quads are already inside-culled; two-sided is safe
+
+        _shader.Use();
+        _shader.SetMatrix("uViewProj", camera.ViewProjection);
+        _shader.SetVector3("uLightDir", Vector3.Normalize(new Vector3(0.45f, 1f, 0.65f)));
+
+        _shader.SetInt("uUnlit", 0);
+        foreach (var gpu in _chunks.Values)
+        {
+            _gl.BindVertexArray(gpu.Vao);
+            _gl.DrawElements(PrimitiveType.Triangles, (uint)gpu.IndexCount, DrawElementsType.UnsignedInt, (void*)0);
+        }
+
+        DrawOverlay(options);
+        _gl.BindVertexArray(0);
+    }
+
+    private void DrawOverlay(RenderOptions options)
+    {
+        RebuildLinesIfNeeded(options);
+        if (_lineCount == 0)
+            return;
+        _shader.SetInt("uUnlit", 1);
+        _gl.BindVertexArray(_lineVao);
+        _gl.DrawArrays(PrimitiveType.Lines, 0, (uint)_lineCount);
+    }
+
+    private unsafe void RebuildLinesIfNeeded(RenderOptions o)
+    {
+        var hv = o.HighlightVoxel;
+        var state = $"{o.ShowGrid}|{o.ShowAxes}|{o.GridSize}|{hv}";
+        if (state == _lineState)
+            return;
+        _lineState = state;
+
+        var verts = new List<LineVertex>();
+        int w = (int)o.GridSize.X, h = (int)o.GridSize.Y, d = (int)o.GridSize.Z;
+
+        if (o.ShowGrid)
+        {
+            for (var x = 0; x <= w; x++)
+            {
+                var c = x % 8 == 0 ? GridBold : GridThin;
+                verts.Add(new LineVertex(new Vector3(x, 0, 0), c));
+                verts.Add(new LineVertex(new Vector3(x, 0, d), c));
+            }
+            for (var z = 0; z <= d; z++)
+            {
+                var c = z % 8 == 0 ? GridBold : GridThin;
+                verts.Add(new LineVertex(new Vector3(0, 0, z), c));
+                verts.Add(new LineVertex(new Vector3(w, 0, z), c));
+            }
+        }
+
+        if (o.ShowAxes)
+        {
+            verts.Add(new LineVertex(Vector3.Zero, AxisX));
+            verts.Add(new LineVertex(new Vector3(w, 0, 0), AxisX));
+            verts.Add(new LineVertex(Vector3.Zero, AxisY));
+            verts.Add(new LineVertex(new Vector3(0, h, 0), AxisY));
+            verts.Add(new LineVertex(Vector3.Zero, AxisZ));
+            verts.Add(new LineVertex(new Vector3(0, 0, d), AxisZ));
+        }
+
+        if (hv is { } cell)
+            AddWireCube(verts, cell.X, cell.Y, cell.Z, Highlight);
+
+        _lineCount = verts.Count;
+        var array = verts.ToArray();
+        _gl.BindVertexArray(_lineVao);
+        _gl.BindBuffer(BufferTargetARB.ArrayBuffer, _lineVbo);
+        fixed (LineVertex* p = array)
+            _gl.BufferData(BufferTargetARB.ArrayBuffer, (nuint)(array.Length * sizeof(LineVertex)), p, BufferUsageARB.DynamicDraw);
+        _gl.BindVertexArray(0);
+    }
+
+    private static void AddWireCube(List<LineVertex> verts, int x, int y, int z, uint color)
+    {
+        Span<Vector3> c =
+        [
+            new(x, y, z), new(x + 1, y, z), new(x + 1, y, z + 1), new(x, y, z + 1),
+            new(x, y + 1, z), new(x + 1, y + 1, z), new(x + 1, y + 1, z + 1), new(x, y + 1, z + 1),
+        ];
+        int[] edges = [0, 1, 1, 2, 2, 3, 3, 0, 4, 5, 5, 6, 6, 7, 7, 4, 0, 4, 1, 5, 2, 6, 3, 7];
+        foreach (var e in edges)
+            verts.Add(new LineVertex(c[e], color));
+    }
+
+    private void RecomputeStats()
+    {
+        var indices = 0;
+        foreach (var gpu in _chunks.Values)
+            indices += gpu.IndexCount;
+        TriangleCount = indices / 3;
+    }
+
+    public void Dispose()
+    {
+        if (!_initialized)
+            return;
+        foreach (var gpu in _chunks.Values)
+        {
+            _gl.DeleteVertexArray(gpu.Vao);
+            _gl.DeleteBuffer(gpu.Vbo);
+            _gl.DeleteBuffer(gpu.Ebo);
+        }
+        _chunks.Clear();
+        _gl.DeleteVertexArray(_lineVao);
+        _gl.DeleteBuffer(_lineVbo);
+        _shader.Dispose();
+        _initialized = false;
+    }
+}

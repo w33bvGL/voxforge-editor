@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:ctrl="using:VoxForge.App.Controls"
+             xmlns:l="using:VoxForge.App.Localization"
+             mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="520"
+             x:Class="VoxForge.App.Views.Editor.Panels.AiChatPanel"
+             x:DataType="vm:EditorViewModel">
+
+    <!-- Design only: the AI assistant dock. The HTTP client + scene executor land in Phase 4. -->
+    <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
+            <ctrl:SymbolIcon Icon="sparkles" Width="16" Height="16" Foreground="{DynamicResource AccentBrush}" />
+            <TextBlock Text="{l:Tr Editor_AiTitle}" Classes="overline" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <!-- Conversation -->
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="10">
+                <Border CornerRadius="10" Padding="12" Background="{DynamicResource SurfaceElevatedBrush}"
+                        HorizontalAlignment="Left" MaxWidth="240">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <ctrl:SymbolIcon Icon="sparkles" Width="13" Height="13"
+                                             Foreground="{DynamicResource AccentBrush}" />
+                            <TextBlock Text="{l:Tr Editor_AiTitle}" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </StackPanel>
+                        <TextBlock Text="{l:Tr Editor_AiHint}" TextWrapping="Wrap" FontSize="12"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Composer -->
+        <Border Grid.Row="2" Classes="card" Padding="6" Margin="0,12,0,0">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                <TextBox Grid.Column="0" Watermark="{l:Tr Editor_AiPlaceholder}" BorderThickness="0"
+                         Background="Transparent" IsEnabled="False" VerticalAlignment="Center" />
+                <Button Grid.Column="1" Classes="accent" Padding="9" IsEnabled="False"
+                        ToolTip.Tip="{l:Tr Editor_Send}">
+                    <ctrl:SymbolIcon Icon="arrow-up" Width="15" Height="15" Foreground="#1A1206" />
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

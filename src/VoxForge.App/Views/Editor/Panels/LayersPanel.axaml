@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:editor="using:VoxForge.App.ViewModels.Editor"
+             xmlns:ctrl="using:VoxForge.App.Controls"
+             xmlns:l="using:VoxForge.App.Localization"
+             mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="520"
+             x:Class="VoxForge.App.Views.Editor.Panels.LayersPanel"
+             x:DataType="vm:EditorViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="ListBox.layers">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="ListBox.layers ListBoxItem">
+            <Setter Property="Padding" Value="6,4" />
+            <Setter Property="Margin" Value="0,1" />
+            <Setter Property="CornerRadius" Value="5" />
+        </Style>
+        <Style Selector="ListBox.layers ListBoxItem:selected /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+        </Style>
+        <Style Selector="ToggleButton.flat">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="5" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="ToggleButton.flat ctrl|SymbolIcon">
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        </Style>
+        <Style Selector="ToggleButton.flat:checked ctrl|SymbolIcon">
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid Margin="16" RowDefinitions="Auto,*">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,10">
+            <TextBlock Grid.Column="0" Text="{l:Tr Editor_Layers}" Classes="overline" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Classes="icon" Command="{Binding AddLayerCommand}"
+                    ToolTip.Tip="{l:Tr Editor_AddLayer}" Padding="5">
+                <ctrl:SymbolIcon Icon="plus" Width="15" Height="15" />
+            </Button>
+            <Button Grid.Column="2" Classes="icon" Command="{Binding RemoveLayerCommand}"
+                    ToolTip.Tip="{l:Tr Editor_DeleteLayer}" Padding="5">
+                <ctrl:SymbolIcon Icon="trash-2" Width="15" Height="15" />
+            </Button>
+        </Grid>
+
+        <ListBox Grid.Row="1" Classes="layers" ItemsSource="{Binding Layers}"
+                 SelectedItem="{Binding SelectedLayer}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="editor:LayerViewModel">
+                    <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
+                        <ToggleButton Grid.Column="0" Classes="flat" IsChecked="{Binding IsVisible}"
+                                      ToolTip.Tip="{l:Tr Editor_ToggleVisibility}">
+                            <ctrl:SymbolIcon Icon="eye" Width="16" Height="16" />
+                        </ToggleButton>
+                        <TextBlock Grid.Column="1" Text="{Binding Name}" Margin="8,0" VerticalAlignment="Center"
+                                   FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <ToggleButton Grid.Column="2" Classes="flat" IsChecked="{Binding IsLocked}"
+                                      ToolTip.Tip="{l:Tr Editor_LockLayer}">
+                            <ctrl:SymbolIcon Icon="lock" Width="15" Height="15" />
+                        </ToggleButton>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</UserControl>

@@ -1,0 +1,85 @@
+using System.Globalization;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Media;
+
+namespace VoxForge.App.Controls;
+
+/// <summary>
+/// A small XYZ orientation indicator — the "space map" from MagicaVoxel. It projects the world axes
+/// through the viewport camera's yaw/pitch so you always know which way is up/forward. Purely a
+/// readout: it draws from <see cref="Yaw"/>/<see cref="Pitch"/> bound to the viewport and owns no
+/// camera itself, so it stays a thin, swappable overlay.
+/// </summary>
+public sealed class AxisGizmo : Control
+{
+    public static readonly StyledProperty<double> YawProperty =
+        AvaloniaProperty.Register<AxisGizmo, double>(nameof(Yaw));
+
+    public static readonly StyledProperty<double> PitchProperty =
+        AvaloniaProperty.Register<AxisGizmo, double>(nameof(Pitch));
+
+    private static readonly Color ColX = Color.FromRgb(0xEE, 0x33, 0x22);
+    private static readonly Color ColY = Color.FromRgb(0x44, 0xCC, 0x33);
+    private static readonly Color ColZ = Color.FromRgb(0x22, 0x66, 0xEE);
+
+    static AxisGizmo()
+    {
+        AffectsRender<AxisGizmo>(YawProperty, PitchProperty);
+    }
+
+    public double Yaw { get => GetValue(YawProperty); set => SetValue(YawProperty, value); }
+
+    public double Pitch { get => GetValue(PitchProperty); set => SetValue(PitchProperty, value); }
+
+    public override void Render(DrawingContext context)
+    {
+        var size = Math.Min(Bounds.Width, Bounds.Height);
+        if (size <= 1)
+            return;
+
+        var center = new Point(Bounds.Width / 2, Bounds.Height / 2);
+        var radius = size / 2 - 9;
+
+        // View basis from yaw/pitch — must match OrbitCamera so the gizmo and scene agree.
+        double cp = Math.Cos(Pitch), sp = Math.Sin(Pitch);
+        var forward = (-cp * Math.Sin(Yaw), -sp, -cp * Math.Cos(Yaw));
+        var right = Normalize(Cross(forward, (0, 1, 0)));
+        var up = Normalize(Cross(right, forward));
+
+        (string Label, Color Color, (double, double, double) Dir)[] axes =
+        [
+            ("X", ColX, (1, 0, 0)),
+            ("Y", ColY, (0, 1, 0)),
+            ("Z", ColZ, (0, 0, 1)),
+        ];
+
+        // Painter's order: draw the axis pointing away from the camera first.
+        foreach (var axis in axes.OrderByDescending(a => Dot(a.Dir, forward)))
+        {
+            var sx = Dot(axis.Dir, right);
+            var sy = Dot(axis.Dir, up);
+            var tip = new Point(center.X + sx * radius, center.Y - sy * radius);
+
+            var pen = new Pen(new SolidColorBrush(axis.Color), 1.8);
+            context.DrawLine(pen, center, tip);
+            context.DrawEllipse(new SolidColorBrush(axis.Color), null, tip, 2.4, 2.4);
+
+            var text = new FormattedText(axis.Label, CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+                new Typeface("Inter"), 9, new SolidColorBrush(axis.Color));
+            context.DrawText(text, new Point(tip.X - text.Width / 2, tip.Y - text.Height / 2));
+        }
+    }
+
+    private static double Dot((double X, double Y, double Z) a, (double X, double Y, double Z) b) =>
+        a.X * b.X + a.Y * b.Y + a.Z * b.Z;
+
+    private static (double, double, double) Cross((double X, double Y, double Z) a, (double X, double Y, double Z) b) =>
+        (a.Y * b.Z - a.Z * b.Y, a.Z * b.X - a.X * b.Z, a.X * b.Y - a.Y * b.X);
+
+    private static (double, double, double) Normalize((double X, double Y, double Z) v)
+    {
+        var len = Math.Sqrt(v.X * v.X + v.Y * v.Y + v.Z * v.Z);
+        return len < 1e-9 ? v : (v.X / len, v.Y / len, v.Z / len);
+    }
+}
