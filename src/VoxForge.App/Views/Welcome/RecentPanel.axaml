@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:models="using:VoxForge.App.Models"
+             xmlns:ctrl="using:VoxForge.App.Controls"
+             mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="520"
+             x:Class="VoxForge.App.Views.Welcome.RecentPanel"
+             x:DataType="vm:WelcomeViewModel">
+
+    <!-- Right column: recently opened projects, or an empty-state card. -->
+    <Grid RowDefinitions="Auto,*">
+        <TextBlock Grid.Row="0" Text="RECENT" Classes="overline" Margin="2,6,0,12" />
+
+        <ItemsControl Grid.Row="1" ItemsSource="{Binding Recent}"
+                      IsVisible="{Binding HasRecent}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:RecentProject">
+                    <Button Classes="ghost card" Margin="0,0,0,8" Padding="14,12"
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                            Command="{Binding $parent[ItemsControl].((vm:WelcomeViewModel)DataContext).OpenRecentCommand}"
+                            CommandParameter="{Binding}">
+                        <Grid ColumnDefinitions="Auto,*,Auto,Auto" VerticalAlignment="Center">
+                            <Border Grid.Column="0" Width="40" Height="40" CornerRadius="6"
+                                    Background="{DynamicResource SurfaceElevatedBrush}"
+                                    BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1">
+                                <ctrl:SymbolIcon Icon="boxes" Width="20" Height="20"
+                                                 Foreground="{DynamicResource AccentBrush}" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="14,0" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="{Binding Name}" Classes="h2" />
+                                <TextBlock Text="{Binding FilePath}" Classes="caption"
+                                           TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" VerticalAlignment="Center"
+                                        HorizontalAlignment="Right" Spacing="3" Margin="0,0,8,0">
+                                <Border Background="{DynamicResource SurfaceElevatedBrush}"
+                                        CornerRadius="4" Padding="7,2" HorizontalAlignment="Right">
+                                    <TextBlock Text="{Binding DimensionsLabel}" FontSize="11"
+                                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                                </Border>
+                                <TextBlock Text="{Binding LastOpenedLabel}" Classes="caption"
+                                           HorizontalAlignment="Right" />
+                            </StackPanel>
+                            <Button Grid.Column="3" Classes="icon" VerticalAlignment="Center"
+                                    ToolTip.Tip="Remove from recent"
+                                    Command="{Binding $parent[ItemsControl].((vm:WelcomeViewModel)DataContext).RemoveRecentCommand}"
+                                    CommandParameter="{Binding}">
+                                <ctrl:SymbolIcon Icon="trash-2" Width="16" Height="16" />
+                            </Button>
+                        </Grid>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Border Grid.Row="1" Classes="card" Padding="40" VerticalAlignment="Top"
+                IsVisible="{Binding !HasRecent}">
+            <StackPanel HorizontalAlignment="Center" Spacing="10">
+                <ctrl:SymbolIcon Icon="boxes" Width="36" Height="36"
+                                 Foreground="{DynamicResource TextMutedBrush}" />
+                <TextBlock Text="No recent projects" Classes="h2"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="Create a new project to get started — it'll show up here."
+                           Classes="caption" HorizontalAlignment="Center" TextAlignment="Center" />
+            </StackPanel>
+        </Border>
+    </Grid>
+
+</UserControl>
