@@ -78,6 +78,7 @@ public sealed class VoxelSceneRenderer : IDisposable
     private int _depthH;
     private int _depthFb = -1;
     private bool _initialized;
+    private Action<string>? _log;
 
     public int TriangleCount { get; private set; }
 
@@ -85,14 +86,20 @@ public sealed class VoxelSceneRenderer : IDisposable
 
     public bool IsInitialized => _initialized;
 
-    public unsafe void Initialize(Func<string, nint> getProcAddress, bool isGles = false)
+    /// <summary>Last value read from <c>glGetError</c> during <see cref="Render"/> (0 = GL_NO_ERROR).</summary>
+    public uint LastGlError { get; private set; }
+
+    public unsafe void Initialize(Func<string, nint> getProcAddress, bool isGles = false, Action<string>? log = null)
     {
+        _log = log;
         _gl = GL.GetApi(getProcAddress);
 
         var header = isGles
             ? "#version 300 es\nprecision highp float;\nprecision highp int;\n"
             : "#version 330 core\n";
+        _log?.Invoke($"Compiling shaders (isGles={isGles}, header='{header.Replace("\n", " ")}')");
         _shader = new GlShader(_gl, header + VertexBody, header + FragmentBody);
+        _log?.Invoke("Shaders compiled + linked OK");
 
         _lineVao = _gl.GenVertexArray();
         _lineVbo = _gl.GenBuffer();
@@ -212,6 +219,10 @@ public sealed class VoxelSceneRenderer : IDisposable
 
         DrawOverlay(options);
         _gl.BindVertexArray(0);
+
+        LastGlError = (uint)_gl.GetError();
+        if (LastGlError != 0)
+            _log?.Invoke($"glGetError=0x{LastGlError:X} after Render (chunks={_chunks.Count}, lines={_lineCount})");
     }
 
     private void DrawOverlay(RenderOptions options)

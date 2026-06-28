@@ -6,6 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.OpenGL;
 using Avalonia.OpenGL.Controls;
+using Avalonia.Rendering;
 using VoxForge.App.Editor;
 using VoxForge.App.ViewModels.Editor;
 using VoxForge.Core;
@@ -20,7 +21,12 @@ namespace VoxForge.App.Controls;
 /// tool, and bridges the threading boundary: voxel edits + meshing happen on the UI thread (so they
 /// never race the data model), and only the finished mesh upload + draw run on the GL render thread.
 /// </summary>
-public sealed class ViewportControl : OpenGlControlBase
+/// <remarks>
+/// Implements <see cref="ICustomHitTest"/>: <see cref="OpenGlControlBase"/> presents its GL surface
+/// through the compositor and emits no hit-test geometry, so without this Avalonia's hit-tester never
+/// routes pointer events here — clicks, drags and hover would all silently no-op.
+/// </remarks>
+public sealed class ViewportControl : OpenGlControlBase, ICustomHitTest
 {
     public static readonly StyledProperty<VoxelWorkspace?> WorkspaceProperty =
         AvaloniaProperty.Register<ViewportControl, VoxelWorkspace?>(nameof(Workspace));
@@ -162,13 +168,27 @@ public sealed class ViewportControl : OpenGlControlBase
 
     protected override void OnOpenGlInit(GlInterface gl)
     {
-        _renderer = new VoxelSceneRenderer();
-        _renderer.Initialize(name => gl.GetProcAddress(name), GlVersion.Type == GlProfileType.OpenGLES);
-        QueueAllChunks();
+        Log($"OnOpenGlInit: GlVersion.Type={GlVersion.Type} {GlVersion.Major}.{GlVersion.Minor}, " +
+            $"GL_VERSION='{gl.GetString(0x1F02)}', GL_RENDERER='{gl.GetString(0x1F01)}', " +
+            $"GL_VENDOR='{gl.GetString(0x1F00)}', GLSL='{gl.GetString(0x8B8C)}'");
+        try
+        {
+            _renderer = new VoxelSceneRenderer();
+            _renderer.Initialize(name => gl.GetProcAddress(name), GlVersion.Type == GlProfileType.OpenGLES, Log);
+            Log($"Renderer initialized. Workspace={(_attached is null ? "null" : "set")}, " +
+                $"chunks={_attached?.Map.Chunks.Count ?? -1}, voxels={_attached?.VoxelCount ?? -1}");
+            QueueAllChunks();
+        }
+        catch (Exception ex)
+        {
+            Log($"!! OnOpenGlInit FAILED: {ex.GetType().Name}: {ex.Message}\n{ex.StackTrace}");
+            _renderer = null;
+        }
     }
 
     protected override void OnOpenGlDeinit(GlInterface gl)
     {
+        Log("OnOpenGlDeinit");
         _renderer?.Dispose();
         _renderer = null;
     }
@@ -176,16 +196,30 @@ public sealed class ViewportControl : OpenGlControlBase
     protected override void OnOpenGlRender(GlInterface gl, int fb)
     {
         if (_renderer is null)
+        {
+            if (_frameLog++ < 3) Log("OnOpenGlRender: renderer is null (init failed) — nothing to draw");
             return;
+        }
 
-        var scaling = (VisualRoot as TopLevel)?.RenderScaling ?? 1.0;
-        _renderer.SetViewportSize((int)(Bounds.Width * scaling), (int)(Bounds.Height * scaling));
+        try
+        {
+            var scaling = (VisualRoot as TopLevel)?.RenderScaling ?? 1.0;
+            _renderer.SetViewportSize((int)(Bounds.Width * scaling), (int)(Bounds.Height * scaling));
 
-        while (_uploads.TryDequeue(out var upload))
-            _renderer.SyncChunk(upload.Pos, upload.Mesh);
+            while (_uploads.TryDequeue(out var upload))
+                _renderer.SyncChunk(upload.Pos, upload.Mesh);
 
-        _renderer.Render(_camera, _options, fb);
-        TriangleCount = _renderer.TriangleCount;
+            _renderer.Render(_camera, _options, fb);
+            TriangleCount = _renderer.TriangleCount;
+
+            if (_frameLog++ < 3)
+                Log($"OnOpenGlRender frame#{_frameLog}: fb={fb}, bounds={Bounds.Width:0}x{Bounds.Height:0}, " +
+                    $"scaling={scaling}, drawCalls={_renderer.DrawCalls}, tris={TriangleCount}, glError={_renderer.LastGlError}");
+        }
+        catch (Exception ex)
+        {
+            if (_frameLog++ < 5) Log($"!! OnOpenGlRender FAILED: {ex.GetType().Name}: {ex.Message}\n{ex.StackTrace}");
+        }
     }
 
     // ── Input ────────────────────────────────────────────────────────────────────────────────
@@ -351,6 +385,9 @@ public sealed class ViewportControl : OpenGlControlBase
     }
 
     private Ray RayAt(Point p) => _camera.ScreenPointToRay((float)p.X, (float)p.Y, (float)Bounds.Width, (float)Bounds.Height);
+
+    /// <summary>The GL surface is hit-test-opaque across its whole extent (point is control-local).</summary>
+    public bool HitTest(Point point) => new Rect(Bounds.Size).Contains(point);
 
     private void PublishCamera()
     {
