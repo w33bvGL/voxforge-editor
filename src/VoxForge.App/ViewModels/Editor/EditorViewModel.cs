@@ -70,6 +70,17 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
 
         Workspace = new VoxelWorkspace(project.Dimensions.Width, project.Dimensions.Height, project.Dimensions.Depth);
         Workspace.HistoryChanged += OnHistoryChanged;
+
+        // Populate the workspace from the opened file's voxel payload (if any). This runs before the
+        // viewport binds to Workspace, so its initial meshing pass picks the loaded chunks up. We write
+        // straight to the map (not through history) so the load isn't an undoable edit and doesn't mark
+        // the document dirty.
+        if (project.Scene is { Count: > 0 } scene)
+        {
+            VoxelSceneCodec.Apply(scene, Workspace.Map);
+            project.Scene = null; // applied once; release it
+        }
+
         SyncActiveVoxel();
         Palette.PropertyChanged += OnPaletteChanged;
 
@@ -404,7 +415,7 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
 
         try
         {
-            await _projects.SaveAsync(Project, path);
+            await _projects.SaveAsync(Project, Workspace.Map, path);
             _recentStore.Touch(Project);
             HasUnsavedChanges = false;
         }

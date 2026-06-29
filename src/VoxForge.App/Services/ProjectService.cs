@@ -1,5 +1,6 @@
 using System.Text.Json;
 using VoxForge.App.Models;
+using VoxForge.Core.Voxels;
 
 namespace VoxForge.App.Services;
 
@@ -14,15 +15,15 @@ public interface IProjectService
     /// <summary>Creates an in-memory project (not yet written to disk).</summary>
     VoxelProject Create(string name, VoxelDimensions dimensions);
 
-    /// <summary>Writes the project to <paramref name="filePath"/> and records the path on it.</summary>
-    Task SaveAsync(VoxelProject project, string filePath);
+    /// <summary>Writes the project (header + voxel scene) to <paramref name="filePath"/> and records the path on it.</summary>
+    Task SaveAsync(VoxelProject project, ChunkMap map, string filePath);
 
     Task<VoxelProject> OpenAsync(string filePath);
 }
 
 /// <summary>
-/// Reads/writes the <c>.vfx</c> project file. For now a file is a single JSON manifest
-/// (header only); the chunk/palette payload is appended here once Core's scene graph exists.
+/// Reads/writes the <c>.vfx</c> project file: a single JSON manifest carrying the header plus the
+/// voxel scene (the solid chunks, each as a palette + per-cell indices) so projects round-trip fully.
 /// </summary>
 public sealed class ProjectService : IProjectService
 {
@@ -42,10 +43,11 @@ public sealed class ProjectService : IProjectService
         };
     }
 
-    public async Task SaveAsync(VoxelProject project, string filePath)
+    public async Task SaveAsync(VoxelProject project, ChunkMap map, string filePath)
     {
         project.ModifiedUtc = DateTime.UtcNow;
         var manifest = ProjectManifest.From(project);
+        manifest.Chunks = VoxelSceneCodec.Capture(map);
 
         var directory = Path.GetDirectoryName(filePath);
         if (!string.IsNullOrEmpty(directory))
@@ -90,6 +92,7 @@ public sealed class ProjectService : IProjectService
             Dimensions = manifest.ToDimensions(),
             CreatedUtc = manifest.CreatedUtc,
             ModifiedUtc = manifest.ModifiedUtc,
+            Scene = manifest.Chunks,
         };
     }
 }

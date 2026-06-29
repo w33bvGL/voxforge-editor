@@ -18,6 +18,9 @@ public sealed class ProjectManifest
 
     public DateTime ModifiedUtc { get; set; } = DateTime.UtcNow;
 
+    /// <summary>The voxel payload — the solid chunks of the scene. Empty for a freshly created file.</summary>
+    public List<ChunkRecord> Chunks { get; set; } = [];
+
     public VoxelDimensions ToDimensions() => new(Width, Height, Depth);
 
     public static ProjectManifest From(VoxelProject project) => new()
