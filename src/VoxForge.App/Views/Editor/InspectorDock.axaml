@@ -57,10 +57,11 @@
                     BorderThickness="1,0,0,0">
                 <Grid RowDefinitions="*,Auto">
 
-                    <!-- Mid: main panels -->
+                    <!-- Top: main panels -->
                     <StackPanel Grid.Row="0"
-                                VerticalAlignment="Center"
+                                VerticalAlignment="Top"
                                 HorizontalAlignment="Center"
+                                Margin="0,8,0,0"
                                 Spacing="0">
                         <ToggleButton x:Name="BtnPalette" Classes="tab-icon" IsChecked="True"
                                       ToolTip.Tip="{l:Tr Editor_TabPalette}">
