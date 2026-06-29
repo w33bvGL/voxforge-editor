@@ -132,8 +132,6 @@ public sealed class SettingsViewModel : ViewModelBase
         }
     }
 
-    // ── AI ───────────────────────────────────────────────────────────────────────────────────
-
     public string AiProvider
     {
         get => _aiProvider;
@@ -141,7 +139,6 @@ public sealed class SettingsViewModel : ViewModelBase
         {
             if (SetField(ref _aiProvider, value))
             {
-                // Guarantee the model select is never blank: snap to a valid model for the provider.
                 NormalizeCurrentModel();
                 SaveSilent();
                 OnPropertyChanged(nameof(IsProviderSelected));
@@ -152,7 +149,6 @@ public sealed class SettingsViewModel : ViewModelBase
         }
     }
 
-    /// <summary>If the stored model isn't offered for the active provider, fall back to the first one.</summary>
     private void NormalizeCurrentModel()
     {
         var models = CurrentModels;
@@ -169,13 +165,10 @@ public sealed class SettingsViewModel : ViewModelBase
         }
     }
 
-    /// <summary>True once a real provider (not "None") is chosen — gates the key/model card.</summary>
     public bool IsProviderSelected => _aiProvider is "Anthropic" or "OpenAI" or "Gemini" or "OpenRouter" or "Grok";
 
-    /// <summary>Models offered for the active provider.</summary>
     public IReadOnlyList<string> CurrentModels => AiCatalog.For(_aiProvider);
 
-    /// <summary>API key for the active provider, routed to its own backing field.</summary>
     public string CurrentApiKey
     {
         get => _aiProvider switch
@@ -201,7 +194,6 @@ public sealed class SettingsViewModel : ViewModelBase
         }
     }
 
-    /// <summary>Selected model for the active provider, routed to its own backing field.</summary>
     public string CurrentModel
     {
         get => _aiProvider switch

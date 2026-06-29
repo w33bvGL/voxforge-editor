@@ -2,10 +2,6 @@ using VoxForge.App.Services;
 
 namespace VoxForge.App.ViewModels;
 
-/// <summary>
-/// Root view-model for the shell window. It owns nothing but the navigation surface;
-/// the visible page lives in <see cref="INavigationService.Current"/>.
-/// </summary>
 public sealed class MainWindowViewModel : ViewModelBase
 {
     public MainWindowViewModel(INavigationService navigation) => Navigation = navigation;

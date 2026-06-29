@@ -5,10 +5,6 @@ using VoxForge.App.Mvvm;
 
 namespace VoxForge.App.ViewModels;
 
-/// <summary>
-/// Backs the New Project dialog: a name, a size-preset gallery, and editable W/H/D.
-/// Raises <see cref="CloseRequested"/> with the result (or null on cancel) for the view to act on.
-/// </summary>
 public sealed class NewProjectViewModel : ViewModelBase
 {
     private readonly RelayCommand _createCommand;
@@ -31,7 +27,6 @@ public sealed class NewProjectViewModel : ViewModelBase
         _selectedTemplate = Templates.FirstOrDefault(t => t.Dimensions == Dimensions);
     }
 
-    /// <summary>Raised on confirm (with a result) or cancel (with null).</summary>
     public event Action<NewProjectResult?>? CloseRequested;
 
     public ObservableCollection<ProjectTemplate> Templates { get; } = new(ProjectTemplate.Defaults);
@@ -64,14 +59,13 @@ public sealed class NewProjectViewModel : ViewModelBase
         set => SetAxis(Axis.Depth, value);
     }
 
-    /// <summary>When on, editing any axis keeps the volume a cube.</summary>
     public bool LinkAxes
     {
         get => _linkAxes;
         set
         {
             if (SetField(ref _linkAxes, value) && value)
-                SetAxis(Axis.Width, _width); // collapse to a cube using the leading axis
+                SetAxis(Axis.Width, _width);
         }
     }
 
@@ -130,7 +124,6 @@ public sealed class NewProjectViewModel : ViewModelBase
             DimensionsChanged();
     }
 
-    /// <summary>Writes one axis and raises its own property change — no side effects.</summary>
     private void SetAxisField(Axis axis, int value)
     {
         switch (axis)

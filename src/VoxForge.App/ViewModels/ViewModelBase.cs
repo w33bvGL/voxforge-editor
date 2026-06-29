@@ -3,7 +3,6 @@ using System.Runtime.CompilerServices;
 
 namespace VoxForge.App.ViewModels;
 
-/// <summary>Minimal INotifyPropertyChanged base — enough until Phase 2 brings a proper MVVM toolkit.</summary>
 public abstract class ViewModelBase : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged;
