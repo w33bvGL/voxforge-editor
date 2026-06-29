@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:ctrl="using:VoxForge.App.Controls"
+             xmlns:l="using:VoxForge.App.Localization"
+             x:Class="VoxForge.App.Views.Editor.EditorStatusBar"
+             x:DataType="vm:EditorViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.metric">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontFamily" Value="monospace" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        </Style>
+        <Style Selector="Border.dot">
+            <Setter Property="Width" Value="3" />
+            <Setter Property="Height" Value="3" />
+            <Setter Property="CornerRadius" Value="2" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Background" Value="{DynamicResource TextMutedBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border Background="{DynamicResource SurfacePanelBrush}"
+            BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,1,0,0">
+        <Grid ColumnDefinitions="*,Auto,*" Margin="14,0">
+
+            <!-- Active tool + hint -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <ctrl:SymbolIcon Icon="{Binding SelectedTool.IconKey}" Width="13" Height="13"
+                                 Foreground="{DynamicResource AccentBrush}" />
+                <TextBlock Text="{Binding ToolName}" FontSize="11" FontWeight="SemiBold"
+                           VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                <TextBlock Text="{Binding ToolHint}" Classes="caption" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <!-- Cursor + voxels -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                <TextBlock Text="{l:Tr Editor_Cursor}" Classes="caption" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding HoverText}" Classes="metric" />
+                <Border Classes="dot" />
+                <TextBlock Text="{Binding VoxelCountLabel}" Classes="metric"
+                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock Text="{l:Tr Editor_Voxels}" Classes="caption" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <!-- Render stats -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="7"
+                        HorizontalAlignment="Right" VerticalAlignment="Center">
+                <TextBlock Text="{Binding TriangleCount}" Classes="metric" />
+                <TextBlock Text="tris" Classes="caption" VerticalAlignment="Center" />
+                <Border Classes="dot" />
+                <TextBlock Text="{Binding Backend}" Classes="caption" VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

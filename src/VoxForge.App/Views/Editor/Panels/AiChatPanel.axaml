@@ -4,26 +4,31 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:VoxForge.App.ViewModels"
              xmlns:editor="using:VoxForge.App.ViewModels.Editor"
+             xmlns:views="using:VoxForge.App.Views.Editor"
              xmlns:ctrl="using:VoxForge.App.Controls"
              xmlns:l="using:VoxForge.App.Localization"
-             mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="520"
+             mc:Ignorable="d" d:DesignWidth="307" d:DesignHeight="520"
              x:Class="VoxForge.App.Views.Editor.Panels.AiChatPanel"
              x:DataType="vm:EditorViewModel">
 
     <UserControl.Styles>
         <Style Selector="Border.bubble">
-            <Setter Property="CornerRadius" Value="10" />
-            <Setter Property="Padding" Value="11,8" />
+            <Setter Property="CornerRadius" Value="{StaticResource RadiusMedium}" />
+            <Setter Property="Padding" Value="11,9" />
             <Setter Property="MaxWidth" Value="250" />
             <Setter Property="HorizontalAlignment" Value="Left" />
             <Setter Property="Background" Value="{DynamicResource SurfaceElevatedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource StrokeBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
         </Style>
         <Style Selector="Border.bubble.user">
             <Setter Property="HorizontalAlignment" Value="Right" />
             <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
         </Style>
         <Style Selector="Border.bubble.error">
             <Setter Property="Background" Value="#3A1E1E" />
+            <Setter Property="BorderBrush" Value="#5A2A2A" />
         </Style>
         <Style Selector="Border.bubble TextBlock">
             <Setter Property="TextWrapping" Value="Wrap" />
@@ -35,23 +40,33 @@
         </Style>
     </UserControl.Styles>
 
-    <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="16" RowSpacing="14">
 
-        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
-            <ctrl:SymbolIcon Icon="sparkles" Width="16" Height="16" Foreground="{DynamicResource AccentBrush}" />
-            <TextBlock Text="{l:Tr Editor_AiTitle}" Classes="overline" VerticalAlignment="Center" />
-            <TextBlock Text="{Binding AiProviderName}" Classes="caption" VerticalAlignment="Center" />
-        </StackPanel>
+        <views:PanelHeader Grid.Row="0" Title="{l:Tr Editor_AiTitle}" Icon="sparkles">
+            <views:PanelHeader.Action>
+                <Border Background="{DynamicResource SurfaceElevatedBrush}"
+                        BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1"
+                        CornerRadius="{StaticResource RadiusSmall}" Padding="7,3">
+                    <TextBlock Text="{Binding AiProviderName}" FontSize="10" FontWeight="Medium"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                </Border>
+            </views:PanelHeader.Action>
+        </views:PanelHeader>
 
         <!-- Conversation -->
         <ScrollViewer Grid.Row="1">
             <StackPanel Spacing="10">
                 <!-- Intro hint shown until the first message -->
-                <Border CornerRadius="10" Padding="12" Background="{DynamicResource SurfaceElevatedBrush}"
-                        HorizontalAlignment="Left" MaxWidth="250"
+                <Border CornerRadius="{StaticResource RadiusMedium}" Padding="12"
+                        Background="{DynamicResource IndigoSoftBrush}"
+                        HorizontalAlignment="Stretch"
                         IsVisible="{Binding !HasChat}">
-                    <TextBlock Text="{l:Tr Editor_AiHint}" TextWrapping="Wrap" FontSize="12"
-                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <StackPanel Orientation="Horizontal" Spacing="11">
+                        <ctrl:SymbolIcon Icon="sparkles" Width="16" Height="16"
+                                         Foreground="{DynamicResource IndigoBrush}" VerticalAlignment="Top" />
+                        <TextBlock Text="{l:Tr Editor_AiHint}" TextWrapping="Wrap" FontSize="12"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" MaxWidth="220" />
+                    </StackPanel>
                 </Border>
 
                 <ItemsControl ItemsSource="{Binding ChatMessages}">
@@ -71,16 +86,15 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
 
-                <Border CornerRadius="10" Padding="11,8" Background="{DynamicResource SurfaceElevatedBrush}"
-                        HorizontalAlignment="Left" IsVisible="{Binding IsAiBusy}">
-                    <TextBlock Text="{l:Tr Editor_AiThinking}" FontSize="12"
+                <Border Classes="bubble" IsVisible="{Binding IsAiBusy}">
+                    <TextBlock Text="{l:Tr Editor_AiThinking}"
                                Foreground="{DynamicResource TextSecondaryBrush}" />
                 </Border>
             </StackPanel>
         </ScrollViewer>
 
         <!-- Composer -->
-        <Border Grid.Row="2" Classes="card" Padding="6" Margin="0,12,0,0">
+        <Border Grid.Row="2" Classes="card" Padding="6">
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
                 <TextBox x:Name="Composer" Grid.Column="0"
                          Text="{Binding ChatInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"

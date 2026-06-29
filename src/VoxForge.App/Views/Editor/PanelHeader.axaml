@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="using:VoxForge.App.Controls"
+             x:Class="VoxForge.App.Views.Editor.PanelHeader"
+             x:Name="Root">
+
+    <StackPanel Spacing="12">
+        <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
+            <ctrl:SymbolIcon Grid.Column="0" Icon="{Binding #Root.Icon}" Width="15" Height="15"
+                             Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Text="{Binding #Root.Title}" Classes="overline"
+                       Margin="9,0,0,0" VerticalAlignment="Center" />
+            <ContentPresenter Grid.Column="2" Content="{Binding #Root.Action}" VerticalAlignment="Center" />
+        </Grid>
+        <Border Height="1" Background="{DynamicResource StrokeBrush}" />
+    </StackPanel>
+</UserControl>

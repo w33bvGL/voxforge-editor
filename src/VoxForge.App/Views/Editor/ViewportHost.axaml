@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:ctrl="using:VoxForge.App.Controls"
+             xmlns:l="using:VoxForge.App.Localization"
+             x:Class="VoxForge.App.Views.Editor.ViewportHost"
+             x:DataType="vm:EditorViewModel">
+
+    <UserControl.Styles>
+        <!-- Translucent glass overlay shared by the floating viewport widgets -->
+        <Style Selector="Border.overlay">
+            <Setter Property="Background" Value="{DynamicResource SurfacePanelBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource StrokeBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{StaticResource RadiusMedium}" />
+            <Setter Property="Opacity" Value="0.94" />
+            <Setter Property="BoxShadow" Value="0 8 24 0 #4D000000" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border Background="{DynamicResource SurfaceBaseBrush}" ClipToBounds="True">
+        <Grid>
+            <ctrl:ViewportControl x:Name="Viewport"
+                                  Workspace="{Binding Workspace}"
+                                  ActiveTool="{Binding ActiveToolKind}"
+                                  ShowGrid="{Binding ShowGrid}"
+                                  ShowAxes="{Binding ShowAxes}" />
+
+            <!-- Floating active-tool chip (top-left) -->
+            <Border Classes="overlay" HorizontalAlignment="Left" VerticalAlignment="Top"
+                    Margin="14" Padding="11,7" IsHitTestVisible="False">
+                <StackPanel Orientation="Horizontal" Spacing="9">
+                    <Border Width="22" Height="22" CornerRadius="{StaticResource RadiusSmall}"
+                            Background="{DynamicResource AccentSoftBrush}">
+                        <ctrl:SymbolIcon Icon="{Binding SelectedTool.IconKey}" Width="14" Height="14"
+                                         Foreground="{DynamicResource AccentBrush}" />
+                    </Border>
+                    <TextBlock Text="{Binding ToolName}" FontSize="12" FontWeight="SemiBold"
+                               VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Orientation gizmo + coordinate HUD — corner driven by settings -->
+            <StackPanel HorizontalAlignment="{Binding GizmoHAlignment}"
+                        VerticalAlignment="{Binding GizmoVAlignment}"
+                        IsVisible="{Binding ShowGizmo}"
+                        Margin="14" Width="96" Spacing="6" IsHitTestVisible="False">
+                <ctrl:AxisGizmo Height="80"
+                                Yaw="{Binding #Viewport.CameraYaw}"
+                                Pitch="{Binding #Viewport.CameraPitch}" />
+                <Border Classes="overlay" Padding="10,8">
+                    <StackPanel Spacing="5">
+                        <StackPanel Orientation="Horizontal" Spacing="7">
+                            <ctrl:SymbolIcon Icon="move" Width="12" Height="12"
+                                             Foreground="{DynamicResource AccentBrush}" />
+                            <TextBlock Text="{Binding HoverText}" FontSize="11" FontFamily="monospace"
+                                       FontWeight="Medium" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                        </StackPanel>
+                        <Border Height="1" Background="{DynamicResource StrokeBrush}" />
+                        <TextBlock Text="{Binding DimensionsLabel}" FontSize="10" FontFamily="monospace"
+                                   Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

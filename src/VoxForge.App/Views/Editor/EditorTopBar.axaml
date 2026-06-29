@@ -1,0 +1,91 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:ctrl="using:VoxForge.App.Controls"
+             xmlns:l="using:VoxForge.App.Localization"
+             x:Class="VoxForge.App.Views.Editor.EditorTopBar"
+             x:DataType="vm:EditorViewModel">
+
+    <UserControl.Styles>
+        <!-- Segmented cluster of icon buttons -->
+        <Style Selector="Border.segment">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBaseBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource StrokeBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}" />
+            <Setter Property="Padding" Value="2" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border.segment Button.icon">
+            <Setter Property="Padding" Value="7" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border Background="{DynamicResource SurfacePanelBrush}"
+            BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,0,0,1">
+        <Grid ColumnDefinitions="Auto,Auto,*,Auto" Margin="10,0">
+
+            <!-- Home -->
+            <Button Grid.Column="0" Classes="icon" Command="{Binding HomeCommand}"
+                    ToolTip.Tip="{l:Tr Editor_BackToStart}" VerticalAlignment="Center">
+                <ctrl:SymbolIcon Icon="house" Width="18" Height="18" />
+            </Button>
+
+            <!-- Document identity -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="11"
+                        VerticalAlignment="Center" Margin="6,0,0,0">
+                <Border Width="1" Height="22" Background="{DynamicResource StrokeBrush}" />
+                <Border Width="30" Height="30" CornerRadius="{StaticResource RadiusSmall}"
+                        Background="{DynamicResource AccentSoftBrush}">
+                    <ctrl:SymbolIcon Icon="boxes" Width="16" Height="16"
+                                     Foreground="{DynamicResource AccentBrush}" />
+                </Border>
+                <StackPanel VerticalAlignment="Center" Spacing="1">
+                    <TextBlock Text="{Binding DocumentTitle}" FontWeight="SemiBold" FontSize="13"
+                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{Binding DimensionsLabel}" Classes="caption" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Actions -->
+            <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+
+                <Border Classes="segment">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Classes="icon" Command="{Binding UndoCommand}" ToolTip.Tip="{l:Tr Editor_Undo}">
+                            <ctrl:SymbolIcon Icon="undo-2" Width="17" Height="17" />
+                        </Button>
+                        <Button Classes="icon" Command="{Binding RedoCommand}" ToolTip.Tip="{l:Tr Editor_Redo}">
+                            <ctrl:SymbolIcon Icon="redo-2" Width="17" Height="17" />
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="segment">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Classes="icon" Command="{Binding FrameCommand}" ToolTip.Tip="{l:Tr Editor_Frame}">
+                            <ctrl:SymbolIcon Icon="scan" Width="17" Height="17" />
+                        </Button>
+                        <Button Classes="icon" Command="{Binding SettingsCommand}" ToolTip.Tip="{l:Tr Common_Settings}">
+                            <ctrl:SymbolIcon Icon="settings" Width="17" Height="17" />
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <Button Classes="icon" Command="{Binding ExportCommand}" ToolTip.Tip="{l:Tr Editor_Export}">
+                    <ctrl:SymbolIcon Icon="upload" Width="17" Height="17" />
+                </Button>
+
+                <Button Classes="accent" Command="{Binding SaveCommand}" Padding="13,7"
+                        ToolTip.Tip="{l:Tr Editor_Save}">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                        <ctrl:SymbolIcon Icon="save" Width="15" Height="15" Foreground="#1A1206" />
+                        <TextBlock Text="{l:Tr Editor_Save}" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="#1A1206" />
+                    </StackPanel>
+                </Button>
+
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

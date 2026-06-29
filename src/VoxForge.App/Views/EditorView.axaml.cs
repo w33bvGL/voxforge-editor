@@ -1,32 +1,14 @@
 using Avalonia.Controls;
-using Avalonia.Interactivity;
-using VoxForge.App.ViewModels;
 
 namespace VoxForge.App.Views;
 
+/// <summary>
+/// Thin shell for the editor screen: a top bar, the tool rail / viewport / inspector workspace, and a
+/// status bar — each a small self-contained component under <c>Views/Editor/</c>. Cross-component
+/// concerns (colour picking, framing, viewport readouts) flow through the view-model, so this view
+/// itself carries no behaviour.
+/// </summary>
 public partial class EditorView : UserControl
 {
-    private bool _wired;
-
-    public EditorView()
-    {
-        InitializeComponent();
-        Loaded += OnLoaded;
-    }
-
-    private void OnLoaded(object? sender, RoutedEventArgs e)
-    {
-        if (_wired)
-            return;
-        _wired = true;
-
-        // The colour picker lives in the GL control; route its samples back to the palette VM.
-        Viewport.ColorPicked += packed =>
-        {
-            if (DataContext is EditorViewModel vm)
-                vm.ApplyPickedColor(packed);
-        };
-    }
-
-    private void OnFrameClick(object? sender, RoutedEventArgs e) => Viewport.FrameCamera();
+    public EditorView() => InitializeComponent();
 }

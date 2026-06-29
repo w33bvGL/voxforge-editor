@@ -39,6 +39,8 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
     private int _layerCounter = 1;
     private string _chatInput = "";
     private bool _isAiBusy;
+    private string _hoverText = "—";
+    private int _triangleCount;
 
     private bool _showGrid;
     private bool _showAxes;
@@ -85,7 +87,11 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
         SettingsCommand = new RelayCommand(_navigation.ToSettings);
         AddLayerCommand = new RelayCommand(AddLayer);
         ExportCommand = new AsyncRelayCommand(ExportAsync);
+        FrameCommand = new RelayCommand(() => FrameRequested?.Invoke());
     }
+
+    /// <summary>Raised by <see cref="FrameCommand"/> so the viewport host can recentre the camera.</summary>
+    public event Action? FrameRequested;
 
     public VoxelProject Project { get; }
 
@@ -222,6 +228,22 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
     public string ToolHint => _selectedTool.Hint;
 
     public string Backend => RendererInfo.Backend;
+
+    /// <summary>Hovered cell coordinate text, pushed up from the viewport for the status bar / HUD.</summary>
+    public string HoverText
+    {
+        get => _hoverText;
+        set => SetField(ref _hoverText, value);
+    }
+
+    /// <summary>Live triangle count of the rendered mesh, pushed up from the viewport.</summary>
+    public int TriangleCount
+    {
+        get => _triangleCount;
+        set => SetField(ref _triangleCount, value);
+    }
+
+    public ICommand FrameCommand { get; }
 
     public ICommand HomeCommand { get; }
 

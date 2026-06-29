@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace VoxForge.App.Views.Welcome;
+namespace VoxForge.App.Views.Welcome.RightBar;
 
 public partial class SettingsBar : UserControl
 {

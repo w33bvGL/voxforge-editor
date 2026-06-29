@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace VoxForge.App.Views.Welcome;
+namespace VoxForge.App.Views.Welcome.LeftBar;
 
 public partial class StartPanel : UserControl
 {

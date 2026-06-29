@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:ctrl="using:VoxForge.App.Controls"
+             xmlns:panels="using:VoxForge.App.Views.Editor.Panels"
+             xmlns:l="using:VoxForge.App.Localization"
+             x:Class="VoxForge.App.Views.Editor.InspectorDock"
+             x:DataType="vm:EditorViewModel">
+
+    <UserControl.Styles>
+        <!-- Vertical icon tab strip mirroring the tool rail -->
+        <Style Selector="TabControl.inspector">
+            <Setter Property="Padding" Value="0" />
+        </Style>
+        <Style Selector="TabControl.inspector > TabItem">
+            <Setter Property="Width" Value="44" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="TabControl.inspector > TabItem /template/ Border#PART_SelectedPipe">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="TabControl.inspector > TabItem /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}" />
+        </Style>
+        <Style Selector="TabControl.inspector > TabItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+        </Style>
+        <Style Selector="TabControl.inspector > TabItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+        </Style>
+        <Style Selector="TabControl.inspector > TabItem ctrl|SymbolIcon">
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        </Style>
+        <Style Selector="TabControl.inspector > TabItem:selected ctrl|SymbolIcon">
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border Background="{DynamicResource SurfacePanelBrush}"
+            BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1,0,0,0">
+        <TabControl Classes="inspector" TabStripPlacement="Right">
+            <TabItem ToolTip.Tip="{l:Tr Editor_TabPalette}">
+                <TabItem.Header>
+                    <ctrl:SymbolIcon Icon="palette" Width="20" Height="20" />
+                </TabItem.Header>
+                <panels:PalettePanel />
+            </TabItem>
+            <TabItem ToolTip.Tip="{l:Tr Editor_TabLayers}">
+                <TabItem.Header>
+                    <ctrl:SymbolIcon Icon="layers" Width="20" Height="20" />
+                </TabItem.Header>
+                <panels:LayersPanel />
+            </TabItem>
+            <TabItem ToolTip.Tip="{l:Tr Editor_TabAnimation}">
+                <TabItem.Header>
+                    <ctrl:SymbolIcon Icon="bone" Width="20" Height="20" />
+                </TabItem.Header>
+                <panels:AnimationPanel />
+            </TabItem>
+            <TabItem ToolTip.Tip="{l:Tr Editor_TabStats}">
+                <TabItem.Header>
+                    <ctrl:SymbolIcon Icon="boxes" Width="20" Height="20" />
+                </TabItem.Header>
+                <panels:StatisticsPanel />
+            </TabItem>
+            <TabItem ToolTip.Tip="{l:Tr Editor_TabAi}">
+                <TabItem.Header>
+                    <ctrl:SymbolIcon Icon="sparkles" Width="20" Height="20" />
+                </TabItem.Header>
+                <panels:AiChatPanel />
+            </TabItem>
+        </TabControl>
+    </Border>
+</UserControl>
