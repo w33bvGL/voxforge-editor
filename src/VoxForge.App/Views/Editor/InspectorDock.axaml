@@ -14,7 +14,6 @@
                 <ColumnDefinition Width="{StaticResource RailTrack}" />
             </Grid.ColumnDefinitions>
 
-            <!-- Panel content -->
             <Grid Grid.Column="0">
                 <panels:PalettePanel x:Name="PaletteContent" />
                 <panels:LayersPanel x:Name="LayersContent" IsVisible="False" />
@@ -23,7 +22,6 @@
                 <panels:AiChatPanel x:Name="AiContent" IsVisible="False" />
             </Grid>
 
-            <!-- Tab strip -->
             <Border Grid.Column="1" Classes="panel" BorderThickness="1,0,0,0">
                 <StackPanel VerticalAlignment="Top" HorizontalAlignment="Center"
                             Margin="0,8,0,0" Spacing="0">

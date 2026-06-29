@@ -9,4 +9,9 @@
     <PackageReference Include="Anthropic" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- The AI guideline corpus, loaded at runtime by AiKnowledge. -->
+    <EmbeddedResource Include="Knowledge\*.md" />
+  </ItemGroup>
+
 </Project>

@@ -44,10 +44,19 @@
 
         <views:PanelHeader Grid.Row="0" Title="{l:Tr Editor_AiTitle}" Icon="sparkles">
             <views:PanelHeader.Action>
-                <Border Classes="badge">
-                    <TextBlock Text="{Binding AiProviderName}" FontSize="10" FontWeight="Medium"
-                               Foreground="{DynamicResource TextSecondaryBrush}" />
-                </Border>
+                <StackPanel Orientation="Horizontal" Spacing="{StaticResource SpaceSm}"
+                            VerticalAlignment="Center">
+                    <Border Classes="badge">
+                        <TextBlock Text="{Binding AiProviderName}" FontSize="10" FontWeight="Medium"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </Border>
+                    <Button Classes="icon" Padding="6"
+                            IsVisible="{Binding HasChat}"
+                            Command="{Binding ClearChatCommand}"
+                            ToolTip.Tip="{l:Tr Editor_AiClear}">
+                        <ctrl:SymbolIcon Icon="trash-2" Width="{StaticResource IconSm}" Height="{StaticResource IconSm}" />
+                    </Button>
+                </StackPanel>
             </views:PanelHeader.Action>
         </views:PanelHeader>
 

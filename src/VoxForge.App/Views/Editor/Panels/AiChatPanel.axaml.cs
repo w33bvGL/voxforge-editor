@@ -8,7 +8,6 @@ public partial class AiChatPanel : UserControl
 {
     public AiChatPanel() => InitializeComponent();
 
-    // Enter sends; the model edits run on the UI thread via the view-model command.
     private void OnComposerKeyDown(object? sender, KeyEventArgs e)
     {
         if (e.Key != Key.Enter || e.KeyModifiers.HasFlag(KeyModifiers.Shift))

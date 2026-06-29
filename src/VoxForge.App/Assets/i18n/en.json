@@ -58,6 +58,7 @@
   "Editor_AiNoReply": "(no response)",
   "Editor_AiBuilt": "Done.",
   "Editor_AiThinking": "Thinking…",
+  "Editor_AiClear": "Clear chat",
   "Editor_Send": "Send",
   "Editor_Cursor": "Cursor",
   "Editor_TabStats": "Statistics",

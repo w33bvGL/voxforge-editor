@@ -29,6 +29,7 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
     private readonly ISettingsStore _settings;
     private readonly AsyncRelayCommand _saveCommand;
     private readonly AsyncRelayCommand _sendChatCommand;
+    private readonly RelayCommand _clearChatCommand;
     private readonly RelayCommand _removeLayerCommand;
     private readonly RelayCommand _undoCommand;
     private readonly RelayCommand _redoCommand;
@@ -63,7 +64,11 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
         _recentStore = recentStore;
 
         _settings = settings;
-        ChatMessages.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasChat));
+        ChatMessages.CollectionChanged += (_, _) =>
+        {
+            OnPropertyChanged(nameof(HasChat));
+            _clearChatCommand.RaiseCanExecuteChanged();
+        };
         _hasUnsavedChanges = !project.IsSaved;
         ApplyViewportSettings();
         _settings.Changed += OnSettingsChanged;
@@ -90,6 +95,7 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
 
         _saveCommand = new AsyncRelayCommand(SaveAsync);
         _sendChatCommand = new AsyncRelayCommand(SendChatAsync, () => !string.IsNullOrWhiteSpace(_chatInput));
+        _clearChatCommand = new RelayCommand(ClearChat, () => ChatMessages.Count > 0 && !_isAiBusy);
         _removeLayerCommand = new RelayCommand(RemoveLayer, () => Layers.Count > 1 && _selectedLayer is not null);
         _undoCommand = new RelayCommand(Workspace.Undo, () => Workspace.CanUndo);
         _redoCommand = new RelayCommand(Workspace.Redo, () => Workspace.CanRedo);
@@ -170,7 +176,10 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
         private set
         {
             if (SetField(ref _isAiBusy, value))
+            {
                 OnPropertyChanged(nameof(IsAiIdle));
+                _clearChatCommand.RaiseCanExecuteChanged();
+            }
         }
     }
 
@@ -179,6 +188,8 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
     public string AiProviderName => _settings.Current.AiProvider;
 
     public ICommand SendChatCommand => _sendChatCommand;
+
+    public ICommand ClearChatCommand => _clearChatCommand;
 
     // ── Model statistics ─────────────────────────────────────────────────────────────────────
     public string FillPercentLabel
@@ -282,6 +293,8 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
         OnPropertyChanged(nameof(ChunkCountLabel));
     }
 
+    private void ClearChat() => ChatMessages.Clear();
+
     private async Task SendChatAsync()
     {
         var text = _chatInput.Trim();
@@ -305,7 +318,11 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
                 .Where(m => !m.IsError)
                 .Select(m => new AiMessage(m.IsUser ? AiRole.User : AiRole.Assistant, m.Text))
                 .ToList();
-            var system = AiPrompts.System(Workspace.Width, Workspace.Height, Workspace.Depth);
+            var palette = Palette.Swatches.Select(s => s.Hex).ToList();
+            var scene = SceneState.Capture(
+                Workspace.Map, Workspace.Width, Workspace.Height, Workspace.Depth,
+                palette, Palette.SelectedHex);
+            var system = AiPrompts.System(scene);
 
             // ConfigureAwait(true) in the command keeps us on the UI thread, so the voxel
             // edit + meshing below run where they must.
