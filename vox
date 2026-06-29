@@ -54,6 +54,19 @@ cmd_build() {
   ok "build image ready  ${DIM}(voxforge:build)${RST}"
 }
 
+cmd_lint() {
+  if command -v dotnet >/dev/null 2>&1; then
+    say "Checking formatting (dotnet format --verify-no-changes)"
+    run dotnet format --verify-no-changes
+    ok "formatting clean"
+  else
+    need_docker
+    say "Checking formatting via Docker"
+    compose --profile lint build lint
+    ok "formatting clean"
+  fi
+}
+
 cmd_test() {
   need_docker
   mkdir -p test-results
@@ -160,6 +173,7 @@ ${BOLD}vox${RST} — VoxForge Docker launcher
 ${BOLD}Usage:${RST} ./vox [command]
 
   ${GRN}build${RST}      compile the solution (Release)
+  ${GRN}lint${RST}       check code formatting (dotnet format)
   ${GRN}test${RST}       run unit tests  -> ./test-results
   ${GRN}publish${RST}    self-contained binaries -> ./dist  [windows|linux|mac|arm]
   ${GRN}dev${RST}        hot-reload dev session (dotnet watch + HotAvalonia)
@@ -182,6 +196,7 @@ menu() {
   local choice
   select choice in \
     "build    — compile the solution" \
+    "lint     — check code formatting" \
     "test     — run unit tests" \
     "publish  — self-contained binaries" \
     "dev      — hot-reload dev session" \
@@ -192,6 +207,7 @@ menu() {
     "quit"; do
     case "${choice%% *}" in
       build)   cmd_build;   break ;;
+      lint)    cmd_lint;    break ;;
       test)    cmd_test;    break ;;
       publish) cmd_publish; break ;;
       dev)     cmd_dev;     break ;;
@@ -210,6 +226,7 @@ main() {
   [[ $# -gt 0 ]] && shift || true
   case "$cmd" in
     build)            cmd_build "$@" ;;
+    lint)             cmd_lint "$@" ;;
     test)             cmd_test "$@" ;;
     publish)          cmd_publish "$@" ;;
     dev|watch)        cmd_dev "$@" ;;

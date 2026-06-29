@@ -30,6 +30,12 @@ RUN --mount=type=cache,target=/root/.nuget/packages,sharing=locked \
     dotnet build -c Release --no-restore
 
 # ----------------------------------------------------------------------------
+# lint — check formatting without modifying sources (fails on drift).
+# ----------------------------------------------------------------------------
+FROM build AS lint
+RUN dotnet format --verify-no-changes
+
+# ----------------------------------------------------------------------------
 # test — run the test projects. Results land in /test-results.
 # ----------------------------------------------------------------------------
 FROM build AS test

@@ -26,6 +26,13 @@ services:
       <<: *build-common
       target: build
 
+  lint:
+    profiles: ["lint"]
+    image: voxforge:lint
+    build:
+      <<: *build-common
+      target: lint
+
   test:
     profiles: ["test"]
     image: voxforge:test

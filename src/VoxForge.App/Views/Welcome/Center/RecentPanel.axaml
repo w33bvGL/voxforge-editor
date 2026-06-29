@@ -7,7 +7,7 @@
              xmlns:ctrl="using:VoxForge.App.Controls"
              xmlns:l="using:VoxForge.App.Localization"
              mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="520"
-             x:Class="VoxForge.App.Views.Welcome.RecentPanel"
+             x:Class="VoxForge.App.Views.Welcome.Center.RecentPanel"
              x:DataType="vm:WelcomeViewModel">
 
     <Grid RowDefinitions="Auto,*">

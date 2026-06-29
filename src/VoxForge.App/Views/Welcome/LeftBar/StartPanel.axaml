@@ -3,7 +3,7 @@
              xmlns:vm="using:VoxForge.App.ViewModels.Welcome"
              xmlns:ctrl="using:VoxForge.App.Controls"
              xmlns:l="using:VoxForge.App.Localization"
-             x:Class="VoxForge.App.Views.Welcome.StartPanel"
+             x:Class="VoxForge.App.Views.Welcome.LeftBar.StartPanel"
              x:DataType="vm:WelcomeViewModel">
 
     <Border Background="{Binding $parent[UserControl].Background}"

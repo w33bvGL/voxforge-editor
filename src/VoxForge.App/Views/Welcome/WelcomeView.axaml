@@ -1,22 +1,24 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:VoxForge.App.ViewModels.Welcome"
-             xmlns:welcome="using:VoxForge.App.Views.Welcome"
+             xmlns:left="using:VoxForge.App.Views.Welcome.LeftBar"
+             xmlns:center="using:VoxForge.App.Views.Welcome.Center"
+             xmlns:right="using:VoxForge.App.Views.Welcome.RightBar"
              x:Class="VoxForge.App.Views.Welcome.WelcomeView"
              x:DataType="vm:WelcomeViewModel"
              Background="{DynamicResource AppBackdropBrush}">
 
     <Grid ColumnDefinitions="300,*,56">
 
-        <welcome:StartPanel Grid.Column="0"
-                            Background="{DynamicResource SurfacePanelBrush}" />
+        <left:StartPanel Grid.Column="0"
+                         Background="{DynamicResource SurfacePanelBrush}" />
 
         <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled">
-            <welcome:RecentPanel Margin="48,36" />
+            <center:RecentPanel Margin="48,36" />
         </ScrollViewer>
 
-        <welcome:SettingsBar Grid.Column="2"
-                             Background="{DynamicResource SurfacePanelBrush}" />
+        <right:SettingsBar Grid.Column="2"
+                           Background="{DynamicResource SurfacePanelBrush}" />
 
     </Grid>
 </UserControl>
