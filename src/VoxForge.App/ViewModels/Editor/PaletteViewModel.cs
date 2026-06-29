@@ -72,6 +72,8 @@ public sealed class PaletteViewModel : ViewModelBase
     public string SelectedHex => _selected.Hex;
     public IBrush SelectedBrush => _selected.Brush;
 
+    // ── Colour picker state ──────────────────────────────────────────────────
+
     public Color PickedColor
     {
         get => _pickedColor;
@@ -81,11 +83,34 @@ public sealed class PaletteViewModel : ViewModelBase
             {
                 _pickedBrush = new SolidColorBrush(value);
                 OnPropertyChanged(nameof(PickedBrush));
+                OnPropertyChanged(nameof(PickedR));
+                OnPropertyChanged(nameof(PickedG));
+                OnPropertyChanged(nameof(PickedB));
             }
         }
     }
 
     public IBrush PickedBrush => _pickedBrush;
+
+    public double PickedR
+    {
+        get => _pickedColor.R;
+        set => PickedColor = Color.FromRgb((byte)Math.Round(Math.Clamp(value, 0, 255)), _pickedColor.G, _pickedColor.B);
+    }
+
+    public double PickedG
+    {
+        get => _pickedColor.G;
+        set => PickedColor = Color.FromRgb(_pickedColor.R, (byte)Math.Round(Math.Clamp(value, 0, 255)), _pickedColor.B);
+    }
+
+    public double PickedB
+    {
+        get => _pickedColor.B;
+        set => PickedColor = Color.FromRgb(_pickedColor.R, _pickedColor.G, (byte)Math.Round(Math.Clamp(value, 0, 255)));
+    }
+
+    // ── Hex quick-add ────────────────────────────────────────────────────────
 
     public string NewColorHex
     {
