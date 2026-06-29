@@ -22,7 +22,8 @@ public static class AiKnowledge
         var asm = typeof(AiKnowledge).Assembly;
         var names = asm.GetManifestResourceNames()
             .Where(n => n.Contains(Marker, StringComparison.Ordinal) &&
-                        n.EndsWith(".md", StringComparison.OrdinalIgnoreCase))
+                        n.EndsWith(".md", StringComparison.OrdinalIgnoreCase) &&
+                        IsNumberedDoc(n))
             .OrderBy(n => n, StringComparer.Ordinal)
             .ToList();
 
@@ -37,5 +38,13 @@ public static class AiKnowledge
         }
 
         return string.Join("\n\n---\n\n", docs);
+    }
+
+    /// <summary>Only the numeric-prefixed guideline docs (01-, 02-, …) belong to the Quick-mode
+    /// corpus; other Knowledge files (e.g. the agent brief) are loaded separately.</summary>
+    private static bool IsNumberedDoc(string resourceName)
+    {
+        var i = resourceName.IndexOf(Marker, StringComparison.Ordinal) + Marker.Length;
+        return i < resourceName.Length && char.IsDigit(resourceName[i]);
     }
 }

@@ -4,7 +4,9 @@ using System.Threading;
 using System.Windows.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Threading;
 using VoxForge.AI;
+using VoxForge.AI.Agent;
 using VoxForge.App.Editor;
 using VoxForge.App.Localization;
 using VoxForge.App.Models;
@@ -29,6 +31,7 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
     private readonly ISettingsStore _settings;
     private readonly AsyncRelayCommand _saveCommand;
     private readonly AsyncRelayCommand _sendChatCommand;
+    private readonly RelayCommand _stopChatCommand;
     private readonly RelayCommand _clearChatCommand;
     private readonly RelayCommand _removeLayerCommand;
     private readonly RelayCommand _undoCommand;
@@ -40,6 +43,8 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
     private int _layerCounter = 1;
     private string _chatInput = "";
     private bool _isAiBusy;
+    private bool _useAgentMode;
+    private CancellationTokenSource? _agentCts;
     private string _hoverText = "—";
     private int _triangleCount;
 
@@ -64,6 +69,7 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
         _recentStore = recentStore;
 
         _settings = settings;
+        _useAgentMode = !string.Equals(settings.Current.AiMode, "Quick", StringComparison.OrdinalIgnoreCase);
         ChatMessages.CollectionChanged += (_, _) =>
         {
             OnPropertyChanged(nameof(HasChat));
@@ -94,7 +100,8 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
         _selectedLayer = Layers[0];
 
         _saveCommand = new AsyncRelayCommand(SaveAsync);
-        _sendChatCommand = new AsyncRelayCommand(SendChatAsync, () => !string.IsNullOrWhiteSpace(_chatInput));
+        _sendChatCommand = new AsyncRelayCommand(SendChatAsync, () => !string.IsNullOrWhiteSpace(_chatInput) && !_isAiBusy);
+        _stopChatCommand = new RelayCommand(StopChat, () => _agentCts is not null);
         _clearChatCommand = new RelayCommand(ClearChat, () => ChatMessages.Count > 0 && !_isAiBusy);
         _removeLayerCommand = new RelayCommand(RemoveLayer, () => Layers.Count > 1 && _selectedLayer is not null);
         _undoCommand = new RelayCommand(Workspace.Undo, () => Workspace.CanUndo);
@@ -179,11 +186,32 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
             {
                 OnPropertyChanged(nameof(IsAiIdle));
                 _clearChatCommand.RaiseCanExecuteChanged();
+                _sendChatCommand.RaiseCanExecuteChanged();
             }
         }
     }
 
     public bool IsAiIdle => !_isAiBusy;
+
+    /// <summary>True when the assistant runs the autonomous agent loop; false for the one-shot Quick mode.</summary>
+    public bool UseAgentMode
+    {
+        get => _useAgentMode;
+        set
+        {
+            if (!SetField(ref _useAgentMode, value))
+                return;
+            OnPropertyChanged(nameof(AiModeLabel));
+            var s = _settings.Current;
+            s.AiMode = value ? "Agent" : "Quick";
+            _settings.Save(s);
+        }
+    }
+
+    public string AiModeLabel =>
+        Localizer.Instance[_useAgentMode ? "Editor_AiModeAgent" : "Editor_AiModeQuick"];
+
+    public ICommand StopChatCommand => _stopChatCommand;
 
     public string AiProviderName => _settings.Current.AiProvider;
 
@@ -295,6 +323,8 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
 
     private void ClearChat() => ChatMessages.Clear();
 
+    private void StopChat() => _agentCts?.Cancel();
+
     private async Task SendChatAsync()
     {
         var text = _chatInput.Trim();
@@ -313,37 +343,14 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
         IsAiBusy = true;
         try
         {
-            var provider = AiProviderFactory.Create(config);
-            var history = ChatMessages
-                .Where(m => !m.IsError)
-                .Select(m => new AiMessage(m.IsUser ? AiRole.User : AiRole.Assistant, m.Text))
-                .ToList();
-            var palette = Palette.Swatches.Select(s => s.Hex).ToList();
-            var scene = SceneState.Capture(
-                Workspace.Map, Workspace.Width, Workspace.Height, Workspace.Depth,
-                palette, Palette.SelectedHex);
-            var system = AiPrompts.System(scene);
-
-            // ConfigureAwait(true) in the command keeps us on the UI thread, so the voxel
-            // edit + meshing below run where they must.
-            var reply = await provider.CompleteAsync(system, history, CancellationToken.None);
-
-            if (BuildPlanParser.TryParse(reply, out var plan, out var prose))
-            {
-                var written = Workspace.ApplyVoxels(
-                    plan.Expand(Workspace.Width, Workspace.Height, Workspace.Depth),
-                    plan.ClearFirst,
-                    "AI build");
-                var note = string.IsNullOrWhiteSpace(prose) ? plan.Summary : prose;
-                if (string.IsNullOrWhiteSpace(note))
-                    note = Localizer.Instance["Editor_AiBuilt"];
-                ChatMessages.Add(new AiChatMessage(false, $"{note}\n✓ {written:N0} {Localizer.Instance["Editor_Voxels"]}"));
-            }
+            if (_useAgentMode)
+                await RunAgentAsync(text, config);
             else
-            {
-                ChatMessages.Add(new AiChatMessage(false,
-                    string.IsNullOrWhiteSpace(reply) ? Localizer.Instance["Editor_AiNoReply"] : reply.Trim()));
-            }
+                await RunQuickAsync(text, config);
+        }
+        catch (OperationCanceledException)
+        {
+            // The user pressed Stop; the partial build was already committed.
         }
         catch (Exception ex)
         {
@@ -353,6 +360,96 @@ public sealed class EditorViewModel : ViewModelBase, IDisposable
         {
             IsAiBusy = false;
         }
+    }
+
+    private SceneState CaptureScene()
+    {
+        var palette = Palette.Swatches.Select(s => s.Hex).ToList();
+        return SceneState.Capture(
+            Workspace.Map, Workspace.Width, Workspace.Height, Workspace.Depth,
+            palette, Palette.SelectedHex);
+    }
+
+    /// <summary>Quick mode: one provider call, one parsed build plan applied as one undo step.</summary>
+    private async Task RunQuickAsync(string text, AiConfig config)
+    {
+        var provider = AiProviderFactory.Create(config);
+        var history = ChatMessages
+            .Where(m => !m.IsError)
+            .Select(m => new AiMessage(m.IsUser ? AiRole.User : AiRole.Assistant, m.Text))
+            .ToList();
+        var system = AiPrompts.System(CaptureScene());
+
+        // ConfigureAwait(true) in the command keeps us on the UI thread, so the voxel
+        // edit + meshing below run where they must.
+        var reply = await provider.CompleteAsync(system, history, CancellationToken.None);
+
+        if (BuildPlanParser.TryParse(reply, out var plan, out var prose))
+        {
+            var written = Workspace.ApplyVoxels(
+                plan.Expand(Workspace.Width, Workspace.Height, Workspace.Depth),
+                plan.ClearFirst,
+                "AI build");
+            var note = string.IsNullOrWhiteSpace(prose) ? plan.Summary : prose;
+            if (string.IsNullOrWhiteSpace(note))
+                note = Localizer.Instance["Editor_AiBuilt"];
+            ChatMessages.Add(new AiChatMessage(false, $"{note}\n✓ {written:N0} {Localizer.Instance["Editor_Voxels"]}"));
+        }
+        else
+        {
+            ChatMessages.Add(new AiChatMessage(false,
+                string.IsNullOrWhiteSpace(reply) ? Localizer.Instance["Editor_AiNoReply"] : reply.Trim()));
+        }
+    }
+
+    /// <summary>Agent mode: an autonomous perceive→act→feedback loop running off the UI thread, with
+    /// world mutations marshalled back and the whole run committed as a single undo step.</summary>
+    private async Task RunAgentAsync(string goal, AiConfig config)
+    {
+        var provider = AgentProviderFactory.Create(config);
+        var system = AgentPrompt.System(CaptureScene());
+        var env = Workspace.CreateAgentEnvironment(a => Dispatcher.UIThread.Invoke(a));
+        var runner = new AgentRunner(provider, env, ToolRegistry.Default(), system, new AgentOptions());
+        runner.StepCompleted += OnAgentStep;
+
+        using var cts = new CancellationTokenSource();
+        _agentCts = cts;
+        _stopChatCommand.RaiseCanExecuteChanged();
+
+        AgentResult? result = null;
+        try
+        {
+            result = await Task.Run(() => runner.RunAsync(goal, cts.Token));
+        }
+        finally
+        {
+            runner.StepCompleted -= OnAgentStep;
+            _agentCts = null;
+            _stopChatCommand.RaiseCanExecuteChanged();
+
+            // Commit whatever was built — including a partial run that was stopped — as one undo step.
+            var written = Workspace.CommitAgentBuild(env, "AI agent build");
+            if (result is { } r)
+            {
+                var note = string.IsNullOrWhiteSpace(r.FinalText) ? Localizer.Instance["Editor_AiBuilt"] : r.FinalText;
+                ChatMessages.Add(new AiChatMessage(false, $"{note}\n✓ {written:N0} {Localizer.Instance["Editor_Voxels"]}"));
+            }
+            else if (cts.IsCancellationRequested)
+            {
+                ChatMessages.Add(new AiChatMessage(false,
+                    $"⏹ {Localizer.Instance["Editor_AiStop"]} · ✓ {written:N0} {Localizer.Instance["Editor_Voxels"]}"));
+            }
+        }
+    }
+
+    /// <summary>Live progress: each tool the agent runs becomes a compact transcript line.</summary>
+    private void OnAgentStep(AgentStep step)
+    {
+        var message = step.Result.Message.Length > 240 ? step.Result.Message[..240] + "…" : step.Result.Message;
+        var line = $"{(step.Result.Ok ? "›" : "⚠")} {step.ToolName}: {message}";
+        if (!string.IsNullOrWhiteSpace(step.Thought))
+            line = $"{step.Thought}\n{line}";
+        Dispatcher.UIThread.Post(() => ChatMessages.Add(new AiChatMessage(false, line, isError: !step.Result.Ok)));
     }
 
     private void OnSettingsChanged(object? sender, EventArgs e)

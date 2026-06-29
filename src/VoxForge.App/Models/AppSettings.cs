@@ -26,6 +26,9 @@ public sealed class AppSettings
     /// <summary>Active provider: None, Anthropic, OpenAI, Gemini, OpenRouter, or Grok.</summary>
     public string AiProvider { get; set; } = "None";
 
+    /// <summary>How the assistant builds: "Agent" (autonomous tool-use loop) or "Quick" (one-shot plan).</summary>
+    public string AiMode { get; set; } = "Agent";
+
     public string AnthropicApiKey { get; set; } = "";
     public string OpenAiApiKey { get; set; } = "";
     public string GeminiApiKey { get; set; } = "";

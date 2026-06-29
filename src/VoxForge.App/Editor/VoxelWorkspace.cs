@@ -1,3 +1,4 @@
+using VoxForge.AI.Agent;
 using VoxForge.Core;
 using VoxForge.Core.Commands;
 using VoxForge.Core.Meshing;
@@ -170,6 +171,33 @@ public sealed class VoxelWorkspace
 
         Commit(session, label);
         return written;
+    }
+
+    // ── AI agent ─────────────────────────────────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Builds a sandboxed world the AI agent perceives and commands. All map access is marshalled
+    /// through <paramref name="invokeOnUi"/> (the agent loop runs off the UI thread) and live changes
+    /// raise <see cref="GeometryChanged"/> so the viewport remeshes while the agent builds. Call
+    /// <see cref="CommitAgentBuild"/> when the run finishes to land it as a single undo step.
+    /// </summary>
+    public IWorldEnvironment CreateAgentEnvironment(Action<Action> invokeOnUi)
+    {
+        var env = new VoxelWorldEnvironment(Map, new BuildVolume(Width, Height, Depth), invokeOnUi);
+        env.Changed += () => GeometryChanged?.Invoke();
+        return env;
+    }
+
+    /// <summary>Collapses the agent run's accumulated edits into one undoable history entry.</summary>
+    public int CommitAgentBuild(IWorldEnvironment env, string label)
+    {
+        var command = env.Flush(label);
+        if (command is null)
+            return 0;
+        History.Push(command);
+        GeometryChanged?.Invoke();
+        HistoryChanged?.Invoke();
+        return command.AffectedVoxels;
     }
 
     /// <summary>Flood-fills the connected region of the start cell's type (DESIGN.md → FillTool, BFS-capped).</summary>

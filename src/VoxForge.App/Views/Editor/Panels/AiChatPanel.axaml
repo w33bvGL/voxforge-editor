@@ -50,6 +50,11 @@
                         <TextBlock Text="{Binding AiProviderName}" FontSize="10" FontWeight="Medium"
                                    Foreground="{DynamicResource TextSecondaryBrush}" />
                     </Border>
+                    <ToggleButton Padding="8,3" MinHeight="0" VerticalAlignment="Center"
+                                  IsChecked="{Binding UseAgentMode, Mode=TwoWay}"
+                                  ToolTip.Tip="{l:Tr Editor_AiModeTooltip}">
+                        <TextBlock Text="{Binding AiModeLabel}" FontSize="10" FontWeight="Medium" />
+                    </ToggleButton>
                     <Button Classes="icon" Padding="6"
                             IsVisible="{Binding HasChat}"
                             Command="{Binding ClearChatCommand}"
@@ -105,9 +110,16 @@
                          Background="Transparent" VerticalAlignment="Center"
                          KeyDown="OnComposerKeyDown" />
                 <Button Grid.Column="1" Classes="accent" Padding="9"
+                        IsVisible="{Binding IsAiIdle}"
                         Command="{Binding SendChatCommand}"
                         ToolTip.Tip="{l:Tr Editor_Send}">
                     <ctrl:SymbolIcon Icon="arrow-up" Width="{StaticResource IconSm}" Height="{StaticResource IconSm}" Foreground="#1A1206" />
+                </Button>
+                <Button Grid.Column="1" Classes="icon" Padding="9"
+                        IsVisible="{Binding IsAiBusy}"
+                        Command="{Binding StopChatCommand}"
+                        ToolTip.Tip="{l:Tr Editor_AiStop}">
+                    <ctrl:SymbolIcon Icon="square" Width="{StaticResource IconSm}" Height="{StaticResource IconSm}" />
                 </Button>
             </Grid>
         </Border>
