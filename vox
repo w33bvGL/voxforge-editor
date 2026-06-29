@@ -54,6 +54,19 @@ cmd_build() {
   ok "build image ready  ${DIM}(voxforge:build)${RST}"
 }
 
+cmd_fmt() {
+  if command -v dotnet >/dev/null 2>&1; then
+    say "Auto-fixing formatting (dotnet format)"
+    run dotnet format
+    ok "formatting applied"
+  else
+    need_docker
+    say "Auto-fixing formatting via Docker"
+    compose --profile dev run --rm shell sh -c "dotnet format"
+    ok "formatting applied"
+  fi
+}
+
 cmd_lint() {
   if command -v dotnet >/dev/null 2>&1; then
     say "Checking formatting (dotnet format --verify-no-changes)"
@@ -173,6 +186,7 @@ ${BOLD}vox${RST} — VoxForge Docker launcher
 ${BOLD}Usage:${RST} ./vox [command]
 
   ${GRN}build${RST}      compile the solution (Release)
+  ${GRN}fmt${RST}        auto-fix code formatting (dotnet format)
   ${GRN}lint${RST}       check code formatting (dotnet format)
   ${GRN}test${RST}       run unit tests  -> ./test-results
   ${GRN}publish${RST}    self-contained binaries -> ./dist  [windows|linux|mac|arm]
@@ -207,6 +221,7 @@ menu() {
     "quit"; do
     case "${choice%% *}" in
       build)   cmd_build;   break ;;
+      fmt)     cmd_fmt;     break ;;
       lint)    cmd_lint;    break ;;
       test)    cmd_test;    break ;;
       publish) cmd_publish; break ;;
@@ -226,6 +241,7 @@ main() {
   [[ $# -gt 0 ]] && shift || true
   case "$cmd" in
     build)            cmd_build "$@" ;;
+    fmt|format)       cmd_fmt "$@" ;;
     lint)             cmd_lint "$@" ;;
     test)             cmd_test "$@" ;;
     publish)          cmd_publish "$@" ;;

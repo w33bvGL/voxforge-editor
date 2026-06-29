@@ -135,9 +135,9 @@ public sealed class VoxelWorkspace
         var value = erase ? VoxelType.Air : ActiveVoxel;
         var session = new EditSession(Map);
         for (var y = y0; y <= y1; y++)
-        for (var z = z0; z <= z1; z++)
-        for (var x = x0; x <= x1; x++)
-            session.Set(x, y, z, value);
+            for (var z = z0; z <= z1; z++)
+                for (var x = x0; x <= x1; x++)
+                    session.Set(x, y, z, value);
 
         Commit(session, erase ? "Erase box" : "Box");
     }
@@ -157,10 +157,10 @@ public sealed class VoxelWorkspace
             int x0 = (int)bounds.Min.X, y0 = (int)bounds.Min.Y, z0 = (int)bounds.Min.Z;
             int x1 = (int)bounds.Max.X, y1 = (int)bounds.Max.Y, z1 = (int)bounds.Max.Z;
             for (var y = y0; y <= y1; y++)
-            for (var z = z0; z <= z1; z++)
-            for (var x = x0; x <= x1; x++)
-                if (InBounds(x, y, z))
-                    session.Set(x, y, z, VoxelType.Air);
+                for (var z = z0; z <= z1; z++)
+                    for (var x = x0; x <= x1; x++)
+                        if (InBounds(x, y, z))
+                            session.Set(x, y, z, VoxelType.Air);
         }
 
         var written = 0;

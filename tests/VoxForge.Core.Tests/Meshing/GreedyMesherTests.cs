@@ -28,8 +28,8 @@ public class GreedyMesherTests
         var map = new ChunkMap();
         // A 4×1×4 slab: the top and bottom should each greedily merge to one big quad.
         for (var z = 0; z < 4; z++)
-        for (var x = 0; x < 4; x++)
-            map.SetVoxel(x, 0, z, Solid());
+            for (var x = 0; x < 4; x++)
+                map.SetVoxel(x, 0, z, Solid());
 
         var mesh = new GreedyMesher().Mesh(map, ChunkPos.FromVoxel(0, 0, 0));
 

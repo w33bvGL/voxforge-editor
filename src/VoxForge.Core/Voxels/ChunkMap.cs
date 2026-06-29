@@ -97,16 +97,16 @@ public sealed class ChunkMap
             var oy = pos.Y * Chunk.Size;
             var oz = pos.Z * Chunk.Size;
             for (var y = 0; y < Chunk.Size; y++)
-            for (var z = 0; z < Chunk.Size; z++)
-            for (var x = 0; x < Chunk.Size; x++)
-            {
-                if (chunk.GetByIndex(Chunk.LocalIndex(x, y, z)).IsAir)
-                    continue;
-                any = true;
-                minX = Math.Min(minX, ox + x); maxX = Math.Max(maxX, ox + x);
-                minY = Math.Min(minY, oy + y); maxY = Math.Max(maxY, oy + y);
-                minZ = Math.Min(minZ, oz + z); maxZ = Math.Max(maxZ, oz + z);
-            }
+                for (var z = 0; z < Chunk.Size; z++)
+                    for (var x = 0; x < Chunk.Size; x++)
+                    {
+                        if (chunk.GetByIndex(Chunk.LocalIndex(x, y, z)).IsAir)
+                            continue;
+                        any = true;
+                        minX = Math.Min(minX, ox + x); maxX = Math.Max(maxX, ox + x);
+                        minY = Math.Min(minY, oy + y); maxY = Math.Max(maxY, oy + y);
+                        minZ = Math.Min(minZ, oz + z); maxZ = Math.Max(maxZ, oz + z);
+                    }
         }
 
         return any ? (new Vector3(minX, minY, minZ), new Vector3(maxX + 1, maxY + 1, maxZ + 1)) : null;

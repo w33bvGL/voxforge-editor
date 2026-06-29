@@ -132,8 +132,8 @@ public sealed class GreedyMesher : IChunkMesher
                 }
 
                 for (var dy = 0; dy < h; dy++)
-                for (var dx = 0; dx < w; dx++)
-                    used[(i + dx) + (j + dy) * N] = true;
+                    for (var dx = 0; dx < w; dx++)
+                        used[(i + dx) + (j + dy) * N] = true;
 
                 float u0 = origin[u] + i, u1 = origin[u] + i + w;
                 float v0 = origin[v] + j, v1 = origin[v] + j + h;

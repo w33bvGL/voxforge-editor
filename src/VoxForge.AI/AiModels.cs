@@ -115,24 +115,24 @@ public sealed record VoxelBuildPlan(string Summary, bool ClearFirst, IReadOnlyLi
                     int y0 = Math.Min(op.Y, op.Y2), y1 = Math.Max(op.Y, op.Y2);
                     int z0 = Math.Min(op.Z, op.Z2), z1 = Math.Max(op.Z, op.Z2);
                     for (var y = y0; y <= y1; y++)
-                    for (var z = z0; z <= z1; z++)
-                    for (var x = x0; x <= x1; x++)
-                        if (In(x, y, z))
-                            yield return (x, y, z, op.Color);
+                        for (var z = z0; z <= z1; z++)
+                            for (var x = x0; x <= x1; x++)
+                                if (In(x, y, z))
+                                    yield return (x, y, z, op.Color);
                     break;
 
                 case BuildOpKind.Sphere:
                     var r = Math.Max(0, op.Radius);
                     var r2 = (r + 0.5) * (r + 0.5);
                     for (var dy = -r; dy <= r; dy++)
-                    for (var dz = -r; dz <= r; dz++)
-                    for (var dx = -r; dx <= r; dx++)
-                        if (dx * dx + dy * dy + dz * dz <= r2)
-                        {
-                            int x = op.X + dx, y = op.Y + dy, z = op.Z + dz;
-                            if (In(x, y, z))
-                                yield return (x, y, z, op.Color);
-                        }
+                        for (var dz = -r; dz <= r; dz++)
+                            for (var dx = -r; dx <= r; dx++)
+                                if (dx * dx + dy * dy + dz * dz <= r2)
+                                {
+                                    int x = op.X + dx, y = op.Y + dy, z = op.Z + dz;
+                                    if (In(x, y, z))
+                                        yield return (x, y, z, op.Color);
+                                }
                     break;
             }
         }
