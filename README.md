@@ -3,7 +3,7 @@
 
   <h1>VoxForge</h1>
 
-  <p>Cross-platform voxel editor with built-in AI model generation</p>
+  <p>Voxel editor with AI-powered mesh optimization and animation — built for gamedev</p>
 
   [![CI](https://github.com/w33bvGL/voxforge-editor/actions/workflows/ci.yml/badge.svg)](https://github.com/w33bvGL/voxforge-editor/actions/workflows/ci.yml)
   [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
@@ -13,16 +13,16 @@
 
 ---
 
-VoxForge is a desktop voxel editor built to replace the MagicaVoxel → Blender pipeline with a single tool. It ships a real-time 3D viewport, a command-based undo/redo stack, and an AI assistant that can generate voxel structures from natural language — all in one app.
+VoxForge is a voxel editor designed for game developers. Model with voxels, let AI generate and optimize meshes for production, then animate directly in the editor — without jumping between MagicaVoxel, Blender, and your game engine.
 
 ## Features
 
-- **3D viewport** — OpenGL 4.6 renderer with orbit camera, axis gizmo, and real-time greedy meshing
-- **AI generation** — describe a model in plain text; the AI builds it for you. Supports Claude, OpenAI, Gemini, Grok, and OpenRouter
-- **Palette editor** — per-project color palette with live preview
-- **Undo / Redo** — command pattern with delta encoding, no memory-heavy snapshots
-- **glTF export** — export scenes with full material data
-- **Cross-platform** — runs on Windows, Linux, and macOS from a single codebase
+- **AI model generation** — describe what you need, AI builds the voxel model. Supports Claude, OpenAI, Gemini, Grok, OpenRouter
+- **AI mesh optimization** — automatically reduces polygon count and cleans topology for game-ready assets
+- **Animation** — create and preview animations without leaving the editor
+- **Real-time 3D viewport** — OpenGL 4.6, orbit camera, greedy meshing at ~74µs/chunk
+- **glTF export** — export optimized meshes with materials and animations, ready to drop into any engine
+- **Cross-platform** — Windows, Linux, macOS
 
 ## Tech stack
 
@@ -31,18 +31,13 @@ VoxForge is a desktop voxel editor built to replace the MagicaVoxel → Blender 
 | UI | Avalonia 11 + MVVM |
 | Renderer | Silk.NET / OpenGL 4.6 |
 | Voxel core | Chunk 32³ + palette compression, binary greedy mesher |
-| AI | HTTP providers — Claude, OpenAI, Gemini, Grok, OpenRouter |
+| AI | Claude, OpenAI, Gemini, Grok, OpenRouter |
 | Export | SharpGLTF |
 | Language | C# 13 / .NET 10 |
 
 ## Getting started
 
-### Prerequisites
-
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- GPU with OpenGL 4.6 support
-
-### Run from source
+**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download), GPU with OpenGL 4.6
 
 ```bash
 git clone https://github.com/w33bvGL/voxforge-editor.git
@@ -50,38 +45,7 @@ cd voxforge-editor
 dotnet run --project src/VoxForge.App
 ```
 
-### Build a release binary
-
-```bash
-dotnet publish src/VoxForge.App/VoxForge.App.csproj \
-  -c Release \
-  -r win-x64 \          # or linux-x64 / osx-arm64 / osx-x64
-  --self-contained \
-  -p:PublishSingleFile=true
-```
-
-Pre-built binaries for all platforms are attached to every [GitHub Release](https://github.com/w33bvGL/voxforge-editor/releases).
-
-## Supported platforms
-
-| Platform | Architecture | Status |
-|---|---|---|
-| Windows | x64 | Supported |
-| Linux | x64 | Supported |
-| macOS | x64 / arm64 | Supported |
-
-## Project structure
-
-```
-src/
-  VoxForge.App      # Avalonia UI, MVVM, entry point
-  VoxForge.Core     # Chunk storage, meshing, commands, DDA ray cast
-  VoxForge.Render   # Silk.NET OpenGL renderer, camera
-  VoxForge.AI       # AI providers, prompt engine, scene builder
-tests/
-  VoxForge.Core.Tests
-  VoxForge.AI.Tests
-```
+Pre-built binaries for Windows, Linux, and macOS are on the [Releases](https://github.com/w33bvGL/voxforge-editor/releases) page.
 
 ## License
 
