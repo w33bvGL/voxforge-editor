@@ -12,8 +12,8 @@ public partial class InspectorDock : UserControl
     {
         InitializeComponent();
 
-        _tabs = [BtnPalette, BtnLayers, BtnAnimation, BtnStats, BtnAi];
-        _panels = [PaletteContent, LayersContent, AnimationContent, StatsContent, AiContent];
+        _tabs = [BtnPalette, BtnLayers, BtnAnimation, BtnAi, BtnStats];
+        _panels = [PaletteContent, LayersContent, AnimationContent, AiContent, StatsContent];
 
         for (var i = 0; i < _tabs.Length; i++)
         {

@@ -55,49 +55,31 @@
                     Background="{Binding $parent[UserControl].Background}"
                     BorderBrush="{DynamicResource StrokeBrush}"
                     BorderThickness="1,0,0,0">
-                <Grid RowDefinitions="*,Auto">
-
-                    <!-- Top: main panels -->
-                    <StackPanel Grid.Row="0"
-                                VerticalAlignment="Top"
-                                HorizontalAlignment="Center"
-                                Margin="0,8,0,0"
-                                Spacing="0">
-                        <ToggleButton x:Name="BtnPalette" Classes="tab-icon" IsChecked="True"
-                                      ToolTip.Tip="{l:Tr Editor_TabPalette}">
-                            <ctrl:SymbolIcon Icon="palette" Width="20" Height="20" />
-                        </ToggleButton>
-                        <ToggleButton x:Name="BtnLayers" Classes="tab-icon"
-                                      ToolTip.Tip="{l:Tr Editor_TabLayers}">
-                            <ctrl:SymbolIcon Icon="layers" Width="20" Height="20" />
-                        </ToggleButton>
-                        <ToggleButton x:Name="BtnAnimation" Classes="tab-icon"
-                                      ToolTip.Tip="{l:Tr Editor_TabAnimation}">
-                            <ctrl:SymbolIcon Icon="bone" Width="20" Height="20" />
-                        </ToggleButton>
-                        <ToggleButton x:Name="BtnStats" Classes="tab-icon"
-                                      ToolTip.Tip="{l:Tr Editor_TabStats}">
-                            <ctrl:SymbolIcon Icon="boxes" Width="20" Height="20" />
-                        </ToggleButton>
-                    </StackPanel>
-
-                    <!-- Bottom: AI -->
-                    <StackPanel Grid.Row="1"
-                                HorizontalAlignment="Center"
-                                Spacing="4"
-                                Margin="0,0,0,20">
-                        <Border Height="1"
-                                Width="28"
-                                Background="{DynamicResource StrokeBrush}"
-                                HorizontalAlignment="Center"
-                                Margin="0,0,0,4" />
-                        <ToggleButton x:Name="BtnAi" Classes="tab-icon"
-                                      ToolTip.Tip="{l:Tr Editor_TabAi}">
-                            <ctrl:SymbolIcon Icon="sparkles" Width="20" Height="20" />
-                        </ToggleButton>
-                    </StackPanel>
-
-                </Grid>
+                <StackPanel VerticalAlignment="Top"
+                            HorizontalAlignment="Center"
+                            Margin="0,8,0,0"
+                            Spacing="0">
+                    <ToggleButton x:Name="BtnPalette" Classes="tab-icon" IsChecked="True"
+                                  ToolTip.Tip="{l:Tr Editor_TabPalette}">
+                        <ctrl:SymbolIcon Icon="palette" Width="20" Height="20" />
+                    </ToggleButton>
+                    <ToggleButton x:Name="BtnLayers" Classes="tab-icon"
+                                  ToolTip.Tip="{l:Tr Editor_TabLayers}">
+                        <ctrl:SymbolIcon Icon="layers" Width="20" Height="20" />
+                    </ToggleButton>
+                    <ToggleButton x:Name="BtnAnimation" Classes="tab-icon"
+                                  ToolTip.Tip="{l:Tr Editor_TabAnimation}">
+                        <ctrl:SymbolIcon Icon="bone" Width="20" Height="20" />
+                    </ToggleButton>
+                    <ToggleButton x:Name="BtnAi" Classes="tab-icon"
+                                  ToolTip.Tip="{l:Tr Editor_TabAi}">
+                        <ctrl:SymbolIcon Icon="sparkles" Width="20" Height="20" />
+                    </ToggleButton>
+                    <ToggleButton x:Name="BtnStats" Classes="tab-icon"
+                                  ToolTip.Tip="{l:Tr Editor_TabStats}">
+                        <ctrl:SymbolIcon Icon="boxes" Width="20" Height="20" />
+                    </ToggleButton>
+                </StackPanel>
             </Border>
 
         </Grid>
