@@ -78,12 +78,17 @@ public sealed class AnthropicAgentProvider(string apiKey, string model) : IAgent
                 TextBlockContent t => new Dictionary<string, object?> { ["type"] = "text", ["text"] = t.Text },
                 ToolUseBlock tu => new Dictionary<string, object?>
                 {
-                    ["type"] = "tool_use", ["id"] = tu.Id, ["name"] = tu.Name, ["input"] = tu.Input,
+                    ["type"] = "tool_use",
+                    ["id"] = tu.Id,
+                    ["name"] = tu.Name,
+                    ["input"] = tu.Input,
                 },
                 ToolResultBlock tr => new Dictionary<string, object?>
                 {
-                    ["type"] = "tool_result", ["tool_use_id"] = tr.ToolUseId,
-                    ["content"] = tr.Content, ["is_error"] = tr.IsError,
+                    ["type"] = "tool_result",
+                    ["tool_use_id"] = tr.ToolUseId,
+                    ["content"] = tr.Content,
+                    ["is_error"] = tr.IsError,
                 },
                 _ => new Dictionary<string, object?> { ["type"] = "text", ["text"] = "" },
             });
