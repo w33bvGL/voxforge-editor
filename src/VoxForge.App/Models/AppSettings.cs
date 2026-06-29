@@ -1,6 +1,5 @@
 namespace VoxForge.App.Models;
 
-/// <summary>User preferences, persisted to <c>settings.json</c>.</summary>
 public sealed class AppSettings
 {
     public string Theme { get; set; } = "Dark";
@@ -15,18 +14,12 @@ public sealed class AppSettings
 
     public int MaxRecentProjects { get; set; } = 12;
 
-    // ── Viewport gizmo ───────────────────────────────────────────────────────────────────────
-    /// <summary>Whether the orientation gizmo + coordinate HUD are shown over the viewport.</summary>
     public bool ShowGizmo { get; set; } = true;
 
-    /// <summary>Which corner the gizmo sits in: TopLeft, TopRight, BottomLeft, BottomRight.</summary>
     public string GizmoCorner { get; set; } = "TopRight";
 
-    // ── AI assistant ─────────────────────────────────────────────────────────────────────────
-    /// <summary>Active provider: None, Anthropic, OpenAI, Gemini, OpenRouter, or Grok.</summary>
     public string AiProvider { get; set; } = "None";
 
-    /// <summary>How the assistant builds: "Agent" (autonomous tool-use loop) or "Quick" (one-shot plan).</summary>
     public string AiMode { get; set; } = "Agent";
 
     public string AnthropicApiKey { get; set; } = "";

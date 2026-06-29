@@ -4,19 +4,6 @@ using Avalonia.Media;
 
 namespace VoxForge.App.Converters;
 
-/// <summary>
-/// Builds the CSS that tints a monochrome Lucide SVG to match the host control.
-/// Lucide files declare <c>stroke="currentColor"</c>; a CSS rule beats that presentation
-/// attribute, so we override <c>stroke</c> with the control's <see cref="Avalonia.Media.IBrush"/>
-/// colour — which means the existing Foreground-driven state styles (hover / selected /
-/// checked) keep re-tinting the icon for free.
-/// </summary>
-/// <remarks>
-/// Inputs (in order): Foreground brush, StrokeThickness (rendered px), Width (control px).
-/// Lucide's viewBox is 24, so the stroke is converted from rendered pixels to SVG user units
-/// (<c>thickness * 24 / width</c>) — this keeps the line weight constant regardless of icon
-/// size instead of scaling up with the picture.
-/// </remarks>
 public sealed class SvgTintCssConverter : IMultiValueConverter
 {
     public static readonly SvgTintCssConverter Instance = new();

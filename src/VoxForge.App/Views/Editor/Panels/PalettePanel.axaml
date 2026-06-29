@@ -7,7 +7,7 @@
              xmlns:views="using:VoxForge.App.Views.Editor"
              xmlns:ctrl="using:VoxForge.App.Controls"
              xmlns:l="using:VoxForge.App.Localization"
-             mc:Ignorable="d" d:DesignWidth="307" d:DesignHeight="520"
+             mc:Ignorable="d" d:DesignWidth="307" d:DesignHeight="720"
              x:Class="VoxForge.App.Views.Editor.Panels.PalettePanel"
              x:DataType="vm:EditorViewModel">
 
@@ -30,7 +30,49 @@
                 </Grid>
             </Border>
 
-            <!-- Material kind (visual for now; wires to VoxelType.Material in a later phase) -->
+            <!-- Model colours -->
+            <StackPanel Spacing="{StaticResource SpaceSm}">
+                <TextBlock Text="{l:Tr Editor_ModelColours}" Classes="caption" Margin="2,0" />
+                <TextBlock Text="{l:Tr Editor_ModelColoursEmpty}" Classes="caption" Margin="2,0"
+                           IsVisible="{Binding Palette.HasNoModelColors}" Opacity="0.5" />
+                <ListBox Classes="swatches" ItemsSource="{Binding Palette.ModelColors}"
+                         SelectedItem="{Binding Palette.SelectedSwatch}"
+                         IsVisible="{Binding Palette.HasModelColors}">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="editor:PaletteSwatch">
+                            <Border Background="{Binding Brush}" CornerRadius="3" ToolTip.Tip="{Binding Hex}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+
+            <!-- Recent colours -->
+            <StackPanel Spacing="{StaticResource SpaceSm}">
+                <TextBlock Text="{l:Tr Editor_RecentColours}" Classes="caption" Margin="2,0" />
+                <TextBlock Text="—" Classes="caption" Margin="2,0"
+                           IsVisible="{Binding Palette.HasNoRecentColors}" Opacity="0.4" />
+                <ListBox Classes="swatches" ItemsSource="{Binding Palette.RecentColors}"
+                         SelectedItem="{Binding Palette.SelectedSwatch}"
+                         IsVisible="{Binding Palette.HasRecentColors}">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="editor:PaletteSwatch">
+                            <Border Background="{Binding Brush}" CornerRadius="3" ToolTip.Tip="{Binding Hex}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+
+            <!-- Material kind -->
             <StackPanel Spacing="{StaticResource SpaceSm}">
                 <TextBlock Text="{l:Tr Editor_Material}" Classes="caption" Margin="2,0" />
                 <ComboBox HorizontalAlignment="Stretch" SelectedIndex="0">
@@ -40,10 +82,10 @@
                 </ComboBox>
             </StackPanel>
 
-            <!-- Swatch grid -->
+            <!-- Main swatch grid -->
             <StackPanel Spacing="{StaticResource SpaceMd}">
                 <TextBlock Text="{l:Tr Editor_Swatches}" Classes="caption" Margin="2,0" />
-                <ListBox Classes="swatches" ItemsSource="{Binding Palette.Swatches}"
+                <ListBox Classes="swatches-lg" ItemsSource="{Binding Palette.Swatches}"
                          SelectedItem="{Binding Palette.SelectedSwatch}">
                     <ListBox.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -58,16 +100,47 @@
                 </ListBox>
             </StackPanel>
 
-            <!-- Add colour -->
-            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMd}">
-                <TextBox Grid.Column="0" Text="{Binding Palette.NewColorHex}" Watermark="#RRGGBB"
-                         Classes="mono" FontSize="{StaticResource FontSizeLabel}" />
-                <Button Grid.Column="1" Classes="icon" Command="{Binding Palette.AddColorCommand}"
-                        ToolTip.Tip="{l:Tr Editor_AddColour}" BorderThickness="1"
-                        BorderBrush="{DynamicResource StrokeStrongBrush}">
-                    <ctrl:SymbolIcon Icon="plus" Width="{StaticResource IconSm}" Height="{StaticResource IconSm}" />
-                </Button>
-            </Grid>
+            <!-- Add colour: colour picker flyout + hex input + add button -->
+            <StackPanel Spacing="{StaticResource SpaceSm}">
+                <TextBlock Text="{l:Tr Editor_AddColour}" Classes="caption" Margin="2,0" />
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceSm}">
+
+                    <!-- Colour swatch button → opens picker flyout -->
+                    <Button Grid.Column="0" Padding="3"
+                            BorderBrush="{DynamicResource StrokeStrongBrush}" BorderThickness="1"
+                            CornerRadius="{StaticResource RadiusSmall}"
+                            ToolTip.Tip="{l:Tr Editor_PickColour}">
+                        <Border Width="28" Height="28" CornerRadius="3"
+                                Background="{Binding Palette.PickedBrush}" />
+                        <Button.Flyout>
+                            <Flyout Placement="Left">
+                                <StackPanel Spacing="{StaticResource SpaceMd}"
+                                            Margin="{StaticResource PadMd}" Width="268"
+                                            x:DataType="vm:EditorViewModel">
+                                    <ColorView Color="{Binding Palette.PickedColor, Mode=TwoWay}"
+                                               IsAlphaEnabled="False" />
+                                    <Button Classes="accent" HorizontalAlignment="Stretch"
+                                            Command="{Binding Palette.AddPickedColorCommand}"
+                                            Content="{l:Tr Editor_AddColour}" />
+                                </StackPanel>
+                            </Flyout>
+                        </Button.Flyout>
+                    </Button>
+
+                    <!-- Hex input -->
+                    <TextBox Grid.Column="1" Text="{Binding Palette.NewColorHex}" Watermark="#RRGGBB"
+                             Classes="mono" FontSize="{StaticResource FontSizeLabel}" />
+
+                    <!-- Add from hex -->
+                    <Button Grid.Column="2" Classes="icon" Command="{Binding Palette.AddColorCommand}"
+                            ToolTip.Tip="{l:Tr Editor_AddColour}" BorderThickness="1"
+                            BorderBrush="{DynamicResource StrokeStrongBrush}">
+                        <ctrl:SymbolIcon Icon="plus" Width="{StaticResource IconSm}" Height="{StaticResource IconSm}" />
+                    </Button>
+
+                </Grid>
+            </StackPanel>
+
         </StackPanel>
     </ScrollViewer>
 </UserControl>

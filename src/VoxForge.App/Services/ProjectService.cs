@@ -4,7 +4,6 @@ using VoxForge.Core.Voxels;
 
 namespace VoxForge.App.Services;
 
-/// <summary>Thrown when a <c>.vfx</c> file can't be read as a VoxForge project.</summary>
 public sealed class ProjectLoadException(string message, Exception? inner = null)
     : Exception(message, inner);
 
@@ -12,19 +11,13 @@ public interface IProjectService
 {
     string FileExtension { get; }
 
-    /// <summary>Creates an in-memory project (not yet written to disk).</summary>
     VoxelProject Create(string name, VoxelDimensions dimensions);
 
-    /// <summary>Writes the project (header + voxel scene) to <paramref name="filePath"/> and records the path on it.</summary>
     Task SaveAsync(VoxelProject project, ChunkMap map, string filePath);
 
     Task<VoxelProject> OpenAsync(string filePath);
 }
 
-/// <summary>
-/// Reads/writes the <c>.vfx</c> project file: a single JSON manifest carrying the header plus the
-/// voxel scene (the solid chunks, each as a palette + per-cell indices) so projects round-trip fully.
-/// </summary>
 public sealed class ProjectService : IProjectService
 {
     public string FileExtension => ".vfx";

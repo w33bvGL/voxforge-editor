@@ -5,12 +5,6 @@ using Avalonia.Media;
 
 namespace VoxForge.App.Controls;
 
-/// <summary>
-/// A small XYZ orientation indicator — the "space map" from MagicaVoxel. It projects the world axes
-/// through the viewport camera's yaw/pitch so you always know which way is up/forward. Purely a
-/// readout: it draws from <see cref="Yaw"/>/<see cref="Pitch"/> bound to the viewport and owns no
-/// camera itself, so it stays a thin, swappable overlay.
-/// </summary>
 public sealed class AxisGizmo : Control
 {
     public static readonly StyledProperty<double> YawProperty =
@@ -41,13 +35,11 @@ public sealed class AxisGizmo : Control
         var center = new Point(Bounds.Width / 2, Bounds.Height / 2);
         var radius = size / 2 - 11;
 
-        // View basis from yaw/pitch — must match OrbitCamera so the gizmo and scene agree.
         double cp = Math.Cos(Pitch), sp = Math.Sin(Pitch);
         var forward = (-cp * Math.Sin(Yaw), -sp, -cp * Math.Cos(Yaw));
         var right = Normalize(Cross(forward, (0, 1, 0)));
         var up = Normalize(Cross(right, forward));
 
-        // Six handles: a bright, labelled positive end and a dim, hollow negative stub per axis.
         (string Label, Color Color, (double, double, double) Dir, bool Positive)[] handles =
         [
             ("X", ColX, (1, 0, 0), true),
@@ -58,7 +50,6 @@ public sealed class AxisGizmo : Control
             ("", ColZ, (0, 0, -1), false),
         ];
 
-        // Painter's order: things pointing away from the camera draw first.
         foreach (var h in handles.OrderBy(a => -Dot(a.Dir, forward)))
         {
             var sx = Dot(h.Dir, right);

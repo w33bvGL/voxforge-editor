@@ -438,6 +438,30 @@
         <Setter Property="BorderThickness" Value="2" />
     </Style>
 
+    <!-- Main palette swatch grid — larger cells for comfortable colour picking. -->
+    <Style Selector="ListBox.swatches-lg">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="ListBox.swatches-lg ListBoxItem">
+        <Setter Property="Width" Value="{StaticResource SizeSwatchLg}" />
+        <Setter Property="Height" Value="{StaticResource SizeSwatchLg}" />
+        <Setter Property="Margin" Value="0,0,5,5" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="ListBox.swatches-lg ListBoxItem /template/ ContentPresenter">
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource StrokeStrongBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="ListBox.swatches-lg ListBoxItem:selected /template/ ContentPresenter">
+        <Setter Property="BorderBrush" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="BorderThickness" Value="2" />
+    </Style>
+
     <!-- Stacked rows with hover/selection (layers). -->
     <Style Selector="ListBox.rows">
         <Setter Property="Background" Value="Transparent" />

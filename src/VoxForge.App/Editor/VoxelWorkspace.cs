@@ -6,13 +6,6 @@ using VoxForge.Core.Voxels;
 
 namespace VoxForge.App.Editor;
 
-/// <summary>
-/// The editing brain that sits between the Core data model and the UI/viewport. It owns the
-/// <see cref="ChunkMap"/>, the <see cref="HistoryStack"/> and the active mesher, and exposes a small
-/// tool-facing API (ray → cell, stroke begin/paint/commit, box, flood fill, undo/redo). Keeping this
-/// here — not in the view-model or the GL control — means the same operations are reusable from the
-/// AI executor later and the UI layers stay thin.
-/// </summary>
 public sealed class VoxelWorkspace
 {
     private const float MaxRayDistance = 4096f;

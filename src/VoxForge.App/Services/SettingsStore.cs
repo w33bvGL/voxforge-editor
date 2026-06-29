@@ -7,13 +7,11 @@ public interface ISettingsStore
 {
     AppSettings Current { get; }
 
-    /// <summary>Raised after <see cref="Save"/> commits, so live screens can re-read settings.</summary>
     event EventHandler? Changed;
 
     void Save(AppSettings settings);
 }
 
-/// <summary>JSON-backed application settings. Loads once; a corrupt file falls back to defaults.</summary>
 public sealed class SettingsStore : ISettingsStore
 {
     private readonly string _path;
@@ -36,10 +34,7 @@ public sealed class SettingsStore : ISettingsStore
             using var stream = File.Create(_path);
             JsonSerializer.Serialize(stream, settings, AppJsonContext.Default.AppSettings);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            // Best-effort persistence.
-        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
 
         Changed?.Invoke(this, EventArgs.Empty);
     }

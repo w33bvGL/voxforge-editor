@@ -7,16 +7,11 @@ public interface IRecentProjectsStore
 {
     IReadOnlyList<RecentProject> Load();
 
-    /// <summary>Records a project as most-recently opened, de-duplicating by path.</summary>
     void Touch(VoxelProject project);
 
     void Remove(string filePath);
 }
 
-/// <summary>
-/// JSON-backed MRU list. Failures to read/write the cache are non-fatal: a missing or
-/// corrupt file just yields an empty list — the app must still open.
-/// </summary>
 public sealed class RecentProjectsStore : IRecentProjectsStore
 {
     private readonly string _path;
@@ -83,10 +78,7 @@ public sealed class RecentProjectsStore : IRecentProjectsStore
             using var stream = File.Create(_path);
             JsonSerializer.Serialize(stream, projects, AppJsonContext.Default.ListRecentProject);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            // Persisting the MRU list is best-effort; never surface it to the user.
-        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 
     private static bool PathEquals(string a, string b) =>

@@ -51,6 +51,7 @@
     <x:Double x:Key="SizeTabButtonHeight">40</x:Double>
     <x:Double x:Key="SizeControlHeight">34</x:Double>
     <x:Double x:Key="SizeSwatch">26</x:Double>
+    <x:Double x:Key="SizeSwatchLg">36</x:Double>
     <x:Double x:Key="SizeAvatar">38</x:Double>
 
     <x:Double x:Key="SizeRailWidth">56</x:Double>

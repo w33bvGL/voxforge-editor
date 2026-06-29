@@ -10,19 +10,17 @@ namespace VoxForge.App.ViewModels.Editor;
 public sealed class PaletteSwatch(Color color)
 {
     public Color Color { get; } = color;
-
     public IBrush Brush { get; } = new SolidColorBrush(color);
-
     public string Hex { get; } = $"#{color.R:X2}{color.G:X2}{color.B:X2}";
 }
 
-/// <summary>
-/// The material palette in the inspector. Ships a curated default ramp set (not a rainbow);
-/// the active swatch is what the paint/box tools write. New colours can be added by hex.
-/// </summary>
 public sealed class PaletteViewModel : ViewModelBase
 {
+    private const int MaxRecent = 10;
+
     private PaletteSwatch _selected;
+    private Color _pickedColor = Color.Parse("#FF7A2E");
+    private IBrush _pickedBrush = new SolidColorBrush(Color.Parse("#FF7A2E"));
     private string _newColorHex = "#FF7A2E";
 
     public PaletteViewModel()
@@ -31,11 +29,31 @@ public sealed class PaletteViewModel : ViewModelBase
             Swatches.Add(new PaletteSwatch(color));
 
         _selected = Swatches[0];
+
         AddColorCommand = new RelayCommand(AddColor, CanAddColor);
+        AddPickedColorCommand = new RelayCommand(AddPickedColor);
         SelectCommand = new RelayCommand<PaletteSwatch>(s => SelectedSwatch = s ?? SelectedSwatch);
+
+        RecentColors.CollectionChanged += (_, _) =>
+        {
+            OnPropertyChanged(nameof(HasRecentColors));
+            OnPropertyChanged(nameof(HasNoRecentColors));
+        };
+        ModelColors.CollectionChanged += (_, _) =>
+        {
+            OnPropertyChanged(nameof(HasModelColors));
+            OnPropertyChanged(nameof(HasNoModelColors));
+        };
     }
 
     public ObservableCollection<PaletteSwatch> Swatches { get; } = [];
+    public ObservableCollection<PaletteSwatch> RecentColors { get; } = [];
+    public ObservableCollection<PaletteSwatch> ModelColors { get; } = [];
+
+    public bool HasRecentColors => RecentColors.Count > 0;
+    public bool HasNoRecentColors => RecentColors.Count == 0;
+    public bool HasModelColors => ModelColors.Count > 0;
+    public bool HasNoModelColors => ModelColors.Count == 0;
 
     public PaletteSwatch SelectedSwatch
     {
@@ -46,13 +64,28 @@ public sealed class PaletteViewModel : ViewModelBase
             {
                 OnPropertyChanged(nameof(SelectedHex));
                 OnPropertyChanged(nameof(SelectedBrush));
+                PushRecent(value);
             }
         }
     }
 
     public string SelectedHex => _selected.Hex;
-
     public IBrush SelectedBrush => _selected.Brush;
+
+    public Color PickedColor
+    {
+        get => _pickedColor;
+        set
+        {
+            if (SetField(ref _pickedColor, value))
+            {
+                _pickedBrush = new SolidColorBrush(value);
+                OnPropertyChanged(nameof(PickedBrush));
+            }
+        }
+    }
+
+    public IBrush PickedBrush => _pickedBrush;
 
     public string NewColorHex
     {
@@ -65,19 +98,40 @@ public sealed class PaletteViewModel : ViewModelBase
     }
 
     public ICommand AddColorCommand { get; }
-
+    public ICommand AddPickedColorCommand { get; }
     public ICommand SelectCommand { get; }
 
     private bool CanAddColor() => TryParse(_newColorHex, out _);
 
     private void AddColor()
     {
-        if (!TryParse(_newColorHex, out var color))
-            return;
+        if (TryParse(_newColorHex, out var color))
+            AddAndSelect(color);
+    }
 
+    private void AddPickedColor() => AddAndSelect(_pickedColor);
+
+    private void AddAndSelect(Color color)
+    {
+        var existing = Swatches.FirstOrDefault(s => s.Color == color);
+        if (existing != null)
+        {
+            SelectedSwatch = existing;
+            return;
+        }
         var swatch = new PaletteSwatch(color);
         Swatches.Add(swatch);
         SelectedSwatch = swatch;
+    }
+
+    private void PushRecent(PaletteSwatch swatch)
+    {
+        var existing = RecentColors.FirstOrDefault(s => s.Color == swatch.Color);
+        if (existing != null)
+            RecentColors.Remove(existing);
+        RecentColors.Insert(0, swatch);
+        while (RecentColors.Count > MaxRecent)
+            RecentColors.RemoveAt(RecentColors.Count - 1);
     }
 
     private static bool TryParse(string? hex, out Color color)
@@ -101,27 +155,19 @@ public sealed class PaletteViewModel : ViewModelBase
         }
     }
 
-    /// <summary>
-    /// A curated default palette: neutral ramp + eight hues each in five values.
-    /// Generated rather than hand-listed so it reads as deliberate, not a stock swatch grid.
-    /// </summary>
     private static IEnumerable<Color> BuildDefaultPalette()
     {
-        // Neutral ramp (black → white) — 8 steps.
         for (var i = 0; i < 8; i++)
         {
             var v = (byte)(i * 255 / 7);
             yield return Color.FromRgb(v, v, v);
         }
 
-        // Hue wheel anchored on the brand orange, five values per hue.
         double[] hues = [22, 45, 90, 150, 200, 250, 290, 330];
         double[] values = [0.45, 0.6, 0.75, 0.9, 1.0];
         foreach (var hue in hues)
-        {
             foreach (var value in values)
                 yield return FromHsv(hue, 0.72, value);
-        }
     }
 
     private static Color FromHsv(double h, double s, double v)

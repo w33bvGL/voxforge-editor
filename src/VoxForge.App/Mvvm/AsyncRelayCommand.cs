@@ -50,7 +50,6 @@ public sealed class AsyncRelayCommand : ICommand
         CanExecuteChanged?.Invoke(this, EventArgs.Empty);
 }
 
-/// <summary>Strongly-typed async command; the parameter flows in from XAML.</summary>
 public sealed class AsyncRelayCommand<T> : ICommand
 {
     private readonly Func<T?, Task> _execute;

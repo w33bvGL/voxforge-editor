@@ -17,11 +17,6 @@ public interface IDialogService
     Task ShowErrorAsync(string title, string message);
 }
 
-/// <summary>
-/// Owns interaction with the platform window (modal dialogs, native file pickers).
-/// The active window is resolved lazily so the service can be constructed before the
-/// shell window exists.
-/// </summary>
 public sealed class DialogService(Func<Window?> ownerProvider, ISettingsStore settings) : IDialogService
 {
     private static readonly FilePickerFileType VoxForgeProject = new("VoxForge project")

@@ -1,9 +1,7 @@
 namespace VoxForge.App.Services;
 
-/// <summary>Resolves the per-user locations VoxForge writes to.</summary>
 public static class AppPaths
 {
-    /// <summary>e.g. <c>%APPDATA%/VoxForge</c> or <c>~/.config/VoxForge</c>.</summary>
     public static string DataDirectory { get; } = CreateDataDirectory();
 
     public static string RecentProjectsFile { get; } =

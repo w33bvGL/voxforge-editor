@@ -15,17 +15,6 @@ using VoxForge.Render;
 
 namespace VoxForge.App.Controls;
 
-/// <summary>
-/// The 3D editing surface. Hosts the Silk.NET <see cref="VoxelSceneRenderer"/> inside Avalonia's
-/// <see cref="OpenGlControlBase"/>, routes pointer input to either the orbit camera or the active
-/// tool, and bridges the threading boundary: voxel edits + meshing happen on the UI thread (so they
-/// never race the data model), and only the finished mesh upload + draw run on the GL render thread.
-/// </summary>
-/// <remarks>
-/// Implements <see cref="ICustomHitTest"/>: <see cref="OpenGlControlBase"/> presents its GL surface
-/// through the compositor and emits no hit-test geometry, so without this Avalonia's hit-tester never
-/// routes pointer events here — clicks, drags and hover would all silently no-op.
-/// </remarks>
 public sealed class ViewportControl : OpenGlControlBase, ICustomHitTest
 {
     public static readonly StyledProperty<VoxelWorkspace?> WorkspaceProperty =
@@ -65,8 +54,6 @@ public sealed class ViewportControl : OpenGlControlBase, ICustomHitTest
     private (int X, int Y, int Z)? _boxStart;
     private int _frameLog;
 
-    // ── Diagnostics ──────────────────────────────────────────────────────────────────────────
-    // OutputType is WinExe → no console on Windows, so also append to a file next to the exe.
     private static readonly string LogPath = Path.Combine(AppContext.BaseDirectory, "voxforge-gl.log");
     private static bool _logReset;
 
@@ -145,7 +132,6 @@ public sealed class ViewportControl : OpenGlControlBase, ICustomHitTest
 
     private void OnGeometryChanged()
     {
-        // UI thread: mesh the dirty chunks now (no race with edits), hand uploads to the GL thread.
         if (_attached is null)
             return;
         foreach (var pos in _attached.Map.DirtyChunks.ToArray())
@@ -163,8 +149,6 @@ public sealed class ViewportControl : OpenGlControlBase, ICustomHitTest
         _attached.Map.ClearDirty();
         RequestNextFrameRendering();
     }
-
-    // ── GL lifecycle ─────────────────────────────────────────────────────────────────────────
 
     protected override void OnOpenGlInit(GlInterface gl)
     {
@@ -221,8 +205,6 @@ public sealed class ViewportControl : OpenGlControlBase, ICustomHitTest
             if (_frameLog++ < 5) Log($"!! OnOpenGlRender FAILED: {ex.GetType().Name}: {ex.Message}\n{ex.StackTrace}");
         }
     }
-
-    // ── Input ────────────────────────────────────────────────────────────────────────────────
 
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
@@ -386,7 +368,6 @@ public sealed class ViewportControl : OpenGlControlBase, ICustomHitTest
 
     private Ray RayAt(Point p) => _camera.ScreenPointToRay((float)p.X, (float)p.Y, (float)Bounds.Width, (float)Bounds.Height);
 
-    /// <summary>The GL surface is hit-test-opaque across its whole extent (point is control-local).</summary>
     public bool HitTest(Point point) => new Rect(Bounds.Size).Contains(point);
 
     private void PublishCamera()
