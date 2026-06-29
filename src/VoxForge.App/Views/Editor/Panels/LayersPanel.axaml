@@ -11,79 +11,37 @@
              x:Class="VoxForge.App.Views.Editor.Panels.LayersPanel"
              x:DataType="vm:EditorViewModel">
 
-    <UserControl.Styles>
-        <Style Selector="ListBox.layers">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="BorderThickness" Value="0" />
-        </Style>
-        <Style Selector="ListBox.layers ListBoxItem">
-            <Setter Property="Padding" Value="8,7" />
-            <Setter Property="Margin" Value="0,0,0,4" />
-            <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}" />
-        </Style>
-        <Style Selector="ListBox.layers ListBoxItem /template/ ContentPresenter">
-            <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}" />
-            <Setter Property="BorderBrush" Value="Transparent" />
-            <Setter Property="BorderThickness" Value="1" />
-        </Style>
-        <Style Selector="ListBox.layers ListBoxItem:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="{DynamicResource SurfaceElevatedBrush}" />
-        </Style>
-        <Style Selector="ListBox.layers ListBoxItem:selected /template/ ContentPresenter">
-            <Setter Property="Background" Value="{DynamicResource SurfaceElevatedBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource StrokeStrongBrush}" />
-        </Style>
-        <Style Selector="ToggleButton.flat">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Padding" Value="5" />
-            <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}" />
-            <Setter Property="Cursor" Value="Hand" />
-        </Style>
-        <Style Selector="ToggleButton.flat ctrl|SymbolIcon">
-            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
-        </Style>
-        <Style Selector="ToggleButton.flat:checked ctrl|SymbolIcon">
-            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
-        </Style>
-        <Style Selector="ToggleButton.flat:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
-        </Style>
-    </UserControl.Styles>
-
-    <Grid Margin="16" RowDefinitions="Auto,*" RowSpacing="14">
+    <Grid Margin="{StaticResource PadPanel}" RowDefinitions="Auto,*" RowSpacing="{StaticResource SpaceXl}">
 
         <views:PanelHeader Grid.Row="0" Title="{l:Tr Editor_Layers}" Icon="layers">
             <views:PanelHeader.Action>
-                <StackPanel Orientation="Horizontal" Spacing="2">
+                <StackPanel Orientation="Horizontal" Spacing="{StaticResource SpaceXxs}">
                     <Button Classes="icon" Command="{Binding AddLayerCommand}"
                             ToolTip.Tip="{l:Tr Editor_AddLayer}" Padding="5">
-                        <ctrl:SymbolIcon Icon="plus" Width="15" Height="15" />
+                        <ctrl:SymbolIcon Icon="plus" Width="{StaticResource IconSm}" Height="{StaticResource IconSm}" />
                     </Button>
                     <Button Classes="icon" Command="{Binding RemoveLayerCommand}"
                             ToolTip.Tip="{l:Tr Editor_DeleteLayer}" Padding="5">
-                        <ctrl:SymbolIcon Icon="trash-2" Width="15" Height="15" />
+                        <ctrl:SymbolIcon Icon="trash-2" Width="{StaticResource IconSm}" Height="{StaticResource IconSm}" />
                     </Button>
                 </StackPanel>
             </views:PanelHeader.Action>
         </views:PanelHeader>
 
-        <ListBox Grid.Row="1" Classes="layers" ItemsSource="{Binding Layers}"
+        <ListBox Grid.Row="1" Classes="rows" ItemsSource="{Binding Layers}"
                  SelectedItem="{Binding SelectedLayer}">
             <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="editor:LayerViewModel">
                     <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
                         <ToggleButton Grid.Column="0" Classes="flat" IsChecked="{Binding IsVisible}"
                                       ToolTip.Tip="{l:Tr Editor_ToggleVisibility}">
-                            <ctrl:SymbolIcon Icon="eye" Width="16" Height="16" />
+                            <ctrl:SymbolIcon Icon="eye" Width="{StaticResource IconSm}" Height="{StaticResource IconSm}" />
                         </ToggleButton>
                         <TextBlock Grid.Column="1" Text="{Binding Name}" Margin="9,0" VerticalAlignment="Center"
-                                   FontSize="13" FontWeight="Medium"
-                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                                   Classes="field" />
                         <ToggleButton Grid.Column="2" Classes="flat" IsChecked="{Binding IsLocked}"
                                       ToolTip.Tip="{l:Tr Editor_LockLayer}">
-                            <ctrl:SymbolIcon Icon="lock" Width="15" Height="15" />
+                            <ctrl:SymbolIcon Icon="lock" Width="{StaticResource IconSm}" Height="{StaticResource IconSm}" />
                         </ToggleButton>
                     </Grid>
                 </DataTemplate>

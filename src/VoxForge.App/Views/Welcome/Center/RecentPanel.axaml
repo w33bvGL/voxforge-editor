@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:VoxForge.App.ViewModels.Welcome"
              xmlns:models="using:VoxForge.App.Models"
+             xmlns:center="using:VoxForge.App.Views.Welcome.Center"
              xmlns:ctrl="using:VoxForge.App.Controls"
              xmlns:l="using:VoxForge.App.Localization"
              mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="520"
@@ -12,10 +13,7 @@
 
     <Grid RowDefinitions="Auto,*">
 
-        <TextBlock Grid.Row="0"
-                   Text="{l:Tr Welcome_Recent}"
-                   Classes="overline"
-                   Margin="2,0,0,16" />
+        <TextBlock Grid.Row="0" Text="{l:Tr Welcome_Recent}" Classes="overline" Margin="2,0,0,16" />
 
         <ItemsControl Grid.Row="1" ItemsSource="{Binding Recent}" IsVisible="{Binding HasRecent}">
             <ItemsControl.ItemTemplate>
@@ -28,58 +26,39 @@
                             Background="{DynamicResource SurfacePanelBrush}"
                             BorderBrush="{DynamicResource StrokeBrush}"
                             BorderThickness="1"
-                            CornerRadius="{DynamicResource RadiusMedium}"
+                            CornerRadius="{StaticResource RadiusMedium}"
                             Command="{Binding $parent[ItemsControl].((vm:WelcomeViewModel)DataContext).OpenRecentCommand}"
                             CommandParameter="{Binding}">
 
                         <Grid ColumnDefinitions="Auto,*,Auto,Auto" VerticalAlignment="Center">
 
-                            <Border Grid.Column="0"
-                                    Width="38" Height="38"
-                                    CornerRadius="{DynamicResource RadiusSmall}"
-                                    Background="{DynamicResource AccentSoftBrush}"
-                                    BorderBrush="{DynamicResource AccentBrush}"
-                                    BorderThickness="1">
-                                <ctrl:SymbolIcon Icon="boxes" Width="19" Height="19" Foreground="{DynamicResource AccentBrush}" />
+                            <Border Grid.Column="0" Classes="icon-chip"
+                                    Width="{StaticResource SizeAvatar}" Height="{StaticResource SizeAvatar}"
+                                    BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1">
+                                <ctrl:SymbolIcon Icon="boxes" Width="{StaticResource IconLg}" Height="{StaticResource IconLg}" />
                             </Border>
 
-                            <StackPanel Grid.Column="1" Margin="13,0" VerticalAlignment="Center" Spacing="3">
-                                <TextBlock Text="{Binding Name}"
-                                           FontSize="13" FontWeight="SemiBold"
-                                           Foreground="{DynamicResource TextPrimaryBrush}" />
-                                <TextBlock Text="{Binding FilePath}"
-                                           Classes="caption"
-                                           Foreground="{DynamicResource TextMutedBrush}"
+                            <StackPanel Grid.Column="1" Margin="13,0" VerticalAlignment="Center" Spacing="{StaticResource SpaceXxs}">
+                                <TextBlock Text="{Binding Name}" Classes="field" />
+                                <TextBlock Text="{Binding FilePath}" Classes="caption"
                                            TextTrimming="CharacterEllipsis" />
                             </StackPanel>
 
-                            <StackPanel Grid.Column="2"
-                                        VerticalAlignment="Center"
-                                        HorizontalAlignment="Right"
-                                        Spacing="3"
-                                        Margin="0,0,12,0">
-                                <Border Background="{DynamicResource SurfaceElevatedBrush}"
-                                        BorderBrush="{DynamicResource StrokeBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="{DynamicResource RadiusSmall}"
-                                        Padding="7,3"
-                                        HorizontalAlignment="Right">
-                                    <TextBlock Text="{Binding DimensionsLabel}"
-                                               FontSize="11"
+                            <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right"
+                                        Spacing="{StaticResource SpaceXxs}" Margin="0,0,12,0">
+                                <Border Classes="badge" HorizontalAlignment="Right">
+                                    <TextBlock Text="{Binding DimensionsLabel}" FontSize="{StaticResource FontSizeCaption}"
                                                Foreground="{DynamicResource TextSecondaryBrush}" />
                                 </Border>
-                                <TextBlock Text="{Binding LastOpenedLabel}"
-                                           Classes="caption"
-                                           Foreground="{DynamicResource TextMutedBrush}"
-                                           HorizontalAlignment="Right" />
+                                <TextBlock Text="{Binding LastOpenedLabel}" Classes="caption" HorizontalAlignment="Right" />
                             </StackPanel>
 
-                            <!-- Remove -->
                             <Button Grid.Column="3" Classes="icon" VerticalAlignment="Center"
                                     ToolTip.Tip="{l:Tr Welcome_RemoveFromRecent}"
                                     Command="{Binding $parent[ItemsControl].((vm:WelcomeViewModel)DataContext).RemoveRecentCommand}"
                                     CommandParameter="{Binding}">
-                                <ctrl:SymbolIcon Icon="trash-2" Width="15" Height="15" Foreground="{DynamicResource DangerBrush}" />
+                                <ctrl:SymbolIcon Icon="trash-2" Width="{StaticResource IconSm}" Height="{StaticResource IconSm}"
+                                                 Foreground="{DynamicResource DangerBrush}" />
                             </Button>
 
                         </Grid>
@@ -88,84 +67,7 @@
             </ItemsControl.ItemTemplate>
         </ItemsControl>
 
-        <!-- Empty state -->
-        <Border Grid.Row="1"
-                IsVisible="{Binding !HasRecent}"
-                VerticalAlignment="Top"
-                Background="{DynamicResource SurfacePanelBrush}"
-                BorderBrush="{DynamicResource StrokeBrush}"
-                BorderThickness="1"
-                CornerRadius="{DynamicResource RadiusLarge}"
-                Padding="48,40">
-
-            <StackPanel HorizontalAlignment="Center" Spacing="0">
-
-                <!-- Voxel grid illustration (7×5 cells) -->
-                <UniformGrid Rows="5" Columns="7" HorizontalAlignment="Center" Margin="0,0,0,28">
-
-                    <!-- Row 1 — fade edges -->
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.18"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.30"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.50"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.45"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.50"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.30"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.18"/>
-
-                    <!-- Row 2 -->
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.30"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1" Opacity="0.90"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceHoverBrush}" Opacity="0.55"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.75"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceHoverBrush}" Opacity="0.55"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.65"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.30"/>
-
-                    <!-- Row 3 — center / most opaque -->
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.45"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceHoverBrush}" Opacity="0.70"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource IndigoSoftBrush}" BorderBrush="{DynamicResource IndigoBrush}" BorderThickness="1" Opacity="0.85"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource IndigoSoftBrush}" BorderBrush="{DynamicResource IndigoBrush}" BorderThickness="1" Opacity="0.65"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceHoverBrush}" Opacity="0.70"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.45"/>
-
-                    <!-- Row 4 -->
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.30"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.60"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1" Opacity="0.50"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceHoverBrush}" Opacity="0.80"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.60"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.55"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.30"/>
-
-                    <!-- Row 5 — fade edges -->
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.12"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.22"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.38"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.32"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.38"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.22"/>
-                    <Border Margin="2" Width="20" Height="20" CornerRadius="3" Background="{DynamicResource SurfaceElevatedBrush}" Opacity="0.12"/>
-
-                </UniformGrid>
-
-                <TextBlock Text="{l:Tr Welcome_NoRecentTitle}"
-                           FontSize="16"
-                           FontWeight="SemiBold"
-                           Foreground="{DynamicResource TextPrimaryBrush}"
-                           HorizontalAlignment="Center" />
-
-                <TextBlock Text="{l:Tr Welcome_NoRecentSub}"
-                           FontSize="{DynamicResource FontSizeBody}"
-                           Foreground="{DynamicResource TextSecondaryBrush}"
-                           HorizontalAlignment="Center"
-                           TextAlignment="Center"
-                           MaxWidth="340"
-                           Margin="0,8,0,0" />
-
-            </StackPanel>
-        </Border>
+        <center:RecentEmptyState Grid.Row="1" IsVisible="{Binding !HasRecent}" />
 
     </Grid>
 </UserControl>

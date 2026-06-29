@@ -5,16 +5,14 @@
              x:Class="VoxForge.App.Views.Settings.AiSection"
              x:DataType="vm:SettingsViewModel">
 
-    <StackPanel MaxWidth="920" HorizontalAlignment="Stretch" Spacing="6">
+    <StackPanel MaxWidth="920" HorizontalAlignment="Stretch" Spacing="{StaticResource SpaceSm}">
 
         <TextBlock Text="{l:Tr Settings_Ai}" Classes="h2" Margin="0,0,0,20" />
 
         <Border Classes="card" Padding="0">
-            <Grid ColumnDefinitions="*,Auto" Margin="24,18">
-                <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="3">
-                    <TextBlock Text="{l:Tr Settings_AiProvider}"
-                               FontSize="13" FontWeight="Medium"
-                               Foreground="{DynamicResource TextPrimaryBrush}" />
+            <Grid Classes="setting-row" ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="{StaticResource SpaceXxs}">
+                    <TextBlock Text="{l:Tr Settings_AiProvider}" Classes="field" />
                     <TextBlock Text="{l:Tr Settings_AiProviderSub}" Classes="caption" />
                 </StackPanel>
                 <ComboBox Grid.Column="1" MinWidth="240"
@@ -24,18 +22,16 @@
         </Border>
 
         <!-- Key + model for the chosen provider only; hidden while "None" is selected. -->
-        <StackPanel Spacing="6" IsVisible="{Binding IsProviderSelected}">
+        <StackPanel Spacing="{StaticResource SpaceSm}" IsVisible="{Binding IsProviderSelected}">
 
             <TextBlock Text="{l:Tr Settings_AiKeys}" Classes="h2" Margin="0,24,0,4" />
             <TextBlock Text="{l:Tr Settings_AiKeysSub}" Classes="caption" Margin="0,0,0,12" />
 
             <Border Classes="card" Padding="0">
-                <StackPanel Spacing="3">
-                    <Grid ColumnDefinitions="*,Auto" Margin="24,18">
-                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="3">
-                            <TextBlock Text="{l:Tr Settings_Model}"
-                                       FontSize="13" FontWeight="Medium"
-                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                <StackPanel>
+                    <Grid Classes="setting-row" ColumnDefinitions="*,Auto">
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="{StaticResource SpaceXxs}">
+                            <TextBlock Text="{l:Tr Settings_Model}" Classes="field" />
                             <TextBlock Text="{Binding AiProvider}" Classes="caption" />
                         </StackPanel>
                         <ComboBox Grid.Column="1" MinWidth="300"
@@ -43,12 +39,10 @@
                                   SelectedItem="{Binding CurrentModel, Mode=TwoWay}" />
                     </Grid>
 
-                    <Border Height="1" Background="{DynamicResource StrokeBrush}" />
+                    <Border Classes="divider" />
 
-                    <StackPanel Margin="24,18" Spacing="8">
-                        <TextBlock Text="{l:Tr Settings_ApiKey}"
-                                   FontSize="13" FontWeight="Medium"
-                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <StackPanel Margin="{StaticResource PadRow}" Spacing="{StaticResource SpaceMd}">
+                        <TextBlock Text="{l:Tr Settings_ApiKey}" Classes="field" />
                         <TextBox Watermark="{l:Tr Settings_ApiKey}" PasswordChar="●"
                                  Text="{Binding CurrentApiKey, Mode=TwoWay}" />
                     </StackPanel>

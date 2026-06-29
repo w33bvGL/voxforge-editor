@@ -8,8 +8,8 @@
 
     <UserControl.Styles>
         <Style Selector="TextBlock.metric">
-            <Setter Property="FontSize" Value="11" />
-            <Setter Property="FontFamily" Value="monospace" />
+            <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}" />
+            <Setter Property="FontFamily" Value="Cascadia Code, Consolas, monospace" />
             <Setter Property="FontWeight" Value="Medium" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
@@ -23,21 +23,20 @@
         </Style>
     </UserControl.Styles>
 
-    <Border Background="{DynamicResource SurfacePanelBrush}"
-            BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,1,0,0">
+    <Border Classes="panel" BorderThickness="0,1,0,0">
         <Grid ColumnDefinitions="*,Auto,*" Margin="14,0">
 
             <!-- Active tool + hint -->
-            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                <ctrl:SymbolIcon Icon="{Binding SelectedTool.IconKey}" Width="13" Height="13"
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="{StaticResource SpaceMd}" VerticalAlignment="Center">
+                <ctrl:SymbolIcon Icon="{Binding SelectedTool.IconKey}" Width="{StaticResource IconXs}" Height="{StaticResource IconXs}"
                                  Foreground="{DynamicResource AccentBrush}" />
-                <TextBlock Text="{Binding ToolName}" FontSize="11" FontWeight="SemiBold"
+                <TextBlock Text="{Binding ToolName}" FontSize="{StaticResource FontSizeCaption}" FontWeight="SemiBold"
                            VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                 <TextBlock Text="{Binding ToolHint}" Classes="caption" VerticalAlignment="Center" />
             </StackPanel>
 
             <!-- Cursor + voxels -->
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{StaticResource SpaceSm}" VerticalAlignment="Center">
                 <TextBlock Text="{l:Tr Editor_Cursor}" Classes="caption" VerticalAlignment="Center" />
                 <TextBlock Text="{Binding HoverText}" Classes="metric" />
                 <Border Classes="dot" />
@@ -47,7 +46,7 @@
             </StackPanel>
 
             <!-- Render stats -->
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="7"
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="{StaticResource SpaceSm}"
                         HorizontalAlignment="Right" VerticalAlignment="Center">
                 <TextBlock Text="{Binding TriangleCount}" Classes="metric" />
                 <TextBlock Text="tris" Classes="caption" VerticalAlignment="Center" />

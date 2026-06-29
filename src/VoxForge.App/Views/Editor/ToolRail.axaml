@@ -6,47 +6,13 @@
              x:Class="VoxForge.App.Views.Editor.ToolRail"
              x:DataType="vm:EditorViewModel">
 
-    <UserControl.Styles>
-        <Style Selector="ListBox.rail">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Padding" Value="8" />
-            <Setter Property="BorderThickness" Value="0" />
-        </Style>
-        <Style Selector="ListBox.rail ListBoxItem">
-            <Setter Property="Width" Value="40" />
-            <Setter Property="Height" Value="40" />
-            <Setter Property="Margin" Value="0,0,0,4" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}" />
-            <Setter Property="HorizontalContentAlignment" Value="Center" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-            <Setter Property="Cursor" Value="Hand" />
-        </Style>
-        <Style Selector="ListBox.rail ListBoxItem /template/ ContentPresenter">
-            <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}" />
-        </Style>
-        <Style Selector="ListBox.rail ListBoxItem:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
-        </Style>
-        <Style Selector="ListBox.rail ListBoxItem:selected /template/ ContentPresenter">
-            <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
-        </Style>
-        <Style Selector="ListBox.rail ListBoxItem ctrl|SymbolIcon">
-            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
-        </Style>
-        <Style Selector="ListBox.rail ListBoxItem:selected ctrl|SymbolIcon">
-            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
-        </Style>
-    </UserControl.Styles>
-
-    <Border Background="{DynamicResource SurfacePanelBrush}"
-            BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,0,1,0">
+    <Border Classes="panel" BorderThickness="0,0,1,0">
         <ListBox Classes="rail" VerticalAlignment="Top"
                  ItemsSource="{Binding Tools}" SelectedItem="{Binding SelectedTool}">
             <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="editor:EditorTool">
-                    <ctrl:SymbolIcon Width="22" Height="22" Icon="{Binding IconKey}"
-                                     ToolTip.Tip="{Binding Tooltip}" />
+                    <ctrl:SymbolIcon Width="{StaticResource IconXl}" Height="{StaticResource IconXl}"
+                                     Icon="{Binding IconKey}" ToolTip.Tip="{Binding Tooltip}" />
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>

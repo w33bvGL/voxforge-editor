@@ -27,13 +27,11 @@
 
             <Border Classes="overlay" HorizontalAlignment="Left" VerticalAlignment="Top"
                     Margin="14" Padding="11,7" IsHitTestVisible="False">
-                <StackPanel Orientation="Horizontal" Spacing="9">
-                    <Border Width="22" Height="22" CornerRadius="{StaticResource RadiusSmall}"
-                            Background="{DynamicResource AccentSoftBrush}">
-                        <ctrl:SymbolIcon Icon="{Binding SelectedTool.IconKey}" Width="14" Height="14"
-                                         Foreground="{DynamicResource AccentBrush}" />
+                <StackPanel Orientation="Horizontal" Spacing="{StaticResource SpaceMd}">
+                    <Border Classes="icon-chip" Width="22" Height="22">
+                        <ctrl:SymbolIcon Icon="{Binding SelectedTool.IconKey}" Width="14" Height="14" />
                     </Border>
-                    <TextBlock Text="{Binding ToolName}" FontSize="12" FontWeight="SemiBold"
+                    <TextBlock Text="{Binding ToolName}" FontSize="{StaticResource FontSizeLabel}" FontWeight="SemiBold"
                                VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
                 </StackPanel>
             </Border>
@@ -46,16 +44,16 @@
                                 Yaw="{Binding #Viewport.CameraYaw}"
                                 Pitch="{Binding #Viewport.CameraPitch}" />
                 <Border Classes="overlay" Padding="10,8">
-                    <StackPanel Spacing="5">
-                        <StackPanel Orientation="Horizontal" Spacing="7">
+                    <StackPanel Spacing="{StaticResource SpaceXs}">
+                        <StackPanel Orientation="Horizontal" Spacing="{StaticResource SpaceSm}">
                             <ctrl:SymbolIcon Icon="move" Width="12" Height="12"
                                              Foreground="{DynamicResource AccentBrush}" />
-                            <TextBlock Text="{Binding HoverText}" FontSize="11" FontFamily="monospace"
+                            <TextBlock Text="{Binding HoverText}" Classes="mono" FontSize="{StaticResource FontSizeCaption}"
                                        FontWeight="Medium" VerticalAlignment="Center"
                                        Foreground="{DynamicResource TextPrimaryBrush}" />
                         </StackPanel>
-                        <Border Height="1" Background="{DynamicResource StrokeBrush}" />
-                        <TextBlock Text="{Binding DimensionsLabel}" FontSize="10" FontFamily="monospace"
+                        <Border Classes="divider" />
+                        <TextBlock Text="{Binding DimensionsLabel}" Classes="mono" FontSize="10"
                                    Foreground="{DynamicResource TextMutedBrush}" />
                     </StackPanel>
                 </Border>

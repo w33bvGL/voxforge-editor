@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:ctrl="using:VoxForge.App.Controls"
+             xmlns:l="using:VoxForge.App.Localization"
+             x:Class="VoxForge.App.Views.NewProject.DimensionFields"
+             x:DataType="vm:NewProjectViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.axis-x">
+            <Setter Property="VerticalAlignment" Value="Bottom" />
+            <Setter Property="Margin" Value="8,0,8,8" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <StackPanel Spacing="{StaticResource SpaceSm}">
+
+        <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Grid.Column="0" Text="{l:Tr NewProject_Size}" Classes="overline" VerticalAlignment="Center" />
+            <ToggleButton Grid.Column="1" IsChecked="{Binding LinkAxes}" Classes="ghost"
+                          Padding="8,4" ToolTip.Tip="{l:Tr NewProject_LinkTooltip}">
+                <StackPanel Orientation="Horizontal" Spacing="{StaticResource SpaceSm}">
+                    <ctrl:SymbolIcon Icon="bone" Width="14" Height="14" />
+                    <TextBlock Text="{l:Tr NewProject_Link}" FontSize="{StaticResource FontSizeLabel}" VerticalAlignment="Center" />
+                </StackPanel>
+            </ToggleButton>
+        </Grid>
+
+        <Grid ColumnDefinitions="*,Auto,*,Auto,*">
+            <StackPanel Grid.Column="0" Spacing="{StaticResource SpaceXs}">
+                <TextBlock Text="{l:Tr NewProject_Width}" Classes="caption" />
+                <TextBox Text="{Binding Width}" />
+            </StackPanel>
+            <TextBlock Grid.Column="1" Text="×" Classes="axis-x" />
+            <StackPanel Grid.Column="2" Spacing="{StaticResource SpaceXs}">
+                <TextBlock Text="{l:Tr NewProject_Height}" Classes="caption" />
+                <TextBox Text="{Binding Height}" />
+            </StackPanel>
+            <TextBlock Grid.Column="3" Text="×" Classes="axis-x" />
+            <StackPanel Grid.Column="4" Spacing="{StaticResource SpaceXs}">
+                <TextBlock Text="{l:Tr NewProject_Depth}" Classes="caption" />
+                <TextBox Text="{Binding Depth}" />
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Text="{Binding VolumeLabel}" Classes="caption" />
+    </StackPanel>
+</UserControl>

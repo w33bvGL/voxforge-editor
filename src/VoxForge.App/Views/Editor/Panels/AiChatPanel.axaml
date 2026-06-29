@@ -32,7 +32,7 @@
         </Style>
         <Style Selector="Border.bubble TextBlock">
             <Setter Property="TextWrapping" Value="Wrap" />
-            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontSize" Value="{StaticResource FontSizeLabel}" />
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         </Style>
         <Style Selector="Border.bubble.error TextBlock">
@@ -40,13 +40,11 @@
         </Style>
     </UserControl.Styles>
 
-    <Grid RowDefinitions="Auto,*,Auto" Margin="16" RowSpacing="14">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="{StaticResource PadPanel}" RowSpacing="{StaticResource SpaceXl}">
 
         <views:PanelHeader Grid.Row="0" Title="{l:Tr Editor_AiTitle}" Icon="sparkles">
             <views:PanelHeader.Action>
-                <Border Background="{DynamicResource SurfaceElevatedBrush}"
-                        BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1"
-                        CornerRadius="{StaticResource RadiusSmall}" Padding="7,3">
+                <Border Classes="badge">
                     <TextBlock Text="{Binding AiProviderName}" FontSize="10" FontWeight="Medium"
                                Foreground="{DynamicResource TextSecondaryBrush}" />
                 </Border>
@@ -55,24 +53,19 @@
 
         <!-- Conversation -->
         <ScrollViewer Grid.Row="1">
-            <StackPanel Spacing="10">
+            <StackPanel Spacing="{StaticResource SpaceMd}">
                 <!-- Intro hint shown until the first message -->
-                <Border CornerRadius="{StaticResource RadiusMedium}" Padding="12"
-                        Background="{DynamicResource IndigoSoftBrush}"
-                        HorizontalAlignment="Stretch"
-                        IsVisible="{Binding !HasChat}">
-                    <StackPanel Orientation="Horizontal" Spacing="11">
-                        <ctrl:SymbolIcon Icon="sparkles" Width="16" Height="16"
-                                         Foreground="{DynamicResource IndigoBrush}" VerticalAlignment="Top" />
-                        <TextBlock Text="{l:Tr Editor_AiHint}" TextWrapping="Wrap" FontSize="12"
-                                   Foreground="{DynamicResource TextSecondaryBrush}" MaxWidth="220" />
+                <Border Classes="hint" HorizontalAlignment="Stretch" IsVisible="{Binding !HasChat}">
+                    <StackPanel Orientation="Horizontal" Spacing="{StaticResource SpaceLg}">
+                        <ctrl:SymbolIcon Icon="sparkles" Width="{StaticResource IconSm}" Height="{StaticResource IconSm}" />
+                        <TextBlock Text="{l:Tr Editor_AiHint}" />
                     </StackPanel>
                 </Border>
 
                 <ItemsControl ItemsSource="{Binding ChatMessages}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <StackPanel Spacing="10" />
+                            <StackPanel Spacing="{StaticResource SpaceMd}" />
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
@@ -94,8 +87,8 @@
         </ScrollViewer>
 
         <!-- Composer -->
-        <Border Grid.Row="2" Classes="card" Padding="6">
-            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+        <Border Grid.Row="2" Classes="card" Padding="{StaticResource PadSm}">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSm}">
                 <TextBox x:Name="Composer" Grid.Column="0"
                          Text="{Binding ChatInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                          Watermark="{l:Tr Editor_AiPlaceholder}" BorderThickness="0"
@@ -105,7 +98,7 @@
                 <Button Grid.Column="1" Classes="accent" Padding="9"
                         Command="{Binding SendChatCommand}"
                         ToolTip.Tip="{l:Tr Editor_Send}">
-                    <ctrl:SymbolIcon Icon="arrow-up" Width="15" Height="15" Foreground="#1A1206" />
+                    <ctrl:SymbolIcon Icon="arrow-up" Width="{StaticResource IconSm}" Height="{StaticResource IconSm}" Foreground="#1A1206" />
                 </Button>
             </Grid>
         </Border>

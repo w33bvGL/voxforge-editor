@@ -12,22 +12,22 @@
 
     <!-- Design only: skeleton + timeline scaffolding. Logic arrives in Phase 3. -->
     <ScrollViewer>
-        <StackPanel Margin="16" Spacing="16">
+        <StackPanel Margin="{StaticResource PadPanel}" Spacing="{StaticResource SpaceXl}">
 
             <views:PanelHeader Title="{l:Tr Editor_Skeleton}" Icon="bone">
                 <views:PanelHeader.Action>
                     <Button Classes="icon" ToolTip.Tip="{l:Tr Editor_AddBone}" Padding="5" IsEnabled="False">
-                        <ctrl:SymbolIcon Icon="plus" Width="15" Height="15" />
+                        <ctrl:SymbolIcon Icon="plus" Width="{StaticResource IconSm}" Height="{StaticResource IconSm}" />
                     </Button>
                 </views:PanelHeader.Action>
             </views:PanelHeader>
 
             <Border Classes="card" Padding="14" MinHeight="120">
-                <StackPanel Spacing="10" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel Spacing="{StaticResource SpaceMd}" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <Border Width="46" Height="46" CornerRadius="{StaticResource RadiusMedium}"
                             Background="{DynamicResource SurfaceElevatedBrush}"
                             HorizontalAlignment="Center">
-                        <ctrl:SymbolIcon Icon="bone" Width="22" Height="22"
+                        <ctrl:SymbolIcon Icon="bone" Width="{StaticResource IconXl}" Height="{StaticResource IconXl}"
                                          Foreground="{DynamicResource TextMutedBrush}" />
                     </Border>
                     <TextBlock Text="{l:Tr Editor_Skeleton}" Classes="caption" HorizontalAlignment="Center" />
@@ -35,7 +35,7 @@
             </Border>
 
             <!-- Timeline -->
-            <StackPanel Spacing="9">
+            <StackPanel Spacing="{StaticResource SpaceMd}">
                 <TextBlock Text="{l:Tr Editor_Timeline}" Classes="caption" Margin="2,0" />
                 <Border Classes="card" Padding="11">
                     <Grid>
@@ -60,12 +60,10 @@
                 </Border>
             </StackPanel>
 
-            <Border CornerRadius="{StaticResource RadiusMedium}" Background="{DynamicResource IndigoSoftBrush}" Padding="13">
-                <StackPanel Orientation="Horizontal" Spacing="11">
-                    <ctrl:SymbolIcon Icon="info" Width="16" Height="16"
-                                     Foreground="{DynamicResource IndigoBrush}" VerticalAlignment="Top" />
-                    <TextBlock Text="{l:Tr Editor_AnimationHint}" TextWrapping="Wrap" FontSize="12"
-                               Foreground="{DynamicResource TextSecondaryBrush}" MaxWidth="220" />
+            <Border Classes="hint">
+                <StackPanel Orientation="Horizontal" Spacing="{StaticResource SpaceLg}">
+                    <ctrl:SymbolIcon Icon="info" Width="{StaticResource IconSm}" Height="{StaticResource IconSm}" />
+                    <TextBlock Text="{l:Tr Editor_AnimationHint}" />
                 </StackPanel>
             </Border>
         </StackPanel>

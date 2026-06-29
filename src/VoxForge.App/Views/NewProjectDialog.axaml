@@ -3,8 +3,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="using:VoxForge.App.ViewModels"
-        xmlns:models="using:VoxForge.App.Models"
-        xmlns:ctrl="using:VoxForge.App.Controls"
+        xmlns:np="using:VoxForge.App.Views.NewProject"
         xmlns:l="using:VoxForge.App.Localization"
         mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="600"
         x:Class="VoxForge.App.Views.NewProjectDialog"
@@ -15,107 +14,21 @@
         WindowStartupLocation="CenterOwner"
         Background="{DynamicResource SurfaceBaseBrush}">
 
-    <Window.Styles>
-        <Style Selector="ListBox.presets">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="BorderThickness" Value="0" />
-        </Style>
-        <Style Selector="ListBox.presets ListBoxItem">
-            <Setter Property="Margin" Value="0,0,8,0" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="CornerRadius" Value="8" />
-        </Style>
-        <Style Selector="ListBox.presets ListBoxItem /template/ ContentPresenter">
-            <Setter Property="CornerRadius" Value="8" />
-            <Setter Property="Background" Value="Transparent" />
-        </Style>
-        <Style Selector="ListBox.presets ListBoxItem:pointerover Border">
-            <Setter Property="BorderBrush" Value="{DynamicResource StrokeStrongBrush}" />
-        </Style>
-        <Style Selector="ListBox.presets ListBoxItem:selected Border">
-            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-            <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
-        </Style>
-        <Style Selector="ListBox.presets ListBoxItem:selected ctrl|SymbolIcon">
-            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
-        </Style>
-    </Window.Styles>
-
-    <StackPanel Margin="24" Spacing="18">
+    <StackPanel Margin="{StaticResource Pad3Xl}" Spacing="{StaticResource SpaceXl}">
 
         <TextBlock Text="{l:Tr NewProject_Title}" Classes="h1" FontSize="22" />
 
         <!-- Name -->
-        <StackPanel Spacing="7">
+        <StackPanel Spacing="{StaticResource SpaceSm}">
             <TextBlock Text="{l:Tr NewProject_Name}" Classes="overline" />
             <TextBox Text="{Binding Name}" Watermark="Untitled" FontSize="14" />
         </StackPanel>
 
-        <!-- Presets -->
-        <StackPanel Spacing="7">
-            <TextBlock Text="{l:Tr NewProject_Preset}" Classes="overline" />
-            <ListBox Classes="presets" ItemsSource="{Binding Templates}"
-                     SelectedItem="{Binding SelectedTemplate}">
-                <ListBox.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <WrapPanel />
-                    </ItemsPanelTemplate>
-                </ListBox.ItemsPanel>
-                <ListBox.ItemTemplate>
-                    <DataTemplate x:DataType="models:ProjectTemplate">
-                        <Border Width="92" Height="78" CornerRadius="8" Padding="10"
-                                Background="{DynamicResource SurfacePanelBrush}"
-                                BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1">
-                            <Grid RowDefinitions="Auto,*,Auto">
-                                <ctrl:SymbolIcon Grid.Row="0" Icon="boxes"
-                                                 Width="18" Height="18" HorizontalAlignment="Left"
-                                                 Foreground="{DynamicResource TextSecondaryBrush}" />
-                                <TextBlock Grid.Row="2" Text="{Binding Name}" FontWeight="SemiBold"
-                                           FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" />
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
-            <TextBlock Text="{Binding SelectedTemplate.Description}" Classes="caption" />
-        </StackPanel>
+        <np:PresetGallery />
 
-        <!-- Size -->
-        <StackPanel Spacing="7">
-            <Grid ColumnDefinitions="*,Auto">
-                <TextBlock Grid.Column="0" Text="{l:Tr NewProject_Size}" Classes="overline" VerticalAlignment="Center" />
-                <ToggleButton Grid.Column="1" IsChecked="{Binding LinkAxes}" Classes="ghost"
-                              Padding="8,4" ToolTip.Tip="{l:Tr NewProject_LinkTooltip}">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <ctrl:SymbolIcon Icon="bone" Width="14" Height="14" />
-                        <TextBlock Text="{l:Tr NewProject_Link}" FontSize="12" VerticalAlignment="Center" />
-                    </StackPanel>
-                </ToggleButton>
-            </Grid>
-            <Grid ColumnDefinitions="*,Auto,*,Auto,*">
-                <StackPanel Grid.Column="0" Spacing="4">
-                    <TextBlock Text="{l:Tr NewProject_Width}" Classes="caption" />
-                    <TextBox Text="{Binding Width}" />
-                </StackPanel>
-                <TextBlock Grid.Column="1" Text="×" VerticalAlignment="Bottom" Margin="8,0,8,8"
-                           Foreground="{DynamicResource TextMutedBrush}" />
-                <StackPanel Grid.Column="2" Spacing="4">
-                    <TextBlock Text="{l:Tr NewProject_Height}" Classes="caption" />
-                    <TextBox Text="{Binding Height}" />
-                </StackPanel>
-                <TextBlock Grid.Column="3" Text="×" VerticalAlignment="Bottom" Margin="8,0,8,8"
-                           Foreground="{DynamicResource TextMutedBrush}" />
-                <StackPanel Grid.Column="4" Spacing="4">
-                    <TextBlock Text="{l:Tr NewProject_Depth}" Classes="caption" />
-                    <TextBox Text="{Binding Depth}" />
-                </StackPanel>
-            </Grid>
-            <TextBlock Text="{Binding VolumeLabel}" Classes="caption" />
-        </StackPanel>
+        <np:DimensionFields />
 
-        <Border Height="1" Background="{DynamicResource StrokeBrush}" Margin="0,2" />
+        <Border Classes="divider" Margin="0,2" />
 
         <!-- Footer -->
         <Grid ColumnDefinitions="*,Auto,Auto">

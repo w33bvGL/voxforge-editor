@@ -8,7 +8,12 @@
              x:DataType="vm:WelcomeViewModel"
              Background="{DynamicResource AppBackdropBrush}">
 
-    <Grid ColumnDefinitions="300,*,56">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="{StaticResource SidebarTrack}" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="{StaticResource RailTrack}" />
+        </Grid.ColumnDefinitions>
 
         <left:StartPanel Grid.Column="0"
                          Background="{DynamicResource SurfacePanelBrush}" />

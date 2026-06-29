@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:center="using:VoxForge.App.Views.Welcome.Center"
+             xmlns:l="using:VoxForge.App.Localization"
+             x:Class="VoxForge.App.Views.Welcome.Center.RecentEmptyState">
+
+    <Border VerticalAlignment="Top"
+            Background="{DynamicResource SurfacePanelBrush}"
+            BorderBrush="{DynamicResource StrokeBrush}"
+            BorderThickness="1"
+            CornerRadius="{StaticResource RadiusLarge}"
+            Padding="48,40">
+
+        <StackPanel HorizontalAlignment="Center" Spacing="0">
+
+            <center:VoxelGridArt Margin="0,0,0,28" />
+
+            <TextBlock Text="{l:Tr Welcome_NoRecentTitle}"
+                       Classes="h2" FontSize="{StaticResource FontSizeSubtitle}"
+                       HorizontalAlignment="Center" />
+
+            <TextBlock Text="{l:Tr Welcome_NoRecentSub}"
+                       FontSize="{StaticResource FontSizeBody}"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       MaxWidth="340"
+                       Margin="0,8,0,0" />
+        </StackPanel>
+    </Border>
+</UserControl>

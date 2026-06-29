@@ -5,11 +5,11 @@
              x:Class="VoxForge.App.Views.Editor.PanelHeader"
              x:DataType="views:PanelHeader" x:CompileBindings="False">
 
-    <StackPanel Spacing="12">
+    <StackPanel Spacing="{StaticResource SpaceLg}">
         <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
             <ctrl:SymbolIcon Grid.Column="0"
                              Icon="{Binding Icon, RelativeSource={RelativeSource AncestorType=views:PanelHeader}}"
-                             Width="15" Height="15"
+                             Width="{StaticResource IconSm}" Height="{StaticResource IconSm}"
                              Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
             <TextBlock Grid.Column="1"
                        Text="{Binding Title, RelativeSource={RelativeSource AncestorType=views:PanelHeader}}"
@@ -18,6 +18,6 @@
                               Content="{Binding Action, RelativeSource={RelativeSource AncestorType=views:PanelHeader}}"
                               VerticalAlignment="Center" />
         </Grid>
-        <Border Height="1" Background="{DynamicResource StrokeBrush}" />
+        <Border Classes="divider" />
     </StackPanel>
 </UserControl>

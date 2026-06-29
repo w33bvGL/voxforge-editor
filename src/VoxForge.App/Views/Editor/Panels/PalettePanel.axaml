@@ -11,52 +11,27 @@
              x:Class="VoxForge.App.Views.Editor.Panels.PalettePanel"
              x:DataType="vm:EditorViewModel">
 
-    <UserControl.Styles>
-        <Style Selector="ListBox.swatches">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="BorderThickness" Value="0" />
-        </Style>
-        <Style Selector="ListBox.swatches ListBoxItem">
-            <Setter Property="Width" Value="26" />
-            <Setter Property="Height" Value="26" />
-            <Setter Property="Margin" Value="0,0,6,6" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}" />
-            <Setter Property="Cursor" Value="Hand" />
-        </Style>
-        <Style Selector="ListBox.swatches ListBoxItem /template/ ContentPresenter">
-            <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource StrokeStrongBrush}" />
-            <Setter Property="BorderThickness" Value="1" />
-        </Style>
-        <Style Selector="ListBox.swatches ListBoxItem:selected /template/ ContentPresenter">
-            <Setter Property="BorderBrush" Value="{DynamicResource TextPrimaryBrush}" />
-            <Setter Property="BorderThickness" Value="2" />
-        </Style>
-    </UserControl.Styles>
-
     <ScrollViewer>
-        <StackPanel Margin="16" Spacing="16">
+        <StackPanel Margin="{StaticResource PadPanel}" Spacing="{StaticResource SpaceXl}">
 
             <views:PanelHeader Title="{l:Tr Editor_Palette}" Icon="palette" />
 
             <!-- Active swatch preview -->
-            <Border Classes="card" Padding="13">
-                <Grid ColumnDefinitions="44,*" ColumnSpacing="13">
+            <Border Classes="card" Padding="{StaticResource PadCard}">
+                <Grid ColumnDefinitions="44,*" ColumnSpacing="{StaticResource SpaceLg}">
                     <Border Grid.Column="0" Width="44" Height="44" CornerRadius="{StaticResource RadiusMedium}"
                             Background="{Binding Palette.SelectedBrush}"
                             BorderBrush="{DynamicResource StrokeStrongBrush}" BorderThickness="1" />
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
-                        <TextBlock Text="{Binding Palette.SelectedHex}" FontWeight="SemiBold" FontSize="15"
-                                   FontFamily="monospace" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="{StaticResource SpaceXxs}">
+                        <TextBlock Text="{Binding Palette.SelectedHex}" Classes="mono" FontWeight="SemiBold"
+                                   FontSize="{StaticResource FontSizeSubtitle}" Foreground="{DynamicResource TextPrimaryBrush}" />
                         <TextBlock Text="{l:Tr Editor_Material}" Classes="caption" />
                     </StackPanel>
                 </Grid>
             </Border>
 
             <!-- Material kind (visual for now; wires to VoxelType.Material in a later phase) -->
-            <StackPanel Spacing="7">
+            <StackPanel Spacing="{StaticResource SpaceSm}">
                 <TextBlock Text="{l:Tr Editor_Material}" Classes="caption" Margin="2,0" />
                 <ComboBox HorizontalAlignment="Stretch" SelectedIndex="0">
                     <ComboBoxItem Content="{l:Tr Editor_MatSolid}" />
@@ -66,7 +41,7 @@
             </StackPanel>
 
             <!-- Swatch grid -->
-            <StackPanel Spacing="9">
+            <StackPanel Spacing="{StaticResource SpaceMd}">
                 <TextBlock Text="{l:Tr Editor_Swatches}" Classes="caption" Margin="2,0" />
                 <ListBox Classes="swatches" ItemsSource="{Binding Palette.Swatches}"
                          SelectedItem="{Binding Palette.SelectedSwatch}">
@@ -84,13 +59,13 @@
             </StackPanel>
 
             <!-- Add colour -->
-            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMd}">
                 <TextBox Grid.Column="0" Text="{Binding Palette.NewColorHex}" Watermark="#RRGGBB"
-                         FontSize="12" FontFamily="monospace" />
+                         Classes="mono" FontSize="{StaticResource FontSizeLabel}" />
                 <Button Grid.Column="1" Classes="icon" Command="{Binding Palette.AddColorCommand}"
                         ToolTip.Tip="{l:Tr Editor_AddColour}" BorderThickness="1"
                         BorderBrush="{DynamicResource StrokeStrongBrush}">
-                    <ctrl:SymbolIcon Icon="plus" Width="16" Height="16" />
+                    <ctrl:SymbolIcon Icon="plus" Width="{StaticResource IconSm}" Height="{StaticResource IconSm}" />
                 </Button>
             </Grid>
         </StackPanel>

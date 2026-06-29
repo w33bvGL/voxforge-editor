@@ -9,11 +9,21 @@
              x:DataType="vm:EditorViewModel"
              Background="{DynamicResource AppBackdropBrush}">
 
-    <Grid RowDefinitions="48,*,26">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="{StaticResource TopBarTrack}" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="{StaticResource StatusBarTrack}" />
+        </Grid.RowDefinitions>
 
         <editor:EditorTopBar Grid.Row="0" />
 
-        <Grid Grid.Row="1" ColumnDefinitions="56,*,308">
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="{StaticResource RailTrack}" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="{StaticResource InspectorTrack}" />
+            </Grid.ColumnDefinitions>
             <editor:ToolRail Grid.Column="0" />
             <editor:ViewportHost Grid.Column="1" />
             <editor:InspectorDock Grid.Column="2" />

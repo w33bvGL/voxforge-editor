@@ -5,10 +5,9 @@
              x:Class="VoxForge.App.Views.Welcome.RightBar.SettingsBar"
              x:DataType="vm:WelcomeViewModel">
 
-    <Border Background="{Binding $parent[UserControl].Background}"
-            BorderBrush="{DynamicResource StrokeBrush}"
+    <Border Classes="panel" Background="{Binding $parent[UserControl].Background}"
             BorderThickness="1,0,0,0"
-            Width="56">
+            Width="{StaticResource SizeRailWidth}">
 
         <Grid RowDefinitions="*,Auto">
 
@@ -16,17 +15,15 @@
             <StackPanel Grid.Row="0"
                         VerticalAlignment="Center"
                         HorizontalAlignment="Center"
-                        Spacing="4">
+                        Spacing="{StaticResource SpaceXs}">
 
-                <Button Classes="icon"
-                        ToolTip.Tip="Changelog">
-                    <ctrl:SymbolIcon Icon="bell" Width="19" Height="19"
+                <Button Classes="icon" ToolTip.Tip="Changelog">
+                    <ctrl:SymbolIcon Icon="bell" Width="{StaticResource IconLg}" Height="{StaticResource IconLg}"
                                      Foreground="{DynamicResource TextMutedBrush}" />
                 </Button>
 
-                <Button Classes="icon"
-                        ToolTip.Tip="Help &amp; Docs">
-                    <ctrl:SymbolIcon Icon="circle-help" Width="19" Height="19"
+                <Button Classes="icon" ToolTip.Tip="Help &amp; Docs">
+                    <ctrl:SymbolIcon Icon="circle-help" Width="{StaticResource IconLg}" Height="{StaticResource IconLg}"
                                      Foreground="{DynamicResource TextMutedBrush}" />
                 </Button>
 
@@ -35,19 +32,15 @@
             <!-- Bottom: settings -->
             <StackPanel Grid.Row="1"
                         HorizontalAlignment="Center"
-                        Spacing="4"
+                        Spacing="{StaticResource SpaceXs}"
                         Margin="0,0,0,20">
 
-                <Border Height="1"
-                        Width="28"
-                        Background="{DynamicResource StrokeBrush}"
-                        HorizontalAlignment="Center"
-                        Margin="0,0,0,4" />
+                <Border Classes="divider" Width="28"
+                        HorizontalAlignment="Center" Margin="0,0,0,4" />
 
-                <Button Classes="icon"
-                        ToolTip.Tip="Settings"
+                <Button Classes="icon" ToolTip.Tip="Settings"
                         Command="{Binding OpenSettingsCommand}">
-                    <ctrl:SymbolIcon Icon="settings" Width="19" Height="19"
+                    <ctrl:SymbolIcon Icon="settings" Width="{StaticResource IconLg}" Height="{StaticResource IconLg}"
                                      Foreground="{DynamicResource TextSecondaryBrush}" />
                 </Button>
 

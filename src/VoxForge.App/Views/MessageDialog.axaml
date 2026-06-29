@@ -13,10 +13,10 @@
         WindowStartupLocation="CenterOwner"
         Background="{DynamicResource SurfaceBaseBrush}">
 
-    <StackPanel Margin="24" Spacing="16">
+    <StackPanel Margin="{StaticResource Pad3Xl}" Spacing="{StaticResource SpaceXl}">
         <TextBlock Text="{Binding Title}" Classes="h2" />
         <TextBlock Text="{Binding Message}" Foreground="{DynamicResource TextSecondaryBrush}"
-                   TextWrapping="Wrap" FontSize="13" LineHeight="20" />
+                   TextWrapping="Wrap" FontSize="{StaticResource FontSizeBody}" LineHeight="20" />
         <Button Classes="accent" Content="{l:Tr Common_OK}" IsDefault="True" IsCancel="True"
                 HorizontalAlignment="Right" Click="OnOk" />
     </StackPanel>

@@ -11,6 +11,7 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://VoxForge.App/Themes/Sizes.axaml" />
                 <ResourceInclude Source="avares://VoxForge.App/Themes/Colors.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>

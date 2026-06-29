@@ -1,0 +1,90 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        VoxForge design tokens — single source of truth for every size in the app.
+        Use these instead of magic numbers so spacing/sizing stays even everywhere.
+
+          • Space*  → Spacing / RowSpacing / ColumnSpacing (double)
+          • Pad*    → Padding / Margin (Thickness)
+          • Icon*   → SymbolIcon Width/Height (double)
+          • Font*   → FontSize (double)
+          • Radius* → CornerRadius
+          • Size*   → fixed control dimensions (double)
+          • *Track  → grid track widths (GridLength)
+    -->
+
+    <!-- ===== Spacing scale (4px rhythm) ===== -->
+    <x:Double x:Key="SpaceXxs">2</x:Double>
+    <x:Double x:Key="SpaceXs">4</x:Double>
+    <x:Double x:Key="SpaceSm">6</x:Double>
+    <x:Double x:Key="SpaceMd">8</x:Double>
+    <x:Double x:Key="SpaceLg">12</x:Double>
+    <x:Double x:Key="SpaceXl">16</x:Double>
+    <x:Double x:Key="Space2Xl">20</x:Double>
+    <x:Double x:Key="Space3Xl">24</x:Double>
+    <x:Double x:Key="Space4Xl">32</x:Double>
+    <x:Double x:Key="Space5Xl">48</x:Double>
+
+    <!-- ===== Padding / margin presets (Thickness) ===== -->
+    <Thickness x:Key="PadXs">4</Thickness>
+    <Thickness x:Key="PadSm">6</Thickness>
+    <Thickness x:Key="PadMd">8</Thickness>
+    <Thickness x:Key="PadLg">12</Thickness>
+    <Thickness x:Key="PadXl">16</Thickness>
+    <Thickness x:Key="Pad2Xl">20</Thickness>
+    <Thickness x:Key="Pad3Xl">24</Thickness>
+    <Thickness x:Key="PadCard">13</Thickness>
+    <Thickness x:Key="PadPanel">16</Thickness>
+    <Thickness x:Key="PadButton">14,8</Thickness>
+    <Thickness x:Key="PadInput">10,8</Thickness>
+    <Thickness x:Key="PadRow">20,16</Thickness>
+    <Thickness x:Key="PadBadge">7,3</Thickness>
+
+    <!-- ===== Icon sizes ===== -->
+    <x:Double x:Key="IconXs">13</x:Double>
+    <x:Double x:Key="IconSm">15</x:Double>
+    <x:Double x:Key="IconMd">17</x:Double>
+    <x:Double x:Key="IconLg">20</x:Double>
+    <x:Double x:Key="IconXl">22</x:Double>
+
+    <!-- ===== Font sizes ===== -->
+    <x:Double x:Key="FontSizeOverline">11</x:Double>
+    <x:Double x:Key="FontSizeCaption">11</x:Double>
+    <x:Double x:Key="FontSizeLabel">12</x:Double>
+    <x:Double x:Key="FontSizeBody">13</x:Double>
+    <x:Double x:Key="FontSizeSubtitle">15</x:Double>
+    <x:Double x:Key="FontSizeTitle">20</x:Double>
+    <x:Double x:Key="FontSizeDisplay">28</x:Double>
+
+    <!-- ===== Corner radii ===== -->
+    <CornerRadius x:Key="RadiusSmall">5</CornerRadius>
+    <CornerRadius x:Key="RadiusMedium">8</CornerRadius>
+    <CornerRadius x:Key="RadiusLarge">12</CornerRadius>
+    <CornerRadius x:Key="RadiusPill">999</CornerRadius>
+
+    <!-- ===== Fixed control dimensions ===== -->
+    <x:Double x:Key="SizeIconButton">34</x:Double>
+    <x:Double x:Key="SizeToolButton">40</x:Double>
+    <x:Double x:Key="SizeTabButtonWidth">44</x:Double>
+    <x:Double x:Key="SizeTabButtonHeight">40</x:Double>
+    <x:Double x:Key="SizeControlHeight">34</x:Double>
+    <x:Double x:Key="SizeSwatch">26</x:Double>
+    <x:Double x:Key="SizeAvatar">38</x:Double>
+
+    <!-- ===== Layout shell dimensions ===== -->
+    <x:Double x:Key="SizeRailWidth">56</x:Double>
+    <x:Double x:Key="SizeSidebarWidth">300</x:Double>
+    <x:Double x:Key="SizeInspectorWidth">308</x:Double>
+    <x:Double x:Key="SizeTopBarHeight">48</x:Double>
+    <x:Double x:Key="SizeStatusBarHeight">26</x:Double>
+    <x:Double x:Key="SizeHeaderHeight">52</x:Double>
+
+    <GridLength x:Key="RailTrack">56</GridLength>
+    <GridLength x:Key="SidebarTrack">300</GridLength>
+    <GridLength x:Key="InspectorTrack">308</GridLength>
+    <GridLength x:Key="TopBarTrack">48</GridLength>
+    <GridLength x:Key="StatusBarTrack">26</GridLength>
+    <GridLength x:Key="HeaderTrack">52</GridLength>
+
+</ResourceDictionary>

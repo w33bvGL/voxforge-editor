@@ -7,39 +7,12 @@
              x:Class="VoxForge.App.Views.Editor.InspectorDock"
              x:DataType="vm:EditorViewModel">
 
-    <UserControl.Styles>
-        <Style Selector="ToggleButton.tab-icon">
-            <Setter Property="Width" Value="44" />
-            <Setter Property="Height" Value="40" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="Margin" Value="0,0,0,4" />
-            <Setter Property="HorizontalContentAlignment" Value="Center" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-            <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}" />
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Cursor" Value="Hand" />
-        </Style>
-        <Style Selector="ToggleButton.tab-icon /template/ ContentPresenter">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}" />
-        </Style>
-        <Style Selector="ToggleButton.tab-icon:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
-        </Style>
-        <Style Selector="ToggleButton.tab-icon:checked /template/ ContentPresenter">
-            <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
-        </Style>
-        <Style Selector="ToggleButton.tab-icon ctrl|SymbolIcon">
-            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
-        </Style>
-        <Style Selector="ToggleButton.tab-icon:checked ctrl|SymbolIcon">
-            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
-        </Style>
-    </UserControl.Styles>
-
-    <Border Background="{DynamicResource SurfacePanelBrush}"
-            BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1,0,0,0">
-        <Grid ColumnDefinitions="*,56">
+    <Border Classes="panel" BorderThickness="1,0,0,0">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="{StaticResource RailTrack}" />
+            </Grid.ColumnDefinitions>
 
             <!-- Panel content -->
             <Grid Grid.Column="0">
@@ -50,34 +23,25 @@
                 <panels:AiChatPanel x:Name="AiContent" IsVisible="False" />
             </Grid>
 
-            <!-- Icon strip -->
-            <Border Grid.Column="1"
-                    Background="{Binding $parent[UserControl].Background}"
-                    BorderBrush="{DynamicResource StrokeBrush}"
-                    BorderThickness="1,0,0,0">
-                <StackPanel VerticalAlignment="Top"
-                            HorizontalAlignment="Center"
-                            Margin="0,8,0,0"
-                            Spacing="0">
-                    <ToggleButton x:Name="BtnPalette" Classes="tab-icon" IsChecked="True"
+            <!-- Tab strip -->
+            <Border Grid.Column="1" Classes="panel" BorderThickness="1,0,0,0">
+                <StackPanel VerticalAlignment="Top" HorizontalAlignment="Center"
+                            Margin="0,8,0,0" Spacing="0">
+                    <ToggleButton x:Name="BtnPalette" Classes="tab" IsChecked="True"
                                   ToolTip.Tip="{l:Tr Editor_TabPalette}">
-                        <ctrl:SymbolIcon Icon="palette" Width="20" Height="20" />
+                        <ctrl:SymbolIcon Icon="palette" Width="{StaticResource IconLg}" Height="{StaticResource IconLg}" />
                     </ToggleButton>
-                    <ToggleButton x:Name="BtnLayers" Classes="tab-icon"
-                                  ToolTip.Tip="{l:Tr Editor_TabLayers}">
-                        <ctrl:SymbolIcon Icon="layers" Width="20" Height="20" />
+                    <ToggleButton x:Name="BtnLayers" Classes="tab" ToolTip.Tip="{l:Tr Editor_TabLayers}">
+                        <ctrl:SymbolIcon Icon="layers" Width="{StaticResource IconLg}" Height="{StaticResource IconLg}" />
                     </ToggleButton>
-                    <ToggleButton x:Name="BtnAnimation" Classes="tab-icon"
-                                  ToolTip.Tip="{l:Tr Editor_TabAnimation}">
-                        <ctrl:SymbolIcon Icon="bone" Width="20" Height="20" />
+                    <ToggleButton x:Name="BtnAnimation" Classes="tab" ToolTip.Tip="{l:Tr Editor_TabAnimation}">
+                        <ctrl:SymbolIcon Icon="bone" Width="{StaticResource IconLg}" Height="{StaticResource IconLg}" />
                     </ToggleButton>
-                    <ToggleButton x:Name="BtnAi" Classes="tab-icon"
-                                  ToolTip.Tip="{l:Tr Editor_TabAi}">
-                        <ctrl:SymbolIcon Icon="sparkles" Width="20" Height="20" />
+                    <ToggleButton x:Name="BtnAi" Classes="tab" ToolTip.Tip="{l:Tr Editor_TabAi}">
+                        <ctrl:SymbolIcon Icon="sparkles" Width="{StaticResource IconLg}" Height="{StaticResource IconLg}" />
                     </ToggleButton>
-                    <ToggleButton x:Name="BtnStats" Classes="tab-icon"
-                                  ToolTip.Tip="{l:Tr Editor_TabStats}">
-                        <ctrl:SymbolIcon Icon="boxes" Width="20" Height="20" />
+                    <ToggleButton x:Name="BtnStats" Classes="tab" ToolTip.Tip="{l:Tr Editor_TabStats}">
+                        <ctrl:SymbolIcon Icon="boxes" Width="{StaticResource IconLg}" Height="{StaticResource IconLg}" />
                     </ToggleButton>
                 </StackPanel>
             </Border>

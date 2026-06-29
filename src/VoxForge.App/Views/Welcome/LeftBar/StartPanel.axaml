@@ -6,8 +6,7 @@
              x:Class="VoxForge.App.Views.Welcome.LeftBar.StartPanel"
              x:DataType="vm:WelcomeViewModel">
 
-    <Border Background="{Binding $parent[UserControl].Background}"
-            BorderBrush="{DynamicResource StrokeBrush}"
+    <Border Classes="panel" Background="{Binding $parent[UserControl].Background}"
             BorderThickness="0,0,1,0">
 
         <Grid RowDefinitions="Auto,*,Auto" Margin="28,36,28,0">
@@ -24,19 +23,19 @@
                            Margin="0,16,0,5" />
 
                 <TextBlock Text="{l:Tr Welcome_Tagline}"
-                           FontSize="11"
+                           FontSize="{StaticResource FontSizeCaption}"
                            Foreground="{DynamicResource TextMutedBrush}"
                            HorizontalAlignment="Center" />
             </StackPanel>
 
-            <StackPanel Grid.Row="1" VerticalAlignment="Top" Spacing="8" Margin="0,28,0,0">
+            <StackPanel Grid.Row="1" VerticalAlignment="Top" Spacing="{StaticResource SpaceMd}" Margin="0,28,0,0">
 
                 <Button Classes="accent"
                         HorizontalAlignment="Stretch"
                         Padding="14,12"
                         Command="{Binding NewProjectCommand}">
                     <Grid ColumnDefinitions="Auto,*,Auto">
-                        <ctrl:SymbolIcon Grid.Column="0" Icon="plus" Width="17" Height="17" Foreground="#1A1206" />
+                        <ctrl:SymbolIcon Grid.Column="0" Icon="plus" Width="{StaticResource IconMd}" Height="{StaticResource IconMd}" Foreground="#1A1206" />
                         <StackPanel Grid.Column="1" Margin="11,0,0,0" VerticalAlignment="Center" Spacing="1">
                             <TextBlock Text="{l:Tr Welcome_NewProject}"
                                        FontWeight="SemiBold" FontSize="13" Foreground="#1A1206" />
@@ -58,7 +57,7 @@
                         Padding="14,12"
                         Command="{Binding OpenProjectCommand}">
                     <Grid ColumnDefinitions="Auto,*,Auto">
-                        <ctrl:SymbolIcon Grid.Column="0" Icon="folder" Width="17" Height="17" />
+                        <ctrl:SymbolIcon Grid.Column="0" Icon="folder" Width="{StaticResource IconMd}" Height="{StaticResource IconMd}" />
                         <StackPanel Grid.Column="1" Margin="11,0,0,0" VerticalAlignment="Center" Spacing="1">
                             <TextBlock Text="{l:Tr Welcome_OpenProject}"
                                        FontWeight="SemiBold" FontSize="13"
@@ -67,23 +66,16 @@
                                        FontSize="10"
                                        Foreground="{DynamicResource TextMutedBrush}" />
                         </StackPanel>
-                        <Border Grid.Column="2"
-                                Background="{DynamicResource SurfaceHoverBrush}"
-                                CornerRadius="3"
-                                Padding="6,2"
-                                VerticalAlignment="Center">
-                            <TextBlock Text="Ctrl O" FontSize="10"
-                                       Foreground="{DynamicResource TextMutedBrush}"
-                                       FontFamily="Cascadia Code, Consolas, monospace" />
+                        <Border Grid.Column="2" Classes="kbd">
+                            <TextBlock Text="Ctrl O" />
                         </Border>
                     </Grid>
                 </Button>
 
             </StackPanel>
 
-            <StackPanel Grid.Row="2" HorizontalAlignment="Center" Spacing="3" Margin="0,0,0,24">
-                <Border Height="1" Background="{DynamicResource StrokeBrush}"
-                        HorizontalAlignment="Stretch" Margin="-28,0,-28,12" />
+            <StackPanel Grid.Row="2" HorizontalAlignment="Center" Spacing="{StaticResource SpaceXxs}" Margin="0,0,0,24">
+                <Border Classes="divider" HorizontalAlignment="Stretch" Margin="-28,0,-28,12" />
                 <TextBlock Text="{Binding Version}" Classes="caption" HorizontalAlignment="Center" />
                 <TextBlock Text="{Binding Backend}" Classes="caption" HorizontalAlignment="Center" />
             </StackPanel>

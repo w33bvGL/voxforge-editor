@@ -1,0 +1,65 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:models="using:VoxForge.App.Models"
+             xmlns:ctrl="using:VoxForge.App.Controls"
+             xmlns:l="using:VoxForge.App.Localization"
+             x:Class="VoxForge.App.Views.NewProject.PresetGallery"
+             x:DataType="vm:NewProjectViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="ListBox.presets">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="ListBox.presets ListBoxItem">
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="CornerRadius" Value="{StaticResource RadiusMedium}" />
+        </Style>
+        <Style Selector="ListBox.presets ListBoxItem /template/ ContentPresenter">
+            <Setter Property="CornerRadius" Value="{StaticResource RadiusMedium}" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="ListBox.presets ListBoxItem:pointerover Border">
+            <Setter Property="BorderBrush" Value="{DynamicResource StrokeStrongBrush}" />
+        </Style>
+        <Style Selector="ListBox.presets ListBoxItem:selected Border">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+        </Style>
+        <Style Selector="ListBox.presets ListBoxItem:selected ctrl|SymbolIcon">
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <StackPanel Spacing="{StaticResource SpaceSm}">
+        <TextBlock Text="{l:Tr NewProject_Preset}" Classes="overline" />
+        <ListBox Classes="presets" ItemsSource="{Binding Templates}"
+                 SelectedItem="{Binding SelectedTemplate}">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel />
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="models:ProjectTemplate">
+                    <Border Width="92" Height="78" CornerRadius="{StaticResource RadiusMedium}" Padding="10"
+                            Background="{DynamicResource SurfacePanelBrush}"
+                            BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1">
+                        <Grid RowDefinitions="Auto,*,Auto">
+                            <ctrl:SymbolIcon Grid.Row="0" Icon="boxes"
+                                             Width="{StaticResource IconMd}" Height="{StaticResource IconMd}" HorizontalAlignment="Left"
+                                             Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Grid.Row="2" Text="{Binding Name}" FontWeight="SemiBold"
+                                       FontSize="{StaticResource FontSizeLabel}" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Text="{Binding SelectedTemplate.Description}" Classes="caption" />
+    </StackPanel>
+</UserControl>

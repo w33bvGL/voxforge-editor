@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VoxForge.App.Views.Welcome.Center.VoxelGridArt">
+
+    <!-- Decorative 7×5 voxel field used in the empty-recent state. -->
+    <UserControl.Styles>
+        <Style Selector="Border.cell">
+            <Setter Property="Width" Value="20" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="Margin" Value="2" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceElevatedBrush}" />
+        </Style>
+        <Style Selector="Border.accent">
+            <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Border.indigo">
+            <Setter Property="Background" Value="{DynamicResource IndigoSoftBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource IndigoBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Border.hover">
+            <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <UniformGrid Rows="5" Columns="7" HorizontalAlignment="Center">
+        <!-- Row 1 -->
+        <Border Classes="cell" Opacity="0.18" />
+        <Border Classes="cell" Opacity="0.30" />
+        <Border Classes="cell" Opacity="0.50" />
+        <Border Classes="cell" Opacity="0.45" />
+        <Border Classes="cell" Opacity="0.50" />
+        <Border Classes="cell" Opacity="0.30" />
+        <Border Classes="cell" Opacity="0.18" />
+        <!-- Row 2 -->
+        <Border Classes="cell" Opacity="0.30" />
+        <Border Classes="cell accent" Opacity="0.90" />
+        <Border Classes="cell hover" Opacity="0.55" />
+        <Border Classes="cell" Opacity="0.75" />
+        <Border Classes="cell hover" Opacity="0.55" />
+        <Border Classes="cell" Opacity="0.65" />
+        <Border Classes="cell" Opacity="0.30" />
+        <!-- Row 3 — centre -->
+        <Border Classes="cell" Opacity="0.45" />
+        <Border Classes="cell hover" Opacity="0.70" />
+        <Border Classes="cell indigo" Opacity="0.85" />
+        <Border Classes="cell accent" />
+        <Border Classes="cell indigo" Opacity="0.65" />
+        <Border Classes="cell hover" Opacity="0.70" />
+        <Border Classes="cell" Opacity="0.45" />
+        <!-- Row 4 -->
+        <Border Classes="cell" Opacity="0.30" />
+        <Border Classes="cell" Opacity="0.60" />
+        <Border Classes="cell accent" Opacity="0.50" />
+        <Border Classes="cell hover" Opacity="0.80" />
+        <Border Classes="cell" Opacity="0.60" />
+        <Border Classes="cell" Opacity="0.55" />
+        <Border Classes="cell" Opacity="0.30" />
+        <!-- Row 5 -->
+        <Border Classes="cell" Opacity="0.12" />
+        <Border Classes="cell" Opacity="0.22" />
+        <Border Classes="cell" Opacity="0.38" />
+        <Border Classes="cell" Opacity="0.32" />
+        <Border Classes="cell" Opacity="0.38" />
+        <Border Classes="cell" Opacity="0.22" />
+        <Border Classes="cell" Opacity="0.12" />
+    </UniformGrid>
+</UserControl>
