@@ -7,7 +7,7 @@
              xmlns:l="using:VoxForge.App.Localization"
              xmlns:sections="using:VoxForge.App.Views.Settings"
              mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="820"
-             x:Class="VoxForge.App.Views.SettingsView"
+             x:Class="VoxForge.App.Views.Settings.SettingsView"
              x:DataType="vm:SettingsViewModel"
              Background="{DynamicResource AppBackdropBrush}">
 
