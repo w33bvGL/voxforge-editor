@@ -3,7 +3,7 @@
 
   <h1>VoxForge</h1>
 
-  <p>Voxel editor with AI-powered mesh optimization and animation — built for gamedev</p>
+  <p>Voxel editor with an AI agent for modeling, optimization, and animation</p>
 
   [![CI](https://github.com/w33bvGL/voxforge-editor/actions/workflows/ci.yml/badge.svg)](https://github.com/w33bvGL/voxforge-editor/actions/workflows/ci.yml)
   [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
@@ -13,15 +13,15 @@
 
 ---
 
-VoxForge is a voxel editor designed for game developers. Model with voxels, let AI generate and optimize meshes for production, then animate directly in the editor — without jumping between MagicaVoxel, Blender, and your game engine.
+VoxForge is a voxel editor with a built-in AI agent. Describe what you need — the agent models it, optimizes the mesh, and sets up animations. Everything in one tool instead of juggling MagicaVoxel and Blender.
 
 ## Features
 
-- **AI model generation** — describe what you need, AI builds the voxel model. Supports Claude, OpenAI, Gemini, Grok, OpenRouter
-- **AI mesh optimization** — automatically reduces polygon count and cleans topology for game-ready assets
-- **Animation** — create and preview animations without leaving the editor
+- **AI agent** — drives the full workflow: modeling, iterating, optimizing, animating. Supports Claude, OpenAI, Gemini, Grok, OpenRouter
+- **Voxel mesh optimization** — AI reduces polygon count and cleans topology automatically
+- **Animation** — create and preview animations inside the editor
 - **Real-time 3D viewport** — OpenGL 4.6, orbit camera, greedy meshing at ~74µs/chunk
-- **glTF export** — export optimized meshes with materials and animations, ready to drop into any engine
+- **glTF export** — meshes with materials and animations, ready to drop into any engine
 - **Cross-platform** — Windows, Linux, macOS
 
 ## Tech stack
