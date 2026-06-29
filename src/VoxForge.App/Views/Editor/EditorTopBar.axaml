@@ -1,13 +1,12 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:vm="using:VoxForge.App.ViewModels.Editor"
              xmlns:ctrl="using:VoxForge.App.Controls"
              xmlns:l="using:VoxForge.App.Localization"
              x:Class="VoxForge.App.Views.Editor.EditorTopBar"
              x:DataType="vm:EditorViewModel">
 
     <UserControl.Styles>
-        <!-- Segmented cluster of icon buttons -->
         <Style Selector="Border.segment">
             <Setter Property="Background" Value="{DynamicResource SurfaceBaseBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource StrokeBrush}" />
@@ -25,13 +24,11 @@
             BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,0,0,1">
         <Grid ColumnDefinitions="Auto,Auto,*,Auto" Margin="10,0">
 
-            <!-- Home -->
             <Button Grid.Column="0" Classes="icon" Command="{Binding HomeCommand}"
                     ToolTip.Tip="{l:Tr Editor_BackToStart}" VerticalAlignment="Center">
                 <ctrl:SymbolIcon Icon="house" Width="18" Height="18" />
             </Button>
 
-            <!-- Document identity -->
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="11"
                         VerticalAlignment="Center" Margin="6,0,0,0">
                 <Border Width="1" Height="22" Background="{DynamicResource StrokeBrush}" />

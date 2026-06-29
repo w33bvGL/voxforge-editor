@@ -7,7 +7,6 @@
              x:DataType="vm:EditorViewModel">
 
     <UserControl.Styles>
-        <!-- Translucent glass overlay shared by the floating viewport widgets -->
         <Style Selector="Border.overlay">
             <Setter Property="Background" Value="{DynamicResource SurfacePanelBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource StrokeBrush}" />
@@ -26,7 +25,6 @@
                                   ShowGrid="{Binding ShowGrid}"
                                   ShowAxes="{Binding ShowAxes}" />
 
-            <!-- Floating active-tool chip (top-left) -->
             <Border Classes="overlay" HorizontalAlignment="Left" VerticalAlignment="Top"
                     Margin="14" Padding="11,7" IsHitTestVisible="False">
                 <StackPanel Orientation="Horizontal" Spacing="9">
@@ -40,7 +38,6 @@
                 </StackPanel>
             </Border>
 
-            <!-- Orientation gizmo + coordinate HUD — corner driven by settings -->
             <StackPanel HorizontalAlignment="{Binding GizmoHAlignment}"
                         VerticalAlignment="{Binding GizmoVAlignment}"
                         IsVisible="{Binding ShowGizmo}"

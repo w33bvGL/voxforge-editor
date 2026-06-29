@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:vm="using:VoxForge.App.ViewModels.Editor"
              xmlns:ctrl="using:VoxForge.App.Controls"
              xmlns:panels="using:VoxForge.App.Views.Editor.Panels"
              xmlns:l="using:VoxForge.App.Localization"
@@ -8,7 +8,6 @@
              x:DataType="vm:EditorViewModel">
 
     <UserControl.Styles>
-        <!-- Vertical icon tab strip mirroring the tool rail -->
         <Style Selector="TabControl.inspector">
             <Setter Property="Padding" Value="0" />
         </Style>
