@@ -5,8 +5,9 @@ using VoxForge.App.Localization;
 using VoxForge.App.Models;
 using VoxForge.App.Mvvm;
 using VoxForge.App.Services;
+using VoxForge.App.ViewModels;
 
-namespace VoxForge.App.ViewModels;
+namespace VoxForge.App.ViewModels.Settings;
 
 public sealed class SettingsViewModel : ViewModelBase
 {

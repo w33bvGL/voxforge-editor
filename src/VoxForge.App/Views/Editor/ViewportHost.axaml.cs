@@ -2,7 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using VoxForge.App.Controls;
-using VoxForge.App.ViewModels;
+using VoxForge.App.ViewModels.Editor;
 
 namespace VoxForge.App.Views.Editor;
 

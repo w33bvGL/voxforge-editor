@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace VoxForge.App.Views;
+namespace VoxForge.App.Views.Editor;
 
 /// <summary>
 /// Thin shell for the editor screen: a top bar, the tool rail / viewport / inspector workspace, and a

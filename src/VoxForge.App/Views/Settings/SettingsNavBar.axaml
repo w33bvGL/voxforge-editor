@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:VoxForge.App.ViewModels"
+             xmlns:vm="using:VoxForge.App.ViewModels.Settings"
              xmlns:ctrl="using:VoxForge.App.Controls"
              xmlns:l="using:VoxForge.App.Localization"
              x:Class="VoxForge.App.Views.Settings.SettingsNavBar"

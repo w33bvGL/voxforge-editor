@@ -1,5 +1,7 @@
 using VoxForge.App.Models;
 using VoxForge.App.ViewModels;
+using VoxForge.App.ViewModels.Editor;
+using VoxForge.App.ViewModels.Settings;
 using VoxForge.App.ViewModels.Welcome;
 
 namespace VoxForge.App.Services;

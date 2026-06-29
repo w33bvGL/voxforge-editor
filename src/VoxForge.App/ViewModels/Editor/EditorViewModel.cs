@@ -10,11 +10,11 @@ using VoxForge.App.Localization;
 using VoxForge.App.Models;
 using VoxForge.App.Mvvm;
 using VoxForge.App.Services;
-using VoxForge.App.ViewModels.Editor;
+using VoxForge.App.ViewModels;
 using VoxForge.Core.Voxels;
 using VoxForge.Render;
 
-namespace VoxForge.App.ViewModels;
+namespace VoxForge.App.ViewModels.Editor;
 
 /// <summary>
 /// The editor workspace: toolbar, tool palette, viewport host, and the layers/palette inspector.

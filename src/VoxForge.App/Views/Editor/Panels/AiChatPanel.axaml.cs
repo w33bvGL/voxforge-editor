@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Input;
-using VoxForge.App.ViewModels;
+using VoxForge.App.ViewModels.Editor;
 
 namespace VoxForge.App.Views.Editor.Panels;
 
